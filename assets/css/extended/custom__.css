@@ -116,6 +116,91 @@ html:not(.page-index) body > .header #menu > li:not(.menu-item--search):not(.men
     color: #ffffff;
 }
 
+/* Narrow screens: menu links move into the hamburger menu one at a time, so
+   the search and menu icons always stay beside the logo. Without this the
+   whole menu wraps onto a second row that the bar cuts off. The shared
+   stylesheets hold the same rules for the other product sites. */
+
+/* Forum link, the only menu item without a class */
+@media screen and (max-width: 1020px) {
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child,
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child>.hmenu-links>li.hmenu-link--forum {
+        display: initial;
+    }
+
+    [data-product="cloudmin"]+nav>#menu>li:not([class]) {
+        display: none;
+    }
+}
+
+/* Support link, which the hamburger menu always lists */
+@media screen and (max-width: 920px) {
+    [data-product="cloudmin"]+nav>#menu li.menu-item--support {
+        display: none;
+    }
+}
+
+/* Documentation link */
+@media screen and (max-width: 830px) {
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child>.hmenu-links>li.hmenu-link--docs {
+        display: initial;
+    }
+
+    [data-product="cloudmin"]+nav>#menu li.menu-item--docs {
+        display: none;
+    }
+}
+
+/* Shop link */
+@media screen and (max-width: 600px) {
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child>.hmenu-links>li.hmenu-link--shop {
+        display: initial;
+    }
+
+    [data-product="cloudmin"]+nav>#menu li.menu-item--shop {
+        display: none;
+    }
+}
+
+/* Download link */
+@media screen and (max-width: 530px) {
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child>.hmenu-links>li.hmenu-link--download {
+        display: initial;
+    }
+
+    [data-product="cloudmin"]+nav>#menu li.menu-item--download {
+        display: none;
+    }
+}
+
+/* Search link */
+@media screen and (max-width: 420px) {
+    [data-product="cloudmin"]+nav>#menu .hmenu-panel .hmenu-drop-down .hmenu-body-contents>.hmenu-container:first-child>.hmenu-links>li.hmenu-link--search {
+        display: initial;
+    }
+
+    [data-product="cloudmin"]+nav>#menu li.menu-item--search {
+        display: none;
+    }
+}
+
+/* Very narrow screens: a slightly smaller logo keeps the menu icon on its row */
+@media screen and (max-width: 360px) {
+    body .header .logo>a>svg {
+        max-width: 200px;
+    }
+}
+
+/* The page never gets narrower than 375px, and the shared stylesheet gives the
+   bar a 372px minimum for Virtualmin's wider logo. On a narrower screen this
+   bar stops at the screen edge, so the menu icon is not pushed out of view. */
+@media screen and (max-width: 374px) {
+    body > .header {
+        min-width: 0;
+        max-width: 100vw;
+    }
+}
+
 html .main *:focus-visible {
     outline-color: var(--outline);
 }
