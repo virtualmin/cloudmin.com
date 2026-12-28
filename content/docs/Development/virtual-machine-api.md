@@ -135,16 +135,24 @@ See [License Manager](/docs/administration/license-manager/) for grace periods a
 
 ### Host storage
 
-`storage` returns active and inactive pools, volumes, ownership information, revisions and unregistered LVM groups. It requires host access and allows GET without a token. The following synchronous actions also require manage access, POST, a signed token and a writable session:
+All host storage actions require access to all virtual machines. Grant `storage` to list active and inactive pools, volumes, owners, revisions and unregistered LVM volume groups. This action accepts GET without a token.
+
+Changes and reviews require POST and a signed token. Grant `delete_volume` to review or delete a volume and `unregister_pool` to review or remove a pool registration. Each other change requires permission for the corresponding action.
 
 | Action | Purpose |
 | --- | --- |
-| `register_pool` | Register a directory or an existing LVM volume group |
-| `pool_start`, `pool_stop`, `pool_autostart` | Change a directory pool's state or boot policy using its current revision |
-| `volume_review`, `delete_volume` | Review ownership, then delete one unused volume with its revision and `confirm=1` |
-| `pool_review`, `unregister_pool` | Review references, then remove a directory or parent LVM registration with its revision and `confirm=1` |
+| `register_pool` | Register a directory, an NFS export or an existing LVM volume group |
+| `pool_start`, `pool_stop`, `pool_autostart` | Change a directory or NFS pool's state or boot policy using its current revision |
+| `volume_review`, `delete_volume` | Check who uses a volume. To delete an unused volume, send the returned `revision` and `yes=1` |
+| `pool_review`, `unregister_pool` | Check what still uses a pool. To unregister it, send the returned `revision` and `yes=1` |
 
-API pool selectors are UUIDs; volume selectors are exact names within a pool. CLI pool selectors also accept unambiguous names. Unregistration keeps all data. An active pool requires `stop=1` in both `pool_review` and `unregister_pool`; the review reports `stop_required`. For LVM this deactivates the whole volume group after checking host use and dependencies. The default `stop=0` refuses active pools. See [Storage Pools](/docs/storage/storage-pools/) and the [command-line reference](/docs/development/command-line/) for usage and limits.
+Pass the pool UUID in `pool` and the exact volume name in `volume`. CLI commands also accept a pool name if it identifies just one pool. New pools start with the host unless you set `autostart=no`. To change this later, send `enabled=yes` or `enabled=no` with `pool_autostart`.
+
+To register an NFS pool, send `name`, `server`, `export` and `path`. The local mount directory must be empty and unmounted. Starting the pool mounts the export. Stopping it unmounts the export. NFS pools do not support `delete_volume`.
+
+Unregistering a pool keeps its data. By default, `stop=0` prevents Cloudmin from unregistering an active pool. If `pool_review` reports `stop_required=1`, send `stop=1` with both `pool_review` and `unregister_pool`. Use the revision from that review.
+
+For LVM, unregister the parent volume group. Stopping it deactivates every logical volume in the group. Cloudmin checks for host use and dependencies before stopping it. See [Storage Pools](/docs/storage/storage-pools/) and the [command-line reference](/docs/development/command-line/) for details.
 
 ### Creation request fields
 
