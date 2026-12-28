@@ -380,6 +380,7 @@ html[class*=page-docs] article.post-single table tr>th code,
 html[class*=page-docs] article.post-single table tr>td code {
     margin: 0;
     padding: 0;
+    overflow-wrap: anywhere;
 }
 
 /* Elsewhere keep the code pill but trim the space outside it */
@@ -458,4 +459,3 @@ html[class*=page-docs] article.post-single table tr>td code {
     fill: var(--secondary);
 }
 
-    overflow-wrap: anywhere;
