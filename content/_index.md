@@ -39,6 +39,7 @@ features:
     text: Create a customer login for each virtual machine. Set permissions and resource limits by plan.
   - title: Virtualmin hosting
     icon: virtualmin
+    brand: virtualmin
     guide: virtual-machines/virtualmin-templates
     text: Install Virtualmin GPL or Pro as a virtual machine boots. Open Webmin through the host, even behind NAT.
 ---

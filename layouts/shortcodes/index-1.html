@@ -1,11 +1,23 @@
 <section class="cm-features" aria-labelledby="cloudmin-features">
-    <h2 id="cloudmin-features">Cloudmin features</h2>
+    <div class="cm-features-head">
+        <div>
+            <span class="cm-story-label">What’s inside</span>
+            <h2 id="cloudmin-features">Cloudmin features</h2>
+        </div>
+        <a class="cm-pill" href="/docs/">Browse the docs
+            <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+        </a>
+    </div>
     <div class="cm-feature-grid">
         {{ range .Page.Params.features }}
         <div>
+            {{ with .brand -}}
+            <i class="cm-tile wm wm-{{ . }}" aria-hidden="true"></i>
+            {{- else -}}
+            <svg class="cm-icon cm-tile" aria-hidden="true"><use href="/images/page/features.svg#{{ .icon }}"/></svg>
+            {{- end }}
             <h3>
                 <a href="/docs/{{ .guide }}/">
-                    <svg class="cm-icon" aria-hidden="true"><use href="/images/page/features.svg#{{ .icon }}"/></svg>
                     {{ .title }}
                     <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
                 </a>
