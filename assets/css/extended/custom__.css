@@ -266,314 +266,713 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     fill: #ff7a1f !important;
 }
 
-/* Landing hero: quiet graphite plate with a cool slate floor grid and orbit
-   rings; orange stays an accent on the call to action and two ring nodes */
-.page-index .index-page-intro-container-inner-content {
-    background:
-        radial-gradient(ellipse 62% 55% at 32% 46%, rgba(118, 146, 204, 0.09) 0%, transparent 70%),
-        radial-gradient(ellipse 110% 68% at 50% 44%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 54%, transparent 85%),
-        linear-gradient(to bottom, #11151c 0%, #0e1117 48%, #0a0c10 100%);
+/* Graphite plate shared by the hero and the closing block. The left holds one
+   even, faintly cool tone, then darkens to a neutral near-black on the right.
+   Dark mode uses the same plate a little darker, as on virtualmin.com. The
+   hex version serves browsers without oklch gradients. */
+.page-index {
+    --cm-plate: linear-gradient(115deg, #0e1116 0%, #0e1116 30%, #07080a 62%, #050505 100%);
 }
 
-.page-index .dark .index-page-intro-container-inner-content {
-    background:
-        radial-gradient(ellipse 62% 55% at 32% 46%, rgba(118, 146, 204, 0.07) 0%, transparent 70%),
-        radial-gradient(ellipse 110% 68% at 50% 44%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.12) 54%, transparent 85%),
-        linear-gradient(to bottom, #0d1016 0%, #0b0d12 48%, #07080b 100%);
+.page-index .dark {
+    --cm-plate: linear-gradient(115deg, #0c0e13 0%, #0c0e13 30%, #060608 62%, #030303 100%);
 }
 
-/* Floor grid below, a faint star field above */
-.page-index .index-page-hero-grid {
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAwIDU2MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJ2IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjAuMjIiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjk1Ii8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIwLjUiIGN5PSIxIiByPSIwLjg1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMSIvPjxzdG9wIG9mZnNldD0iMC42NSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMDQiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaGF6ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I3YzNkOCIgc3RvcC1vcGFjaXR5PSIwLjM4Ii8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNiN2MzZDgiIHN0b3Atb3BhY2l0eT0iMC4xIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdjM2Q4IiBzdG9wLW9wYWNpdHk9IjAiLz48L2xpbmVhckdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlZW4iIGN4PSIwLjUiIGN5PSIxIiByPSIwLjYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2I3YzNkOCIgc3RvcC1vcGFjaXR5PSIwLjEyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdjM2Q4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxtYXNrIGlkPSJtIj48cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1NjAiIGZpbGw9InVybCgjdikiLz48L21hc2s+PG1hc2sgaWQ9Im4iPjxyZWN0IHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjU2MCIgZmlsbD0idXJsKCNoKSIvPjwvbWFzaz48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE0MDAiIGhlaWdodD0iMTEyIiBmaWxsPSJ1cmwoI2hhemUpIiBtYXNrPSJ1cmwoI24pIi8+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE0MDAiIGhlaWdodD0iNTYwIiBmaWxsPSJ1cmwoI3NoZWVuKSIvPjxnIG1hc2s9InVybCgjbSkiPjxnIG1hc2s9InVybCgjbikiIHN0cm9rZT0iI2I3YzNkOCIgZmlsbD0ibm9uZSI+PGxpbmUgeDE9IjAiIHkxPSIwLjQiIHgyPSIxNDAwIiB5Mj0iMC40IiBzdHJva2Utd2lkdGg9IjAuNTQiIHN0cm9rZS1vcGFjaXR5PSIwLjE5Ii8+PGxpbmUgeDE9IjAiIHkxPSIyLjAiIHgyPSIxNDAwIiB5Mj0iMi4wIiBzdHJva2Utd2lkdGg9IjAuNTgiIHN0cm9rZS1vcGFjaXR5PSIwLjIxIi8+PGxpbmUgeDE9IjAiIHkxPSI0LjgiIHgyPSIxNDAwIiB5Mj0iNC44IiBzdHJva2Utd2lkdGg9IjAuNjMiIHN0cm9rZS1vcGFjaXR5PSIwLjIzIi8+PGxpbmUgeDE9IjAiIHkxPSI5LjEiIHgyPSIxNDAwIiB5Mj0iOS4xIiBzdHJva2Utd2lkdGg9IjAuNjciIHN0cm9rZS1vcGFjaXR5PSIwLjI1Ii8+PGxpbmUgeDE9IjAiIHkxPSIxNC45IiB4Mj0iMTQwMCIgeTI9IjE0LjkiIHN0cm9rZS13aWR0aD0iMC43MSIgc3Ryb2tlLW9wYWNpdHk9IjAuMjgiLz48bGluZSB4MT0iMCIgeTE9IjIyLjIiIHgyPSIxNDAwIiB5Mj0iMjIuMiIgc3Ryb2tlLXdpZHRoPSIwLjc1IiBzdHJva2Utb3BhY2l0eT0iMC4zMCIvPjxsaW5lIHgxPSIwIiB5MT0iMzEuMiIgeDI9IjE0MDAiIHkyPSIzMS4yIiBzdHJva2Utd2lkdGg9IjAuODAiIHN0cm9rZS1vcGFjaXR5PSIwLjMzIi8+PGxpbmUgeDE9IjAiIHkxPSI0MS45IiB4Mj0iMTQwMCIgeTI9IjQxLjkiIHN0cm9rZS13aWR0aD0iMC44NCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzYiLz48bGluZSB4MT0iMCIgeTE9IjU0LjMiIHgyPSIxNDAwIiB5Mj0iNTQuMyIgc3Ryb2tlLXdpZHRoPSIwLjg4IiBzdHJva2Utb3BhY2l0eT0iMC4zOSIvPjxsaW5lIHgxPSIwIiB5MT0iNjguNCIgeDI9IjE0MDAiIHkyPSI2OC40IiBzdHJva2Utd2lkdGg9IjAuOTIiIHN0cm9rZS1vcGFjaXR5PSIwLjQyIi8+PGxpbmUgeDE9IjAiIHkxPSI4NC40IiB4Mj0iMTQwMCIgeTI9Ijg0LjQiIHN0cm9rZS13aWR0aD0iMC45NyIgc3Ryb2tlLW9wYWNpdHk9IjAuNDUiLz48bGluZSB4MT0iMCIgeTE9IjEwMi4yIiB4Mj0iMTQwMCIgeTI9IjEwMi4yIiBzdHJva2Utd2lkdGg9IjEuMDEiIHN0cm9rZS1vcGFjaXR5PSIwLjQ4Ii8+PGxpbmUgeDE9IjAiIHkxPSIxMjEuOSIgeDI9IjE0MDAiIHkyPSIxMjEuOSIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBzdHJva2Utb3BhY2l0eT0iMC41MSIvPjxsaW5lIHgxPSIwIiB5MT0iMTQzLjUiIHgyPSIxNDAwIiB5Mj0iMTQzLjUiIHN0cm9rZS13aWR0aD0iMS4wOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz48bGluZSB4MT0iMCIgeTE9IjE2Ny4wIiB4Mj0iMTQwMCIgeTI9IjE2Ny4wIiBzdHJva2Utd2lkdGg9IjEuMTMiIHN0cm9rZS1vcGFjaXR5PSIwLjU4Ii8+PGxpbmUgeDE9IjAiIHkxPSIxOTIuNCIgeDI9IjE0MDAiIHkyPSIxOTIuNCIgc3Ryb2tlLXdpZHRoPSIxLjE4IiBzdHJva2Utb3BhY2l0eT0iMC42MiIvPjxsaW5lIHgxPSIwIiB5MT0iMjE5LjkiIHgyPSIxNDAwIiB5Mj0iMjE5LjkiIHN0cm9rZS13aWR0aD0iMS4yMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNjUiLz48bGluZSB4MT0iMCIgeTE9IjI0OS40IiB4Mj0iMTQwMCIgeTI9IjI0OS40IiBzdHJva2Utd2lkdGg9IjEuMjYiIHN0cm9rZS1vcGFjaXR5PSIwLjY5Ii8+PGxpbmUgeDE9IjAiIHkxPSIyODAuOSIgeDI9IjE0MDAiIHkyPSIyODAuOSIgc3Ryb2tlLXdpZHRoPSIxLjMwIiBzdHJva2Utb3BhY2l0eT0iMC43MyIvPjxsaW5lIHgxPSIwIiB5MT0iMzE0LjQiIHgyPSIxNDAwIiB5Mj0iMzE0LjQiIHN0cm9rZS13aWR0aD0iMS4zNSIgc3Ryb2tlLW9wYWNpdHk9IjAuNzYiLz48bGluZSB4MT0iMCIgeTE9IjM1MC4wIiB4Mj0iMTQwMCIgeTI9IjM1MC4wIiBzdHJva2Utd2lkdGg9IjEuMzkiIHN0cm9rZS1vcGFjaXR5PSIwLjgwIi8+PGxpbmUgeDE9IjAiIHkxPSIzODcuOCIgeDI9IjE0MDAiIHkyPSIzODcuOCIgc3Ryb2tlLXdpZHRoPSIxLjQzIiBzdHJva2Utb3BhY2l0eT0iMC44NCIvPjxsaW5lIHgxPSIwIiB5MT0iNDI3LjYiIHgyPSIxNDAwIiB5Mj0iNDI3LjYiIHN0cm9rZS13aWR0aD0iMS40NyIgc3Ryb2tlLW9wYWNpdHk9IjAuODgiLz48bGluZSB4MT0iMCIgeTE9IjQ2OS42IiB4Mj0iMTQwMCIgeTI9IjQ2OS42IiBzdHJva2Utd2lkdGg9IjEuNTIiIHN0cm9rZS1vcGFjaXR5PSIwLjkyIi8+PGxpbmUgeDE9IjAiIHkxPSI1MTMuNyIgeDI9IjE0MDAiIHkyPSI1MTMuNyIgc3Ryb2tlLXdpZHRoPSIxLjU2IiBzdHJva2Utb3BhY2l0eT0iMC45NiIvPjxsaW5lIHgxPSIwIiB5MT0iNTYwLjAiIHgyPSIxNDAwIiB5Mj0iNTYwLjAiIHN0cm9rZS13aWR0aD0iMS42MCIgc3Ryb2tlLW9wYWNpdHk9IjEuMDAiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItMTIyMC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii0xMTU2LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTEwOTIuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItMTAyOC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii05NjQuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItOTAwLjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTgzNi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii03NzIuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItNzA4LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTY0NC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii01ODAuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItNTE2LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTQ1Mi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii0zODguMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItMzI0LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTI2MC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ii0xOTYuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSItMTMyLjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTY4LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iLTQuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSI2MC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjEyNC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjE4OC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjI1Mi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjMxNi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjM4MC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjQ0NC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjUwOC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjU3Mi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjYzNi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjcwMC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ijc2NC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjgyOC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ijg5Mi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9Ijk1Ni4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjEwMjAuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIxMDg0LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMTE0OC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjEyMTIuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIxMjc2LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMTM0MC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjE0MDQuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIxNDY4LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMTUzMi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjE1OTYuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIxNjYwLjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMTcyNC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjE3ODguMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIxODUyLjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMTkxNi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjE5ODAuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIyMDQ0LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMjEwOC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjIxNzIuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIyMjM2LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMjMwMC4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjIzNjQuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIyNDI4LjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PGxpbmUgeDE9IjcwMC4wIiB5MT0iMC4wIiB4Mj0iMjQ5Mi4wIiB5Mj0iNTYwIiBzdHJva2Utd2lkdGg9IjAuOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPjxsaW5lIHgxPSI3MDAuMCIgeTE9IjAuMCIgeDI9IjI1NTYuMCIgeTI9IjU2MCIgc3Ryb2tlLXdpZHRoPSIwLjkiIHN0cm9rZS1vcGFjaXR5PSIwLjYiLz48bGluZSB4MT0iNzAwLjAiIHkxPSIwLjAiIHgyPSIyNjIwLjAiIHkyPSI1NjAiIHN0cm9rZS13aWR0aD0iMC45IiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+PC9nPjwvZz48L3N2Zz4="), url("/images/page/header-elements-stars.svg");
-    background-repeat: no-repeat, no-repeat;
-    background-position: bottom center, top center;
-    background-size: 100% 50%, 100% auto;
-    opacity: 0.3;
-}
+@supports (background: linear-gradient(in oklch, #000, #fff)) {
+    .page-index {
+        --cm-plate: linear-gradient(115deg in oklch, oklch(17.5% 0.012 262) 0%, oklch(17.5% 0.012 262) 30%, oklch(13.5% 0.005 262) 62%, oklch(11.5% 0 0) 100%);
+    }
 
-.page-index .dark .index-page-hero-grid {
-    opacity: 0.26;
-}
-
-/* Keep the mascot clear of the diagram caption and its link above the grid. */
-.page-index .index-page-intro-container-inner-content-alien {
-    left: auto;
-    right: max(16px, 2vw);
-    width: clamp(60px, 5.5vw, 76px);
-    height: auto;
-    aspect-ratio: 10 / 11;
-    transform: none;
-    z-index: 5;
-}
-
-.page-index .index-page-hero {
-    width: min(1400px, 100%);
-    padding: clamp(32px, 5vh, 72px) clamp(24px, 5vw, 72px) 104px;
-    transform: none;
-}
-
-@media screen and (min-width: 1101px) {
-    .page-index .index-page-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        column-gap: clamp(32px, 4vw, 64px);
-        align-items: center;
+    .page-index .dark {
+        --cm-plate: linear-gradient(115deg in oklch, oklch(16.5% 0.011 262) 0%, oklch(16.5% 0.011 262) 30%, oklch(12.5% 0.005 262) 62%, oklch(10% 0 0) 100%);
     }
 }
 
-.page-index .index-page-hero-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-}
-
-.page-index .index-page-content-slogan-main {
-    font-size: clamp(2.4rem, 4.1vw, 3.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-}
-
-.page-index .index-page-content-slogan-sub {
-    max-width: min(44ch, 100%);
-    margin-top: 20px;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-    line-height: 1.6;
-    color: #c3cbd8;
-    opacity: 1;
-}
-
-.page-index .index-page-content-button {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 32px;
-}
-
-.page-index .index-page-content-button .btn {
-    padding: 10px clamp(14px, 1.5vw, 22px);
-    font-size: 1rem;
-    font-weight: 500;
-}
-
-.page-index .stats-container {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-    margin-top: 36px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(183, 195, 216, 0.16);
-    font-family: inherit;
-    font-size: 15px;
-    letter-spacing: 0;
-}
-
-.page-index .stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    white-space: normal;
-    line-height: 1.4;
-}
-
-.page-index .stat-label {
-    color: #a4aebf;
-    font-size: 13px;
-    text-transform: none;
-    opacity: 1;
-}
-
-.page-index .index-page-hero-visual {
-    position: relative;
-    width: min(100%, max(380px, 100svh - 200px));
-    min-width: 0;
-    margin: 0;
-    justify-self: center;
-}
-
-.page-index .cm-orbits {
+/* The landing page reserves the bottom of the first screen for navigation. */
+.page-index .cm-hero {
     display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+    padding-bottom: calc(var(--header-height) + 2px);
+    /* The orange glow stays behind the drawing and ends before the text column */
+    --cm-glow-size: 44% 70%;
+    --cm-glow-at: 76% 46%;
+    background:
+        radial-gradient(ellipse var(--cm-glow-size) at var(--cm-glow-at), rgba(255, 116, 33, 0.095) 0%, rgba(255, 116, 33, 0.055) 38%, rgba(255, 116, 33, 0.019) 70%, transparent 100%),
+        var(--cm-plate);
+    color: #f7f8fb;
+    overflow: hidden auto;
+    scrollbar-width: none;
 }
 
-/* Keep the illustrative states separate from the planned feature caption. */
-.page-index .cm-orbits-legend {
-    display: flex;
-    flex-wrap: wrap;
+.page-index .dark .cm-hero {
+    background:
+        radial-gradient(ellipse var(--cm-glow-size) at var(--cm-glow-at), rgba(255, 116, 33, 0.085) 0%, rgba(255, 116, 33, 0.049) 38%, rgba(255, 116, 33, 0.017) 70%, transparent 100%),
+        var(--cm-plate);
+}
+
+.cm-stage {
+    width: min(80%, 1280px);
+    min-height: 100%;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    position: relative;
+}
+
+.cm-lead {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(36px, 6vh, 88px);
+}
+
+.cm-hero a {
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    gap: 6px 22px;
-    margin-top: 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #a4aebf;
+    gap: 10px;
+    transition: background-color .18s, color .18s, border-color .18s;
 }
 
-.page-index .cm-orbits-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.page-index .cm-orbits-legend i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #5b6577;
-}
-
-.page-index .cm-orbits-legend i.is-on {
-    background: #34d399;
-}
-
-.page-index .cm-orbits-legend i.is-job {
-    background: #ff7a1f;
-    box-shadow: 0 0 8px rgba(255, 122, 31, 0.7);
-}
-
-.page-index .cm-orbits-caption {
-    margin-top: 12px;
-    color: #a4aebf;
-    font-size: 13px;
-    line-height: 1.6;
-    text-align: center;
-    text-wrap: balance;
-}
-
-.page-index .cm-orbits-planned {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 1px 7px;
-    border: 1px solid rgba(255, 122, 31, 0.35);
-    border-radius: 4px;
-    color: #ffad76;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .page-index .cm-orbits-motion {
-        display: none;
-    }
-}
-
-@media screen and (max-width: 1100px), screen and (max-height: 560px) {
-    .page-index .index-page-hero-visual {
-        display: none;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .page-index .index-page-hero {
-        padding-bottom: 170px;
-    }
-
-    .page-index .stats-container {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-top: 28px;
-    }
-
-    .page-index .stat-item {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 12px;
-    }
-
-    .page-index .stats-container .stat-value {
-        min-width: 105px;
-    }
-}
-
-@media screen and (max-height: 560px) {
-    .page-index .index-page-hero {
-        display: flex;
-        padding-top: 28px;
-        padding-bottom: 100px;
-    }
-
-    .page-index .index-page-content-slogan-main {
-        font-size: 2rem;
-    }
-}
-
-/* Release marker: light monospace line with an orange status dot */
-.page-index .index-page-release-pill {
-    color: #c9d1de;
-    display: inline-flex;
-    align-items: center;
-    font-size: 12px;
-    letter-spacing: 0.09em;
-    white-space: normal;
-    margin-bottom: 20px;
-}
-
-.page-index .index-page-release-pill > span {
-    margin-left: 10px;
-}
-
-.page-index .index-page-hero a:focus-visible {
-    outline: 2px solid #ffad76;
+.cm-hero a:focus-visible {
+    outline: 2px solid #ffac70;
     outline-offset: 5px;
 }
 
-.page-index .index-page-release-pill:hover {
-    color: #ffffff;
+.cm-hero a svg, .cm-benefits svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.page-index .index-page-release-pill::before {
-    content: "";
-    width: 0.55em;
-    height: 0.55em;
-    margin-right: 0.75em;
+/* Release badge: a pill whose dot pulses slowly */
+.cm-hero .cm-release {
+    padding: 5px 11px;
+    border: 1px solid #ffffff1f;
+    border-radius: 99px;
+    background: #ffffff0a;
+    font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #b8c0ce;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.cm-release i {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background-color: #ff7a1f;
-    box-shadow: 0 0 0 0 rgba(255, 122, 31, 0.6);
-    animation: cloudmin-release-pulse 2.6s ease-out infinite;
+    background: #ff9a55;
 }
 
-@keyframes cloudmin-release-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 122, 31, 0.6); }
-    70% { box-shadow: 0 0 0 0.6em rgba(255, 122, 31, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255, 122, 31, 0); }
+.cm-release strong {
+    font-weight: 600;
+    color: #ffa567;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .page-index .index-page-release-pill::before {
-        animation: none;
+.cm-release span {
+    border-left: 1px solid #49505d;
+    padding-left: 12px;
+    margin-left: 2px;
+}
+
+.cm-hero .cm-release svg {
+    width: 15px;
+}
+
+/* Condensed headline in the style of virtualmin.com, a step lighter and
+   set tighter */
+.cm-hero h1 {
+    font-family: "Roboto Condensed", "Roboto", sans-serif;
+    margin: clamp(18px, 2.8vh, 26px) 0 0;
+    color: #fff;
+    font-size: clamp(41px, min(30px + 2.25vw, 9.4svh), 56px);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: .98;
+    text-wrap: balance;
+}
+
+.cm-hero h1 span {
+    display: block;
+}
+
+.cm-lead p {
+    max-width: 27em;
+    margin: clamp(16px, 2.6vh, 26px) 0 0;
+    font-size: clamp(18px, 1.7vw, 21px);
+    line-height: 1.45;
+    font-weight: 300;
+    color: #e2e6ed;
+    text-wrap: balance;
+}
+
+.cm-actions {
+    margin-top: clamp(24px, 4.6vh, 44px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* Slim pills, matching the buttons on virtualmin.com */
+.cm-actions a {
+    min-height: 40px;
+    border-radius: 99px;
+    padding-inline: 20px;
+    white-space: nowrap;
+}
+
+/* The main button is solid orange with white text, as on the live site */
+.cm-actions .cm-primary {
+    background-color: #db5818;
+    color: #fff;
+    box-shadow: 0 10px 28px -10px rgba(219, 88, 24, 0.38);
+}
+
+.cm-actions .cm-primary:hover {
+    background-color: #e6621f;
+}
+
+.cm-actions .cm-primary:active {
+    background-color: #c95014;
+}
+
+.cm-actions .cm-docs {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.cm-actions .cm-docs:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.cm-actions .cm-forum {
+    padding-inline: 8px;
+    color: #bac3d0;
+    gap: 5px;
+}
+
+.cm-actions .cm-forum svg {
+    transform: rotate(-45deg);
+    width: 16px;
+}
+
+.cm-actions .cm-forum:hover, .cm-hero .cm-release:hover {
+    color: white;
+}
+
+.cm-hero .cm-release:hover {
+    border-color: #ffffff3d;
+    background: #ffffff14;
+}
+
+/* The drawing leans a few pixels away from the pointer. */
+.cm-server {
+    transform: translate3d(calc((.5 - var(--cm-x, .5)) * 18px), calc((.5 - var(--cm-y, .5)) * 12px), 0);
+    width: min(100%, 76svh);
+    justify-self: center;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cm-label {
+    font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .03em;
+}
+
+.cm-label rect {
+    fill: #0b0f16d1;
+    stroke: #ffffff26;
+    stroke-width: 1;
+}
+
+.cm-label text {
+    stroke: none;
+    fill: #d2dae5;
+    text-anchor: middle;
+}
+
+/* Moving parts stay hidden until motion is allowed */
+.cm-ring, .cm-scan {
+    opacity: 0;
+}
+
+.cm-scan {
+    stroke: #fff;
+    stroke-width: 2.4;
+}
+
+.cm-card {
+    font: 500 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .02em;
+}
+
+.cm-card rect {
+    fill: #0b0f16e6;
+    stroke: #ffffff26;
+}
+
+.cm-card text {
+    fill: #d2dae5;
+}
+
+.cm-card .cm-dim {
+    fill: #8f9bb0;
+}
+
+.cm-card path {
+    fill: none;
+    stroke: #ff9a52;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cm-server tspan {
+    fill: #55ddae;
+    font-size: .72em;
+    letter-spacing: .55em;
+    baseline-shift: .12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cm-signal {
+        animation: cm-flow 4s linear infinite;
+    }
+    .cm-signal-back {
+        animation: cm-flow 7s linear infinite reverse;
+    }
+    .cm-ring {
+        animation: cm-ring 6s linear infinite;
+    }
+    .cm-ring:nth-child(2) {
+        animation-delay: -2s;
+    }
+    .cm-ring:nth-child(3) {
+        animation-delay: -4s;
+    }
+    /* One cube is scanned at a time, top to bottom */
+    .cm-scan {
+        animation: cm-scan 10s ease-in-out infinite;
+    }
+    .cm-guests > :nth-child(2) .cm-scan {
+        animation-delay: -7.5s;
+    }
+    .cm-guests > :nth-child(3) .cm-scan {
+        animation-delay: -2.5s;
+    }
+    .cm-guests > :nth-child(4) .cm-scan {
+        animation-delay: -5s;
+    }
+    .cm-tip {
+        animation: cm-tip 2.6s ease-in-out infinite;
+    }
+    /* Each cube hovers out of step with the others */
+    .cm-float {
+        animation: cm-float 7s ease-in-out infinite;
+    }
+    .cm-guests > :nth-child(2) .cm-float {
+        animation-delay: -1.8s;
+    }
+    .cm-guests > :nth-child(3) .cm-float {
+        animation-delay: -3.9s;
+    }
+    .cm-guests > :nth-child(4) .cm-float {
+        animation-delay: -5.4s;
+    }
+    .cm-release i {
+        animation: cm-pulse 2.6s ease-out infinite;
+    }
+    /* Text rises into place once as the page opens */
+    .cm-lead > * {
+        animation: cm-rise .7s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .cm-lead > :nth-child(2) {
+        animation-delay: .06s;
+    }
+    .cm-lead > :nth-child(3) {
+        animation-delay: .12s;
+    }
+    .cm-lead > :nth-child(4) {
+        animation-delay: .18s;
+    }
+    .cm-hero a svg {
+        transition: transform .18s;
+    }
+    .cm-primary:hover svg, .cm-release:hover svg {
+        transform: translateX(3px);
+    }
+    .cm-actions .cm-forum:hover svg {
+        transform: translate(2px, -2px) rotate(-45deg);
+    }
+    /* The link is rotated a quarter turn, so this nudges the arrow downwards */
+    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien svg {
+        animation: cm-bob 2.4s ease-in-out infinite;
     }
 }
 
-.page-index .index-page-badge-new {
+@keyframes cm-flow {
+    to { stroke-dashoffset: -156; }
+}
+
+@keyframes cm-ring {
+    from { transform: scale(1); opacity: .5; }
+    to { transform: scale(2.3); opacity: 0; }
+}
+
+@keyframes cm-scan {
+    0% { transform: translateY(0); opacity: 0; }
+    3% { opacity: .95; }
+    17% { transform: translateY(38px); opacity: .95; }
+    20%, 100% { transform: translateY(38px); opacity: 0; }
+}
+
+@keyframes cm-tip {
+    50% { opacity: .35; }
+}
+
+@keyframes cm-float {
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes cm-pulse {
+    from { box-shadow: 0 0 0 0 #ff9a5599; }
+    70%, to { box-shadow: 0 0 0 7px #ff9a5500; }
+}
+
+@keyframes cm-rise {
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes cm-bob {
+    50% { transform: translateX(3px); }
+}
+
+.cm-benefits {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: center;
+    /* More room below than above, so the row floats clear of the navigation bar */
+    padding-block: clamp(16px, 2.4vh, 24px) clamp(44px, 9.5vh, 92px);
+    color: #9ea9ba;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Each fact links to its guide. The rules between them fade out at both
+   ends, so the row sits in the hero without a frame. */
+.cm-benefits .cm-benefit {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    padding-inline: clamp(12px, 1.6vw, 24px);
+    border-left: 1px solid transparent;
+    border-image: linear-gradient(transparent, #ffffff1f 35%, #ffffff1f 65%, transparent) 1;
+}
+
+.cm-benefits .cm-benefit:first-child {
+    padding-left: 0;
+    border-left: 0;
+}
+
+/* Bare icons that brighten on hover */
+.cm-benefits .cm-benefit > svg,
+.cm-benefit > i {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.5;
+    color: #ff994f;
+    transition: color .18s;
+}
+
+.cm-benefit > i {
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.cm-benefits .cm-benefit:is(:hover, :focus-visible) > :first-child {
+    color: #ffb27d;
+}
+
+.cm-benefit strong {
+    display: block;
+    color: #eff2f6;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 1px;
+}
+
+.cm-benefit small {
+    display: block;
+    font-size: inherit;
+    transition: color .18s;
+}
+
+.cm-benefit:is(:hover, :focus-visible) small {
     color: #c9d1de;
-    background-color: rgba(201, 209, 222, 0.12);
-    border-color: rgba(201, 209, 222, 0.35);
 }
 
-/* Main call to action is the one orange element in the hero */
-.page-index .index-page-content-button a.btn-danger {
-    background-color: #e45e1b;
-    border-color: #e45e1b;
-    box-shadow: 0 6px 22px -8px rgba(228, 94, 27, 0.4);
+/* Keep the existing in-page scroll handler on the down arrow. */
+.page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
+    position: static;
+    display: flex;
+    height: 40px;
+    width: 40px;
+    background: none;
+    transform: rotate(90deg);
+    filter: none;
+    border-radius: 50%;
+    border: 1px solid #ffffff38;
 }
 
-.page-index .index-page-content-button a.btn-danger:hover {
-    background-color: #ee6823;
-    border-color: #ee6823;
-    box-shadow: 0 8px 26px -8px rgba(238, 104, 35, 0.5);
+.page-index .cm-benefits a.index-page-intro-container-inner-content-alien:hover {
+    background-color: #ffffff12;
+    color: white;
 }
 
-.page-index .index-page-content-button a.btn-danger:hover:active,
-.page-index .index-page-content-button a.btn-danger:active {
-    background-color: #c95014;
-    border-color: #c95014;
+@media (max-width: 1320px) {
+    .cm-label {
+        font-size: 16px;
+    }
+    .cm-stage {
+        width: 90%;
+        grid-template-columns: 54% 46%;
+    }
+    /* The text column is wider here, so the intro can stay larger */
+    .cm-lead p {
+        font-size: clamp(18px, 1.95vw, 21px);
+    }
+    /* The four facts need the width the scroll arrow would take */
+    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
+        display: none;
+    }
+    .cm-benefits {
+        font-size: 13px;
+    }
+    .cm-benefits .cm-benefit {
+        gap: 10px;
+        padding-inline: 12px;
+    }
+    .cm-benefit strong {
+        font-size: 14px;
+    }
+    .cm-actions {
+        gap: 10px;
+        font-size: 15px;
+    }
+    .cm-actions a {
+        padding-inline: 16px;
+        gap: 8px;
+    }
+    .cm-actions .cm-forum {
+        padding-inline: 4px;
+    }
+}
+
+/* The status bar needs a large drawing to stay readable */
+@media (max-width: 1360px), (max-height: 700px) {
+    .cm-card {
+        display: none;
+    }
+}
+
+@media (max-width: 960px) {
+    .cm-label {
+        font-size: 19px;
+    }
+    .cm-actions .cm-forum {
+        flex-basis: 100%;
+        justify-content: flex-start;
+        padding: 0;
+        min-height: 36px;
+    }
+    .cm-benefits .cm-benefit {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 960px) and (orientation: portrait) {
+    /* Text sits at the top, left-aligned as on virtualmin.com, and the
+       feature row at the bottom. The drawing takes the height left between
+       them, up to a limit, and any remainder is split above and below it.
+       The fixed height is what lets the drawing shrink on short screens.
+       The drawing lines up with the text on the left, and the glow moves
+       with it. */
+    .page-index .cm-hero {
+        --cm-glow-size: 64% 36%;
+        --cm-glow-at: 30% 62%;
+    }
+    .cm-stage {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .cm-lead {
+        align-self: stretch;
+        padding: clamp(28px, 5svh, 56px) 0 0;
+    }
+    .cm-hero h1 {
+        font-size: clamp(34px, 9.6vw, 51px);
+        line-height: 1.06;
+        margin: 16px 0 0;
+    }
+    .cm-lead p {
+        margin: 16px 0 0;
+        font-size: 18px;
+    }
+    .cm-actions {
+        gap: 10px 12px;
+        margin-top: 22px;
+    }
+    .cm-actions a {
+        min-height: 42px;
+    }
+    .cm-actions .cm-forum {
+        flex-basis: auto;
+    }
+    .cm-server {
+        flex: 1 1 0;
+        width: 100%;
+        min-height: 22svh;
+        max-height: 38svh;
+        margin-block: auto;
+    }
+    .cm-benefits {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 16px 0 30px;
+        align-items: start;
+    }
+    .cm-benefits .cm-benefit {
+        gap: 7px;
+        padding-inline: 12px;
+    }
+    .cm-benefits .cm-benefit:first-child {
+        padding-left: 0;
+    }
+    .cm-benefits .cm-benefit > svg,
+    .cm-benefit > i {
+        width: 24px;
+        height: 24px;
+    }
+    .cm-benefit > i {
+        font-size: 24px;
+    }
+    .cm-benefit strong {
+        font-size: 13px;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
+        display: none;
+    }
+}
+
+/* Phones: the buttons stack into a left-aligned column, and the headline
+   wraps wherever it balances best */
+@media (max-width: 720px) and (orientation: portrait) {
+    /* The drawing spans most of the width here */
+    .page-index .cm-hero {
+        --cm-glow-size: 95% 34%;
+        --cm-glow-at: 50% 62%;
+    }
+    .cm-hero h1 span {
+        display: inline;
+    }
+    /* Two by two, icon beside its title, without the second line */
+    .cm-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+        padding: 10px 0 26px;
+    }
+    .cm-benefits .cm-benefit {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding-inline: 0;
+        border-left: 0;
+    }
+    .cm-benefit small {
+        display: none;
+    }
+    .cm-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 11px;
+    }
+    .cm-actions .cm-forum {
+        min-height: 30px;
+        padding: 0;
+    }
+}
+
+@media (max-height: 620px) and (max-width: 720px) and (orientation: portrait) {
+    .cm-actions .cm-forum {
+        display: none;
+    }
+}
+
+@media (max-height: 660px), (max-height: 819px) and (orientation: portrait) {
+    .cm-benefits {
+        display: none;
+    }
+    .cm-lead {
+        padding-block: 20px;
+    }
+}
+
+@media (max-height: 510px) and (orientation: landscape), (max-width: 720px) and (orientation: landscape) {
+    .cm-stage {
+        grid-template-columns: 62% 38%;
+    }
+    .cm-lead {
+        padding-block: 12px;
+    }
+    .cm-hero h1 {
+        font-size: clamp(28px, 4.6vw, 45px);
+        margin-top: 8px;
+    }
+    .cm-lead p {
+        font-size: 15px;
+        line-height: 1.4;
+        margin-top: 10px;
+    }
+    .cm-actions {
+        margin-top: 14px;
+        gap: 6px;
+        font-size: 13px;
+    }
+    .cm-actions a {
+        padding-inline: 10px;
+        min-height: 40px;
+        gap: 6px;
+    }
+    .cm-actions .cm-forum {
+        flex-basis: auto;
+    }
+}
+
+@media (max-height: 350px) and (orientation: landscape) {
+    .cm-hero h1 span {
+        display: inline;
+    }
+    .cm-lead p {
+        font-size: 14px;
+    }
 }
 
 /* Homepage content below the navigation */

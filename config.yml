@@ -119,29 +119,39 @@ params:
   author: Jamie Cameron, Joe Cooper, Ilia Ross
 
   index:
-    slogan: "Your own cloud,\non hardware you control"
+    slogan: "Your own cloud, on\nhardware you control"
     subSlogan: "Create, clone and back up KVM virtual machines from your browser. Start with a cloud image or your own ISO."
 
     buttons:
       - url: "/download/"
         text: "Get Cloudmin"
-        class: "danger"
-        arrow: true
+        class: "primary"
       - url: "/docs/"
         text: "Read the docs"
-        class: "light"
+        class: "docs"
       # Temporary invitation while Cloudmin 10 is in development.
       - url: "https://forum.virtualmin.com/t/cloudmin-active-users-survey-and-discussion/137967/59"
         text: "Join the discussion"
-        class: "light"
+        class: "forum"
 
     stats:
       - value: "Unlimited virtual machines"
         label: "Free with Cloudmin GPL"
+        icon: "layers"
+        url: "/docs/professional-features/"
       - value: "Live backups"
         label: "Keep your guests running"
+        icon: "save"
+        url: "/docs/backup-and-migration/backups-and-restore/"
       - value: "Standard libvirt"
         label: "Your tools keep working"
+        icon: "terminal"
+        url: "/docs/what-is-cloudmin-10/"
+      # brand names an icon from the shared icon font instead of features.svg
+      - value: "Virtualmin integration"
+        label: "Optional ready-made templates"
+        brand: "virtualmin"
+        url: "/docs/virtual-machines/virtualmin-templates/"
 
   messages:
     thats-an-error: "THAT’S AN ERROR"
