@@ -13,7 +13,7 @@ The installer satisfies these requirements on a supported host. This page explai
 - **KVM.** CPU virtualization extensions enabled in firmware and a working `/dev/kvm`. Inside another hypervisor, nested virtualization must be enabled. Installation readiness boots a real isolated KVM appliance rather than only checking that `/dev/kvm` exists.
 - **systemd 247 or later** with `systemd-run` and working `nss-systemd` user lookup. Cloudmin's isolated workers and console relays depend on it; if a worker cannot start with its restrictions, the operation fails rather than running the tool as root.
 - **libvirt and QEMU** from the distribution, with the Perl `Sys::Virt` bindings. Cloudmin connects as root to the system connection (`qemu:///system`). Distribution socket permissions are kept. Rocky Linux and AlmaLinux also use EPEL for dependencies; Debian supplies `libsys-virt-perl` in main and Ubuntu in universe.
-- **Webmin** at the version released with Cloudmin 10. Cloudmin uses Webmin's authentication, permissions, UI widgets and HTTP APIs, and development installations need current Webmin sources for widgets such as `ui_action_button` and grouped image choices.
+- **Webmin 2.690 or later**. Cloudmin uses Webmin's authentication, permissions, UI widgets and HTTP APIs, and development installations need current Webmin sources for widgets such as `ui_action_button` and grouped image choices.
 - **EFI firmware** packages for UEFI guests, and the system CA certificate bundle for catalogue downloads.
 
 ### Optional tools
@@ -37,17 +37,19 @@ The Cloudmin overview shows host details and requirements. Healthy details can b
 
 ### Module Configuration
 
-Settings are grouped by purpose: host connection and overview, virtual machine lists and details, creation, remote connections, backups, snapshots, images, networking and storage. Choose a category to edit its settings. These settings apply to all Cloudmin users on the host without changing their permissions or the data collected.
-
-You can set the libvirt connection URI, bridge confirmation timeout, maximum image file size, default SSH authentication method, remembered Remote Access tab, automatic SSH connection, Webmin connection warning, pre-generated passwords and host-managed SSH keys. Edit creation defaults in **System Settings → Machine Templates** and **Resource Plans**; administrators can override them on the creation form without changing the saved presets or existing virtual machines. Creation checks host capacity, available space and image requirements.
-
-Choose columns for virtual machines, imported images, the image catalogue, networks, storage pools and volumes, backups, backup schedules and the host snapshot list. Names always remain visible. Virtual machine and imported image states, backup schedule status and snapshot history position also remain visible.
+Module settings apply to all users on the host. They cover the host overview, machine lists, creation, remote connections, backups, snapshots, images, networking, storage, statistics, notifications and startup.
 
 Choose which sections start expanded on creation and backup forms and virtual machine detail pages. Advanced image import options and healthy host details can also start open. Failed host requirements are always shown to host administrators. Collapsed sections can still be opened on the page.
 
 Images, networking and storage remember the last selected tab by default, separately for each Webmin user. Links to a specific tab override the saved choice. With this setting off, images opens the imported image list; networking and storage open their overviews. Read-only users can use saved choices but cannot update them.
 
 Image settings choose a default import pool and whether the catalogue shows the host architecture or all architectures. By default, pool selection is automatic and only the host architecture is shown. An unavailable preferred pool falls back to automatic selection. Snapshot notes appear in each virtual machine's history by default; hiding them does not delete them.
+
+### Preload libraries at startup
+
+By default, Webmin loads all Cloudmin libraries at startup, including installed Pro features. This can speed up requests but uses more memory. To save memory, preload only the core libraries or turn preloading off. The remaining libraries load as needed.
+
+Changing the preload mode restarts Webmin. Virtual machines and the live status service keep running. Upgrades restart Webmin when preloading is enabled. If you edit a preloaded file by hand, restart Webmin to use the new code.
 
 ### What is not managed
 
