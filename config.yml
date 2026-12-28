@@ -154,7 +154,7 @@ params:
   hideEditPost: false
   # edit posts
   editPost:
-    URL: "https://github.com/virtualmin/cloudmin.com/tree/main/content"
+    URL: "https://github.com/virtualmin/cloudmin.com/blob/master/content"
     Text: "Suggest Changes"
     appendFilePath: true
 
