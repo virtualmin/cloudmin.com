@@ -9,7 +9,7 @@ weight: 800000
 
 > ##### What is Cloudmin 10?
 
-A rewrite of Cloudmin around libvirt, the standard Linux API for managing virtual machines. It manages QEMU/KVM guests on a Linux host from inside Webmin, and adds images, templates, jobs, permissions, consoles, snapshots, clones and backups on top of libvirt. See [What is Cloudmin 10](/docs/getting-started/what-is-cloudmin-10/).
+A rewrite of Cloudmin around libvirt, the standard Linux API for managing virtual machines. It manages QEMU/KVM guests on a Linux host from inside Webmin, and adds images, templates, jobs, permissions, consoles, snapshots, clones and backups on top of libvirt. See [What is Cloudmin 10](/docs/what-is-cloudmin-10/).
 
 > ##### Is Cloudmin 10 released?
 
@@ -35,7 +35,7 @@ No. Libvirt stores the virtual hardware, network and storage configuration, so s
 
 > ##### Which hosts are supported?
 
-Rocky Linux 10, AlmaLinux 10, Debian 13 and Ubuntu 26.04, on x86-64 or ARM64 with KVM available. See [OS Support](/docs/os-support/).
+Rocky Linux 10, AlmaLinux 10, Debian 13 and Ubuntu 26.04, on x86-64 or ARM64 with KVM available. See [OS Support](/docs/installation/os-support/).
 
 > ##### Should I install libvirt, QEMU or Webmin first?
 

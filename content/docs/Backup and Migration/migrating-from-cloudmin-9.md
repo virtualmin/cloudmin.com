@@ -11,7 +11,7 @@ weight: 2720000
 
 Cloudmin 10 breaks internal compatibility with Cloudmin 9 on purpose, but it must not break user data. Existing KVM installations get a visible, tested import and rollback path, and Cloudmin 9 stays available and maintained for Xen users while the KVM line matures.
 
-### The planned importer {{< planned >}}
+### The planned importer {{< planned >}} {#the-planned-importer}
 
 The importer is a separate tool, never a package side effect:
 

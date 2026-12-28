@@ -11,7 +11,7 @@ Getting started with Cloudmin takes a few steps on a fresh host, using our autom
 {{< alert warning exclamation-triangle "Cloudmin 10 is in development" "There is no stable Cloudmin 10 repository yet. The installer uses the `unstable` channel. Use it on test hosts, read the [feature status](/docs/roadmap/) page, and keep Cloudmin 9 for production Xen hosts." >}}
 
 ### Install your operating system
-Start with a freshly installed [supported host OS](/docs/os-support/): Rocky Linux 10, AlmaLinux 10, Debian 13 or Ubuntu 26.04, on x86-64 or ARM64. The host needs CPU virtualization extensions and a working `/dev/kvm`. Installing inside another hypervisor works when nested virtualization is enabled. A minimal server installation is ideal; Cloudmin installs what it needs.
+Start with a freshly installed [supported host OS](/docs/installation/os-support/): Rocky Linux 10, AlmaLinux 10, Debian 13 or Ubuntu 26.04, on x86-64 or ARM64. The host needs CPU virtualization extensions and a working `/dev/kvm`. Installing inside another hypervisor works when nested virtualization is enabled. A minimal server installation is ideal; Cloudmin installs what it needs.
 
 {{< alert primary question "" "Don't pre-install or pre-configure libvirt, QEMU or Webmin. The installer expects a clean supported OS and uses only the distribution's hypervisor packages. Add third-party repositories only after installing Cloudmin, and with caution." >}}
 

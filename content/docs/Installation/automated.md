@@ -7,7 +7,7 @@ weight: 2030000
 ---
 
 ### Recommended host specifications
-- A freshly installed [supported OS](/docs/os-support/) with CPU virtualization extensions and a working `/dev/kvm`
+- A freshly installed [supported OS](/docs/installation/os-support/) with CPU virtualization extensions and a working `/dev/kvm`
 - Enough memory for the host plus the guests you plan to run; the installer can add managed swap
 - Local disk space for images and guest disks, or an NFS mount you intend to use as a pool
 - A fully qualified host name if you plan to install Virtualmin inside guests and reach them by name
@@ -78,6 +78,6 @@ Log in to Webmin at `https://your-hostname:10000` and open **Cloudmin**. The ove
 ### Troubleshooting
 
 - **Nested virtualization.** Enable nested KVM in the outer hypervisor. The appliance boot check fails otherwise.
-- **Ubuntu 26.04 ARM64 under UTM.** A kernel boot failure has been reproduced in that environment; see [OS Support](/docs/os-support/#notes-on-specific-environments).
+- **Ubuntu 26.04 ARM64 under UTM.** A kernel boot failure has been reproduced in that environment; see [OS Support](/docs/installation/os-support/#notes-on-specific-environments).
 - **Repository problems.** Run `cloudmin-install.sh --setup --yes` to configure repositories and their prerequisites again without reinstalling.
 - **Readiness failures after installation.** The Cloudmin overview lists failed requirements with the capability that is missing and how to fix it. See [Host requirements](/docs/installation/host-requirements/).
