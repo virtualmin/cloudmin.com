@@ -5,24 +5,40 @@ author: "Ilia Ross"
 weight: 2810000
 ---
 
-The web interface, the command line and remote clients share one versioned API for virtual machine creation, power controls, management, cloning, backups, restore, host storage, statistics, notifications and Pro SSH key management. The UI calls it internally; `api.cgi` exposes it over HTTP. The `cloudmin` command uses the same API on the host.
+The web interface, the local `cloudmin` command and the remote API use the same code to manage virtual machines. The remote endpoint `api.cgi` accepts only dedicated API accounts. Ordinary Webmin logins, including `root`, cannot use it.
+
+### Set up API access
+
+Create an account under **System Settings → API Access** or use [create-api-account](/docs/development/api-programs/create-api-account/). New accounts have no actions. Choose which virtual machines the account can manage before granting actions. By default, each grant covers all current and future machines. A grant for one action, such as `start`, does not grant other power controls.
+
+For provisioning, assign allowed templates and plans and choose a default for each. Grant `create` for both preview and creation, `status` to follow the job and `webmin_login` if the integration needs to create a customer login with the virtual machine. An API account's address restrictions apply to the integration. A customer can sign in from a different address.
+
+Choose a unique account name and a password of at least 24 characters that meets the host's Webmin password rules. You can restrict client addresses with `ip-mode` and `ips`. Disabling an API account blocks further requests. Deleting it leaves its virtual machines in place. A replacement account with the same name does not inherit ownership.
 
 ### Requests and responses
 
-Send a JSON object or form fields with an `action`. Responses are JSON with `version: 1` and either `result` or `error`. Always check the `error` field: Webmin's CGI server returns HTTP 200 for JSON responses. Actions that make changes require POST and a signed `token` returned by the `options` action, which also lists the images, pools, networks, templates and plans available to the caller.
+Give each integration its own API account so you can control which actions it can run and which virtual machines it can manage. Use HTTP Basic authentication over HTTPS. To see the account's permissions, templates and plans, open `/server-manager/api.cgi?action=options` in a browser and sign in.
 
-HTTP clients must pass Webmin's referer check: send a `Referer` from the same Webmin origin, or use the supported `User-Agent: Webmin` API convention. Webmin authentication and Cloudmin module permissions apply. Delegated users can call `options` and use the permitted power and password reset actions on their assigned virtual machine UUIDs.
+Request `/server-manager/api.cgi?help=` to list the actions available to your account. For help with one action, use a URL such as `/server-manager/api.cgi?action=machines&help=`. Help shows the HTTP method and fields without running the action or issuing a token. Square brackets mark optional fields, `|` separates alternatives and `...` marks fields you can repeat.
+
+Send `action` and its fields as a JSON object or as form data. Use the CLI option names without the leading `--`. For example, `--memory 2G` becomes `"memory":"2G"` and `--memory-limit 4G` becomes `"memory-limit":"4G"`. Use `yes` or `no` for switches. To send several values, use a JSON array or repeat the form field.
+
+When a CLI option reads a file, send its contents in the request body. For example, use `password` for `--password-file`. Keep passwords out of URLs. Supply resource IDs and the current `revision` when required. Named CLI commands can look these up for you. The local `cloudmin api ACTION` command reads JSON from standard input.
+
+Reviews and changes require a POST request with a signed `token` from `options`. Read-only accounts receive no token. To confirm a destructive action, include `yes=1` when required.
+
+Each JSON response contains `"version": 1` and either `result` or `error`. Check for `error` even when the HTTP status is 200.
 
 ### Actions
 
 | Action | Purpose |
 | --- | --- |
-| `machines` | List visible virtual machines or read one by name or UUID |
-| `options` | Available images, pools, networks, templates, plans and a form token |
+| `machines` | List the machines you can access, filter by `state`, `template` or `plan`, or request one by exact `name` or UUID in `id` |
+| `options` | List allowed actions, templates, plans and inventory. Accounts that can make changes also receive a token |
 | `review` | Validate a creation request without creating anything; stores only a private password hash for reuse |
 | `create` | Create a virtual machine; repeated submissions of one attempt return the same job |
 | `status`, `list` | Read a job or the caller's recent jobs |
-| `start`, `shutdown`, `reboot`, `suspend`, `resume`, `reset`, `force_off`, `autostart` | Power controls; abrupt actions need `confirm` |
+| `start`, `shutdown`, `reboot`, `suspend`, `resume`, `reset`, `force_off`, `autostart` | Pass the machine's UUID in `id`. Confirm `reset` and `force_off` with `yes=1` |
 | `reset_password` | Change a guest account through the guest agent |
 | `update`, `add_disk`, `grow_disk`, `attach_disk`, `detach_disk`, `delete_disk`, `delete` and related actions | Offline and live hardware management |
 | `clone` | Full clone with a new identity or an unchanged stopped copy |
@@ -30,23 +46,50 @@ HTTP clients must pass Webmin's referer check: send a `Referer` from the same We
 | `snapshot_create`, `snapshot_restore`, `snapshot_delete` | Disk snapshots |
 | `capture_image` | Image capture, with the Cloudmin Pro extension |
 
-Passwords and license credentials are removed from input before anything is logged or rendered. Review stores a password hash privately for one day, bound to the token, attempt ID, Webmin user and initial username, so a following `create` can omit `password`. Responses never contain passwords or hashes.
+Cloudmin removes passwords and license credentials from creation requests before logging or displaying them. If you send a password to `review`, Cloudmin keeps a private hash for up to one day. Neither `review` nor `create` returns the password or its hash.
+
+To reuse the hash, omit `password` from `create` and use the same account, token and guest username. If you supplied an `attempt` ID, reuse it too. For automatic login through Webmin's Servers Index, include the password again in the local `create` request.
+
+Send the virtual machine's UUID in `id` for these actions.
+
+- To reset a guest password, send `user` and `password` with `reset_password`.
+- To control whether a guest starts with the host, send `autostart=yes` or `autostart=no` with `autostart`.
+- To clone a guest, send `new-name` and the current `revision` with `clone`. The default is `mode=prepared`. For a stopped copy that keeps the guest settings, send `mode=unchanged`, `confirm-unchanged=1`, `start=no` and `autostart=no`.
+- To capture an image, send `image-name`, `pool` and the current `revision` with `capture_image`.
+- To back up a guest, send `dest-mode` and `dest-path` with `backup`.
+
+Without a unit suffix, Cloudmin reads disk sizes in GiB and memory sizes in MiB. Results use `disk_gib` and `memory_mib`.
+
+### Manage API accounts
+
+These actions require access to all virtual machines and a separate grant for each action. An API account can manage only the accounts it created directly.
+
+| Action | Fields |
+| --- | --- |
+| `api_accounts` | List the accounts you manage and their IDs |
+| `create_api_account` | Supply `name` and `password`. Set `actions`, `vms`, `templates`, `plans`, `default-template` and `default-plan` as needed |
+| `modify_api_account` | Supply the current account `id` and `name` with the fields to change. Omitted values stay the same |
+| `delete_api_account` | Supply `id`, `name` and `yes=1` |
+
+An account can grant only actions, templates and plans it has itself. If its client addresses are restricted, delegated accounts must keep the same restriction. Removing a grant also removes it from accounts further down the chain. Disabling or deleting the parent account blocks access through it.
 
 ### SSH keys (Pro)
 
-Saved-key and guest-key actions require Cloudmin Pro and host administrator access. They complete synchronously. `ssh_keys` and `guest_ssh_keys` allow GET without a token; changes and private-key downloads require manage access, POST, a signed token and a writable session.
+Each SSH key action requires Cloudmin Pro and permission to run that action. Managing saved keys also requires access to all virtual machines. These actions return the result directly.
+
+Use GET without a token for `ssh_keys` and `guest_ssh_keys`. Changes and private key downloads require POST and a signed token.
 
 | Action | Purpose |
 | --- | --- |
 | `ssh_keys` | List saved public keys, or read one with `key` |
-| `save_ssh_key` | Generate or import a key; supply `key` and `revision` to edit its name or automatic setting |
-| `delete_ssh_key` | Delete a library entry using `key`, `revision` and `confirm=1` |
+| `save_ssh_key` | Supply a `name` to generate a key. To import one, include `data` and either `source=public` or `source=private`. To edit the name or `automatic` setting, include `key` and `revision` |
+| `delete_ssh_key` | Remove a saved key from the library with `key`, `revision` and `yes=1` |
 | `download_ssh_key` | Return a generated private key in the `private` field; imported private keys are not retained |
-| `guest_ssh_keys` | List an existing account's keys using the virtual machine `id` and `username` |
-| `add_guest_ssh_key` | Add a saved `key` or `public` key text to that account |
-| `remove_guest_ssh_key` | Remove a guest entry using `id`, `username`, the guest `key` ID, `revision` and `confirm=1` |
+| `guest_ssh_keys` | List the keys for an existing guest account. Supply the machine's UUID in `id` and the account name in `user` |
+| `add_guest_ssh_key` | Supply `id` and `user`, then pass the public key text in `public-key` or a saved key ID in `key`. Using a saved key also requires `ssh_keys` and access to all virtual machines |
+| `remove_guest_ssh_key` | Supply `id`, `user`, the guest key ID in `key`, the current `revision` and `yes=1` |
 
-Guest operations require a running virtual machine and an agent that supports SSH key commands. A guest key ID comes from `guest_ssh_keys` and differs from a saved library key ID. Ordinary lists never return private keys. See [SSH Keys](/docs/remote-access/ssh-keys/) for the web interface and CLI.
+Guest operations require a running virtual machine and a guest agent that supports SSH key commands. A guest key ID comes from `guest_ssh_keys` and differs from a saved library key ID. Ordinary lists never return private keys. See [SSH Keys](/docs/remote-access/ssh-keys/) for the web interface and CLI.
 
 ### Notifications
 
@@ -82,7 +125,13 @@ Host queries and exports require host-administrator access. Delegated users can 
 
 ### Host license
 
-`license` returns public license status and accepts GET without a token. `check_license` refreshes it; `change_license` takes `serial` and `license_key`; `deregister_license` removes saved license and repository credentials and requires `confirm=1`. All license actions require host access. Writes also require POST, a signed token and a writable session. These repair actions remain available when licensing blocks new changes. See [License Manager](/docs/getting-started/license-manager/) for grace periods and the operations that continue after expiry.
+Each host license action requires its own permission and access to all virtual machines. These actions remain available when a license problem blocks other changes.
+
+Use GET with `license` to read the current status without a token. The response omits the license key. Cloudmin GPL does not require a license.
+
+In Cloudmin Pro, use `check_license` to refresh the status. To change the host license, send `serial` and `key` with `change_license`. To remove the saved license and repository credentials, send `deregister_license` with `yes=1`.
+
+See [License Manager](/docs/administration/license-manager/) for grace periods and the operations that continue after expiry.
 
 ### Host storage
 
@@ -118,4 +167,4 @@ SSH key management commands appear in GPL help with `(Pro)` in their description
 ### Planned
 
 - A machine-readable API schema and generated reference documentation {{< planned >}}
-- Revocable API credentials limited to individual actions, and automation credentials for projects {{< planned >}}
+- Automation credentials for projects {{< planned >}}

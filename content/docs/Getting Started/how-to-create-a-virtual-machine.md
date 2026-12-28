@@ -50,4 +50,6 @@ Choose a Virtualmin GPL or Pro template to install a complete hosting stack insi
 
 ### From the command line or API
 
-The same creation runs through `api.pl` on the host or the HTTP API with a signed token. See [Virtual machine API](/docs/development/virtual-machine-api/).
+On the Cloudmin host, run `cloudmin create-system` as root. To submit a JSON request instead, pass it to `cloudmin api create` on standard input.
+
+For the [remote API](/docs/development/virtual-machine-api/), give a dedicated API account permission to run `create` and assign it a template and a plan. To create a customer login as well, grant `webmin_login` and include `webmin-user` and `webmin-password` in the request. The [create-system command](/docs/development/api-programs/create-system/) takes `--webmin-user` and `--webmin-password-file`.
