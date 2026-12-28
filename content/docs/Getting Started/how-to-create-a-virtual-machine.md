@@ -24,7 +24,7 @@ Log in to Webmin as a host administrator and open **Cloudmin**. The overview sho
 
    In Cloudmin Pro, **Add saved key** inserts a public key from the [SSH Keys library](/docs/remote-access/ssh-keys/). Keys marked **Automatic** are already included and cannot be selected again. Password login stays enabled when selected. GPL accepts pasted public keys without the library.
 
-   To let a customer sign in to Cloudmin, select **Webmin login** under **Access** and enter a separate username and password. The host and plan must allow new logins. The customer gets access only to this virtual machine, with the [permissions set by the plan](/docs/administration/how-to-delegate-access/).
+   If the host and plan allow **Webmin login**, you can create a customer login under **Access** or select an existing one. A new login gets the [permissions set by the plan](/docs/administration/how-to-delegate-access/). An existing login keeps its password and permissions.
 
 4. **Review the summary**  
    A summary below the selectors shows the image, any download still needed, CPU, memory, disk size, network, addressing mode and software. It updates when you change a preset or edit a field.

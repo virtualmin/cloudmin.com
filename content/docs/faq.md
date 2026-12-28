@@ -75,7 +75,7 @@ Creation is a durable job. On failure it removes the resources it created and re
 
 > ##### Can I give a user access to one virtual machine only?
 
-Yes. Create a [dedicated Webmin login](/docs/administration/how-to-delegate-access/) with the virtual machine or add it later. The customer signs in to the Cloudmin host and sees only that machine. Deleting the virtual machine also removes its dedicated login.
+Yes. Create a [customer Webmin login](/docs/administration/how-to-delegate-access/) with the virtual machine or add it later. The customer sees only that machine unless you assign others to the same login. Cloudmin deletes the login when you remove the last assignment.
 
 > ##### Can customers change their own CPU, memory or disk size?
 

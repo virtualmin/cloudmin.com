@@ -47,7 +47,7 @@ Add, change or remove NICs on a stopped guest, choosing a libvirt network or a h
 
 ### Customer Webmin login
 
-A host administrator can [create a login, reset its password or remove it](/docs/administration/how-to-delegate-access/) even while the virtual machine is stopped. This login gives the customer access to Cloudmin on the host. Deleting the virtual machine through Cloudmin removes its dedicated login.
+A host administrator can [assign a new or existing customer login, reset its password or remove access](/docs/administration/how-to-delegate-access/) even while the virtual machine is stopped. The customer signs in to the Cloudmin host. A password reset affects every machine assigned to the login. Removing access or deleting the machine through Cloudmin removes the login only if this was its last machine.
 
 ### Guest password reset
 
@@ -70,4 +70,4 @@ Creation, cloning, backups, restores, captures and offline hardware changes run 
 
 ### Changes made outside Cloudmin
 
-Libvirt is the source of truth, so machines changed or created with `virsh` or virt-manager appear in Cloudmin. Deleting a guest with external tools does not run Cloudmin's cleanup: check for a dedicated Webmin login and remove it along with its managed SSH key, serial logs and Servers Index entry separately in that case. Adopting guests defined outside Cloudmin with full management is {{< planned >}}.
+Libvirt is the source of truth, so machines changed or created with `virsh` or virt-manager appear in Cloudmin. Deleting a guest with external tools does not run Cloudmin's cleanup: check the customer's Webmin permissions and remove the stale assignment. Also remove the machine's managed SSH key, serial logs and Servers Index entry separately in that case. Adopting guests defined outside Cloudmin with full management is {{< planned >}}.

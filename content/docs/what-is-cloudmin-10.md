@@ -38,7 +38,7 @@ Downloads, host-file reads, checksum checks, disk inspection, SSH key validation
 - NAT, routed and isolated networks and guided host bridges
 - Storage pools on directories, NFS and LVM volume groups, with volume inventory
 - Live status in the browser and access to one or more virtual machines for existing Webmin users
-- [Customer logins](/docs/administration/how-to-delegate-access/) for individual virtual machines, with permissions and resource limits set by plan
+- [Customer logins](/docs/administration/how-to-delegate-access/) for one or more virtual machines, with permissions and resource limits set by plan
 - Dedicated [API accounts](/docs/development/virtual-machine-api/) for provisioning and automation
 - [Plugins](/docs/development/plugins/) for virtual machine actions, dashboard sections, plan settings and provisioning checks
 - [Notifications](/docs/notifications/overview/) for resource use, guest health and failed jobs, with nine delivery methods in GPL and Pro

@@ -8,11 +8,11 @@ Host administrators can enable customer logins and installed plugins under **Sys
 
 ### Webmin login
 
-Enable this feature to give a customer a [dedicated login for one virtual machine](/docs/administration/how-to-delegate-access/). The resource plan must also allow new logins. The count includes only dedicated logins. Assigning a virtual machine to an existing Webmin user leaves the count unchanged.
+Enable this feature to [create a customer login or assign an existing one](/docs/administration/how-to-delegate-access/). The resource plan must also allow logins. Each machine with a Cloudmin customer login counts once, even if several machines share the same login. Manual assignments in Webmin do not count.
 
-Choosing **Default?** preselects login creation in the browser when the plan allows it. You still supply a username and password. The CLI and API create a login only when you supply both credentials.
+Choosing **Default?** preselects a new login in the browser when the plan allows it. You can still select an existing login or skip the login. The CLI and API require an explicit request.
 
-Disabling the feature clears the browser default and prevents new logins. Existing customers keep access, and each plan keeps its permission settings.
+Disabling the feature clears the browser default and blocks new assignments. Existing customers keep access, and each plan keeps its permission settings.
 
 ### Installed plugins
 
@@ -22,7 +22,7 @@ A plugin that provides only host settings can show zero machines. If Cloudmin ca
 
 ### From the command line
 
-Run these commands as root on the host to enable customer logins, allow them in the default plan and list virtual machines with a dedicated login.
+Run these commands as root on the host to enable customer logins, allow them in the default plan and list virtual machines with a Cloudmin customer login.
 
 ```sh
 cloudmin list-features

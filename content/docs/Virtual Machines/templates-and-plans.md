@@ -9,9 +9,9 @@ A template sets the image, storage, guest accounts, network, software and boot o
 
 ### Customer permissions and limits
 
-The host and the plan must both allow [new Webmin logins](/docs/administration/features-and-plugins/). You can choose the [default permissions](/docs/administration/how-to-delegate-access/#choose-what-customers-can-do) separately for each plan. A new plan inherits the default plan's settings. A copy inherits the source plan's settings.
+The host and the plan must both allow [Webmin login assignments](/docs/administration/features-and-plugins/). You can choose the [default permissions](/docs/administration/how-to-delegate-access/#choose-what-customers-can-do) separately for each plan. A new plan inherits the default plan's settings. A copy inherits the source plan's settings.
 
-Cloudmin saves the permissions when it accepts a creation request. If you add a login to an existing virtual machine, it gets the defaults in effect when you add it. Changing the defaults leaves queued jobs and existing logins alone.
+Cloudmin saves a new login's permissions when it accepts a creation request. If you create a login later, it gets the plan's current defaults. Assigning an existing login keeps its permissions. Each machine keeps its own resource limits.
 
 CPU, memory and system disk changes each require a separate permission. Cloudmin checks the **current limits of the original plan** when the customer saves a change. The machine's own CPU and memory maximums also apply.
 

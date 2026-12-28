@@ -7,18 +7,20 @@ aliases:
   - /docs/getting-started/how-to-delegate-access/
 ---
 
-For one customer and one virtual machine, create a dedicated Webmin login. The customer signs in to **the Cloudmin host** at `https://host.example.com:10000/` with the username and password you give them. They can see only their machine. They do not need Webmin installed inside the guest.
+A customer can use one Webmin login for several virtual machines. They sign in to **the Cloudmin host** at `https://host.example.com:10000/` and see only their assigned machines. They do not need Webmin installed inside the guests.
 
-For someone who manages several machines, [assign them to an existing Webmin user](#assign-several-machines). For a script or billing system, use a [dedicated API account](/docs/development/virtual-machine-api/) instead.
+You can also [assign machines to an ordinary Webmin user or group](#assign-several-machines). For a script or billing system, use a [dedicated API account](/docs/development/virtual-machine-api/).
 
 ### Create a customer login
 
 1. Enable **Webmin login** under **System Settings → Features and Plugins**. New installations have this feature disabled. Select **Default?** if you want it preselected when you create a virtual machine in the browser.
 2. In **System Settings → Resource Plans**, edit the plan. Check **Webmin login** under **Allowed virtual machine features** and review **Default Webmin login permissions**.
-3. For a new machine, enable **Webmin login** under **Create Virtual Machine → Access**. For an existing machine, use **Edit Virtual Machine → Access → Webmin password**.
-4. Choose a username unused by Webmin or Unix on the host. Use up to 64 lowercase ASCII letters, digits, underscores or hyphens, starting with a letter. The names `root`, `admin`, `sysadm` and `webmin` are reserved. The password must have at least 12 characters and meet the host's Webmin password rules.
+3. For a new machine, find **Webmin login** under **Create Virtual Machine → Access**. For an existing machine, use **Edit Virtual Machine → Access → Webmin password**.
+4. Choose **Create a new login** or **Use an existing login**. If you already created a customer login in Cloudmin, select it from the list to give that customer access to this machine. They keep their password and permissions.
 
-Cloudmin creates the host login after defining the machine and before starting it. The guest's own username, password and SSH keys stay separate. The host needs no Unix account for the customer. Only the host’s `root` login can use the [guest Webmin proxy](/docs/remote-access/webmin-access/).
+For a new login, choose a username unused by Webmin or Unix on the host. Use up to 64 lowercase ASCII letters, digits, underscores or hyphens, starting with a letter. The names `root`, `admin`, `sysadm` and `webmin` are reserved. The password must have at least 12 characters and meet the host's Webmin password rules.
+
+When creating a machine, Cloudmin assigns the login after defining the machine and before starting it. The guest's own username, password and SSH keys stay separate. The host needs no Unix account for the customer. Only the host’s `root` login can use the [guest Webmin proxy](/docs/remote-access/webmin-access/).
 
 If the login option is missing, check both the [host setting](/docs/administration/features-and-plugins/) and the machine's original plan. For a machine created without a plan, Cloudmin uses the current default plan for login settings.
 
@@ -41,17 +43,19 @@ Every assigned user can view the machine's details, live status, [statistics](/d
 | `edit_boot` | Change the first boot device and the boot menu | No |
 | `edit_link` | Connect or disconnect an existing network interface | No |
 
-To change an **existing login**, open **Webmin → Webmin Users** and select **Cloudmin** for that user. Changing the [plan defaults](/docs/virtual-machines/templates-and-plans/#customer-permissions-and-limits) affects future logins only. The customer's assignment stays fixed to one virtual machine.
+To change an **existing login**, open **Webmin → Webmin Users** and select **Cloudmin** for that user. Changing the [plan defaults](/docs/virtual-machines/templates-and-plans/#customer-permissions-and-limits) affects future logins only. The same permissions apply to every machine assigned to the login.
 
 Customers can resize a machine only within its original plan's current limits and its hardware limits. Only a host administrator can raise hardware limits, attach devices, switch networks or set bandwidth limits. Creating or deleting virtual machines, managing snapshots and backups, and changing host settings also require a host administrator.
 
 ### Reset a password or remove a login
 
-Use **Edit Virtual Machine → Access → Webmin password** even when the virtual machine is stopped. Resetting the password or removing the login signs the customer out of Webmin. Both actions leave the virtual machine and its guest accounts intact. Unlock a locked login in Webmin before resetting its password.
+Use **Edit Virtual Machine → Access → Webmin password** even when the virtual machine is stopped. Resetting the password signs the customer out of Webmin and changes the password for all assigned machines. Guest passwords stay unchanged. Unlock a locked login in Webmin before resetting its password.
 
-Disabling new logins leaves existing ones active. You can still reset or remove them. Deleting a virtual machine through Cloudmin also removes its dedicated login. To change a password **inside the guest**, use [guest password reset](/docs/virtual-machines/managing-virtual-machines/#guest-password-reset).
+Removing a login from a machine or deleting the machine through Cloudmin ends only that assignment. Cloudmin deletes the login when the customer has no machines left. Disabling new assignments leaves existing ones active. You can still reset passwords or remove access. To change a password **inside the guest**, use [guest password reset](/docs/virtual-machines/managing-virtual-machines/#guest-password-reset).
 
 ### Assign several machines
+
+For a Cloudmin customer login, repeat the assignment for each machine.
 
 An ordinary Webmin user with unrestricted Cloudmin access can administer the host. To limit access, edit the Cloudmin permissions for the user or group in **Webmin → Webmin Users**.
 
