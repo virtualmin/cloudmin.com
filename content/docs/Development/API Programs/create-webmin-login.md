@@ -4,13 +4,14 @@ date: 2026-12-28
 weight: 2843020
 ---
 
-### Creates a customer Webmin login for an existing machine
+### Assigns a new or existing customer login to a machine
 
 ```text
 cloudmin create-webmin-login [--multiline | --json]
                              (--name name | --id uuid)
-                             --webmin-password-file file|-
-                             --webmin-user value
+                             [--existing-webmin-user value]
+                             [--webmin-password-file file|-]
+                             [--webmin-user value]
 ```
 
 
@@ -18,15 +19,22 @@ You can add a login to a local machine even when it is stopped. The host and the
 
 Choose a username that no Webmin or Unix account on this host uses. The password must be at least 12 characters long and meet the host's Webmin password rules.
 
-The customer can access only this machine. The login receives the plan's current default permissions. Later changes to the defaults leave existing logins unchanged.
+A new login receives the plan's current default permissions.
 
 ```sh
 cloudmin create-webmin-login --id UUID --webmin-user customer \
     --webmin-password-file /root/webmin-password
 ```
 
+To give an existing customer access to another machine, supply only the login name. The login keeps its password and permissions. Each machine keeps its own resource limits.
+
+```sh
+cloudmin create-webmin-login --id UUID --existing-webmin-user customer
+```
+
 Options:
 
+- `--existing-webmin-user value`: Assign an existing Cloudmin customer login.
 - `--id uuid`: Source virtual machine UUID.
 - `--name name`: Source virtual machine name.
 - `--webmin-password-file file|-`: Webmin password file, or - to read from standard input.

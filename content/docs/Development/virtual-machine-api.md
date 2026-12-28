@@ -103,16 +103,18 @@ A single change can use a string such as `"force=no"`. Use the [permission IDs](
 
 ### Customer Webmin logins
 
-To include a [customer login](/docs/administration/how-to-delegate-access/) in `review` or `create`, send both `webmin-user` and `webmin-password` in the request body. Omit both to skip login creation. The browser default has no effect. The host and plan must allow new logins. The plan supplies the initial permissions. A retry must use the same username and cannot change the password.
+To create a [customer login](/docs/administration/how-to-delegate-access/) in `review` or `create`, send `webmin-user` and `webmin-password`. The plan supplies the initial permissions. To assign an existing Cloudmin customer login, send only `existing-webmin-user` with the username. It keeps its password and permissions. Omit all three fields to skip the login. The host and plan must allow assignments. A retry must keep the same login choice and username. It cannot change the password.
+
+Assigning an existing login or resetting a shared password requires API access to all virtual machines.
 
 For an existing virtual machine, grant `get_webmin_login` and each permitted change separately. The provisioning grant `webmin_login` does not cover these operations. Supply its UUID in `id`, even when the machine is stopped.
 
 | Action | Request and result |
 | --- | --- |
-| `get_webmin_login` | Returns `available` and, for an existing login, `webmin_user` and `locked` |
-| `create_webmin_login` | Send `webmin-user` and `webmin-password` to create a login with the plan's current defaults |
-| `reset_webmin_password` | Send `webmin-password` to reset an unlocked login and sign the customer out |
-| `delete_webmin_login` | Send `yes=1` to sign the customer out and remove the login. The virtual machine and its guest accounts remain intact |
+| `get_webmin_login` | Returns `available` and, for an existing login, `webmin_user`, `locked` and `shared` |
+| `create_webmin_login` | Send `webmin-user` and `webmin-password` for a new login or `existing-webmin-user` to assign an existing one |
+| `reset_webmin_password` | Send `webmin-password` to reset an unlocked login and sign the customer out. The new password applies to all assigned machines |
+| `delete_webmin_login` | Send `yes=1` to remove access to this machine. Cloudmin deletes the login after the last assignment ends |
 
 Call `get_webmin_login` before each change. If `available` is zero, Cloudmin cannot manage a login for this virtual machine. Otherwise, send the returned `revision` with the signed `token` and `id` in the POST request. Read-only mode omits the revision. Disabling new logins still allows resets and removals.
 
@@ -212,7 +214,7 @@ For LVM, unregister the parent volume group. Stopping it deactivates every logic
 
 For remote `review` and `create` requests, give the API account the `create` permission and assign it a template and a plan. Send `name` and any `password` or `ssh-key` the template requires. Pass the IDs in `template` and `plan`. You can omit either field if the account has a default for it. To retry a request, reuse the same token and any `attempt` ID you supplied.
 
-For customer logins, include [both Webmin credentials](#customer-webmin-logins) with the creation request. The API account cannot override the plan's defaults for the new login.
+For customer logins, include [new credentials or an existing username](#customer-webmin-logins) with the creation request. The API account cannot override the plan's defaults for a new login.
 
 The plan sets the machine's size. The template controls the storage pool and network. For each automatic setting, Cloudmin uses the resource named `default` or the first available one if none has that name. Remote creation requests cannot override the pool or network.
 

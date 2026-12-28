@@ -22,6 +22,7 @@ cloudmin create-system [--multiline | --json]
                        [--desc value]
                        [--disk size]
                        [--dns value]
+                       [--existing-webmin-user value]
                        [--firmware auto|efi|bios]
                        [--gateway4 value]
                        [--gateway6 value]
@@ -75,11 +76,11 @@ Use `list-images`, `list-pools` and `list-networks` to find available choices. I
 
 - Customer access to Cloudmin
 
-Supply both `--webmin-user` and `--webmin-password-file` to create a customer Webmin login on this host. Omit both to skip login creation. The host and plan must allow new logins. If you omit `--plan`, Cloudmin uses only the login settings from the default plan.
+Supply both `--webmin-user` and `--webmin-password-file` to create a customer Webmin login on this host. Use `--existing-webmin-user NAME` alone to assign an existing customer login. Omit all three to skip the login. The host and plan must allow logins. If you omit `--plan`, Cloudmin uses only the login settings from the default plan.
 
 Choose an unused username. The password must be at least 12 characters long and meet the host's Webmin password rules. Use `--webmin-password-file -` to read the password from a pipe or redirected file. Only one option can read standard input.
 
-Cloudmin saves the plan's login permissions when you submit the request. The customer can access only this machine. The login is separate from the guest account and works with cloud images and installer ISOs. Deleting the machine removes its dedicated login.
+Cloudmin saves the plan's default permissions for new logins when you submit the request. Existing logins keep their permissions. The login is separate from the guest account and works with cloud images and installer ISOs. Deleting the last assigned machine removes the login.
 
 - Guest access and networking
 
@@ -137,6 +138,7 @@ Options:
 - `--desc value`: Description.
 - `--disk size`: Total disk capacity; bare values use GiB.
 - `--dns value`: Space- or comma-separated DNS servers.
+- `--existing-webmin-user value`: Assign an existing Cloudmin customer login.
 - `--firmware auto|efi|bios`: Guest firmware.
 - `--gateway4 value`: IPv4 gateway.
 - `--gateway6 value`: IPv6 gateway.
