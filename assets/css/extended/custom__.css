@@ -210,22 +210,29 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     opacity: 0.26;
 }
 
-/* Two-column hero on wide screens: the copy on the left, an orbit diagram on
-   the right showing the controller, the hosts it manages and their guests.
-   The hero widens so the diagram can take real space instead of floating. */
+/* Keep the mascot clear of the diagram caption and its link above the grid. */
+.page-index .index-page-intro-container-inner-content-alien {
+    left: auto;
+    right: max(16px, 2vw);
+    width: clamp(60px, 5.5vw, 76px);
+    height: auto;
+    aspect-ratio: 10 / 11;
+    transform: none;
+    z-index: 5;
+}
+
+.page-index .index-page-hero {
+    width: min(1400px, 100%);
+    padding: clamp(32px, 5vh, 72px) clamp(24px, 5vw, 72px) 104px;
+    transform: none;
+}
+
 @media screen and (min-width: 1101px) {
     .page-index .index-page-hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(440px, 640px);
-        column-gap: clamp(32px, 4vw, 80px);
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        column-gap: clamp(32px, 4vw, 64px);
         align-items: center;
-        width: min(1520px, 100%);
-    }
-}
-
-@media screen and (min-width: 1101px) and (max-width: 1400px) {
-    .page-index .index-page-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
     }
 }
 
@@ -236,12 +243,69 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     min-width: 0;
 }
 
+.page-index .index-page-content-slogan-main {
+    font-size: clamp(2.4rem, 4.1vw, 3.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.page-index .index-page-content-slogan-sub {
+    max-width: min(44ch, 100%);
+    margin-top: 20px;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+    color: #c3cbd8;
+    opacity: 1;
+}
+
+.page-index .index-page-content-button {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.page-index .index-page-content-button .btn {
+    padding: 10px clamp(14px, 1.5vw, 22px);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.page-index .stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(183, 195, 216, 0.16);
+    font-family: inherit;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.page-index .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.page-index .stat-label {
+    color: #a4aebf;
+    font-size: 13px;
+    text-transform: none;
+    opacity: 1;
+}
+
 .page-index .index-page-hero-visual {
     position: relative;
-    width: 100%;
-    justify-self: end;
-    /* Sit higher than the copy so the diagram clears the floor */
-    transform: translateY(-4vh);
+    width: min(100%, max(380px, 100svh - 200px));
+    min-width: 0;
+    margin: 0;
+    justify-self: center;
 }
 
 .page-index .cm-orbits {
@@ -251,18 +315,18 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     overflow: visible;
 }
 
-/* Legend under the diagram, in the same monospace voice as the stats row */
+/* Keep the illustrative states separate from the planned feature caption. */
 .page-index .cm-orbits-legend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 6px 22px;
-    margin-top: 30px;
+    margin-top: 16px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11.5px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #8e97a8;
+    color: #a4aebf;
 }
 
 .page-index .cm-orbits-legend span {
@@ -287,8 +351,26 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     box-shadow: 0 0 8px rgba(255, 122, 31, 0.7);
 }
 
-.page-index .cm-orbits-count {
-    color: #d7dde8;
+.page-index .cm-orbits-caption {
+    margin-top: 12px;
+    color: #a4aebf;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.page-index .cm-orbits-planned {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 7px;
+    border: 1px solid rgba(255, 122, 31, 0.35);
+    border-radius: 4px;
+    color: #ffad76;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -303,11 +385,58 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     }
 }
 
+@media screen and (max-width: 600px) {
+    .page-index .index-page-hero {
+        padding-bottom: 170px;
+    }
+
+    .page-index .stats-container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 28px;
+    }
+
+    .page-index .stat-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+    }
+
+    .page-index .stats-container .stat-value {
+        min-width: 105px;
+    }
+}
+
+@media screen and (max-height: 560px) {
+    .page-index .index-page-hero {
+        display: flex;
+        padding-top: 28px;
+        padding-bottom: 100px;
+    }
+
+    .page-index .index-page-content-slogan-main {
+        font-size: 2rem;
+    }
+}
+
 /* Release marker: light monospace line with an orange status dot */
 .page-index .index-page-release-pill {
     color: #c9d1de;
     display: inline-flex;
     align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    white-space: normal;
+    margin-bottom: 20px;
+}
+
+.page-index .index-page-release-pill > span {
+    margin-left: 10px;
+}
+
+.page-index .index-page-hero a:focus-visible {
+    outline: 2px solid #ffad76;
+    outline-offset: 5px;
 }
 
 .page-index .index-page-release-pill:hover {
@@ -347,13 +476,13 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
 .page-index .index-page-content-button a.btn-danger {
     background-color: #e45e1b;
     border-color: #e45e1b;
-    box-shadow: 0 10px 34px -8px rgba(228, 94, 27, 0.6);
+    box-shadow: 0 6px 22px -8px rgba(228, 94, 27, 0.4);
 }
 
 .page-index .index-page-content-button a.btn-danger:hover {
     background-color: #ee6823;
     border-color: #ee6823;
-    box-shadow: 0 10px 38px -6px rgba(238, 104, 35, 0.65);
+    box-shadow: 0 8px 26px -8px rgba(238, 104, 35, 0.5);
 }
 
 .page-index .index-page-content-button a.btn-danger:hover:active,

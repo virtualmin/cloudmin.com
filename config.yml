@@ -119,8 +119,8 @@ params:
   author: Jamie Cameron, Joe Cooper, Ilia Ross
 
   index:
-    slogan: "Your own cloud, on hardware you control"
-    subSlogan: "Create, clone, snapshot and back up KVM virtual machines from your browser. Start from a cloud image or your own installer ISO, and run whatever your workloads need."
+    slogan: "Your own cloud,\non hardware you control"
+    subSlogan: "Create, clone and back up KVM virtual machines from your browser. Start with a cloud image or your own ISO."
 
     buttons:
       - url: "/download/"
@@ -130,17 +130,18 @@ params:
       - url: "/docs/"
         text: "Read the docs"
         class: "light"
-      - url: "/docs/roadmap/"
-        text: "Feature status"
+      # Temporary invitation while Cloudmin 10 is in development.
+      - url: "https://forum.virtualmin.com/t/cloudmin-active-users-survey-and-discussion/137967/59"
+        text: "Join the discussion"
         class: "light"
 
     stats:
-      - value: "Free"
-        label: "Unlimited VMs in GPL"
-      - value: "Live"
-        label: "Backups of running VMs"
-      - value: "Open"
-        label: "Plain libvirt, no lock-in"
+      - value: "Unlimited virtual machines"
+        label: "Free with Cloudmin GPL"
+      - value: "Live backups"
+        label: "Keep your guests running"
+      - value: "Standard libvirt"
+        label: "Your tools keep working"
 
   messages:
     thats-an-error: "THAT’S AN ERROR"
