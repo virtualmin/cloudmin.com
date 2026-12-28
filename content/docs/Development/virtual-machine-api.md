@@ -73,6 +73,20 @@ These actions require access to all virtual machines and a separate grant for ea
 
 An account can grant only actions, templates and plans it has itself. If its client addresses are restricted, delegated accounts must keep the same restriction. Removing a grant also removes it from accounts further down the chain. Disabling or deleting the parent account blocks access through it.
 
+### Features and resource plans
+
+Each action requires its own grant and access to all virtual machines. Use `webmin_login` as the built-in feature ID or `plugin:MODULE` for a plugin. Read the current settings before making a change. Include the returned `revision` and a signed `token` in the POST request.
+
+| Action | Request and result |
+| --- | --- |
+| `features` | Returns the host revision and each feature's ID, name, source, version, enabled state, default and machine count |
+| `feature_machines` | Send `feature` to list the ID, name and state of each matching virtual machine, including stopped ones |
+| `modify_feature` | Send `feature` and `enabled` or `default` with the revision from `features`. Only `webmin_login` accepts `default` |
+| `plan_features` | Send the `plan` ID to get its revision, `webmin_login`, `webmin_permissions` and `plugin_fields` |
+| `modify_plan_features` | Send `plan` and the revision from `plan_features` with one or more changes to `webmin-login`, `webmin-permission` or `plugin-field` |
+
+Plugin records include `hooks`. If a plugin fails to load, `unavailable` is `1`, `name` is the module ID, `hooks` is empty and `machines` is `null`. A failed count alone also returns `machines: null`. You can disable a failed plugin with `modify_feature`.
+
 ### SSH keys (Pro)
 
 Each SSH key action requires Cloudmin Pro and permission to run that action. Managing saved keys also requires access to all virtual machines. These actions return the result directly.
