@@ -39,4 +39,6 @@ Only the host's `root` Webmin login can register guests or use the Webmin tab. C
 
 ### Packages and scripts without Virtualmin
 
-Package-only and script-only setups need no Virtualmin resources and work with any supported cloud image. Use them to install an agent, join a configuration management system or seed an application. Scripts run only inside the guest and can read the initial username from `CLOUDMIN_GUEST_USER`.
+Package-only and script-only setups need no Virtualmin resources and work with any supported cloud image. Use them to install monitoring software, join a configuration management system or seed an application. Scripts run only inside the guest and can read the initial username from `CLOUDMIN_GUEST_USER`.
+
+Package installers, the Virtualmin installer and both setup scripts start with `umask 022`. If a script writes private files, set `umask 077` before creating them. Cloudmin keeps its own setup request, status and log files private.
