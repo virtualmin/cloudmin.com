@@ -7,7 +7,7 @@ weight: 2733000
 
 ### Background collection
 
-Cloudmin installs and enables `cloudmin-statistics.service` unless resource statistics are disabled. It collects host readings and samples all libvirt guests in one bulk call, even when no browser is open. Guest filesystem checks run separately, with timeouts and increasing retry delays when an agent is unavailable.
+Cloudmin installs and enables `cloudmin-statistics.service` unless resource statistics are disabled. It collects host readings and samples all libvirt guests in one bulk call, even when no browser is open. Guest filesystem checks run separately, with timeouts and increasing retry delays when the guest agent is unavailable.
 
 The service supplies live readings to the overview, guest details and Statistics pages. SSH reachability, address discovery and application health checks are separate. Collection requires Linux and a local `qemu:///system` connection.
 
@@ -17,7 +17,7 @@ Host administrators can change these settings in **Module Configuration**:
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Enable resource statistics? | Yes | Disabling stops collection, prevents it starting at boot and hides both Statistics menu links. Saved history is kept and VM power controls remain available. |
+| Enable resource statistics? | Yes | Disabling stops collection, prevents it starting at boot and hides both Statistics menu links. Saved history is kept and virtual machine power controls remain available. |
 | Record resource history? | Yes | Disabling stops new history records while live readings continue. Existing history remains subject to retention and the disk budget. |
 | Live sampling interval in seconds | 10 | Accepts 5–60 seconds. The chart display still refreshes every ten seconds. |
 | Guest filesystem interval in seconds | 60 | Accepts 60–300 seconds. Failed checks may wait longer before retrying. |

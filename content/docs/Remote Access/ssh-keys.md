@@ -30,7 +30,7 @@ Open **Edit Virtual Machine → Access → SSH Keys**, choose an existing accoun
 
 Add a saved key or paste public keys, one per line without `authorized_keys` options. Removing a key deletes the selected entry; other entries and open sessions stay unchanged. Cloudmin's managed login key is protected from removal here. These operations do not enable SSH key login or change the account's password; the account and SSH server must already allow key login.
 
-After first boot, the agent may respond before guest setup finishes. If access is denied just after creation, wait and click **Show Keys** again. If it remains denied, check the account and file permissions. On SELinux guests that provide `virt_qemu_ga_manage_ssh`, the agent needs that setting enabled. Cloudmin enables it during cloud-image and prepared-clone setup; to enable it manually, run this as root inside the guest:
+After first boot, the guest agent may respond before guest setup finishes. If access is denied just after creation, wait and click **Show Keys** again. If it remains denied, check the account and file permissions. On SELinux guests that provide `virt_qemu_ga_manage_ssh`, the guest agent needs that setting enabled. Cloudmin enables it during cloud-image and prepared-clone setup; to enable it manually, run this as root inside the guest:
 
 ```sh
 setsebool -P virt_qemu_ga_manage_ssh on

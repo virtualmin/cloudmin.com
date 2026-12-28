@@ -32,7 +32,7 @@ Use the **Device** selector when the period contains more than one disk or netwo
 
 Storage bars show current pool or guest filesystem usage. The change below the heading compares the first and last available totals in the selected period. Host pools sharing a filesystem count its space once in that total.
 
-Pool readings refresh once a minute. Guest filesystem readings need a running guest and a working QEMU Guest Agent, and refresh every 60 seconds by default. A slow or unavailable agent can delay them without stopping CPU, memory, disk or network collection.
+Pool readings refresh once a minute. Guest filesystem readings need a running guest and a working QEMU Guest Agent, and refresh every 60 seconds by default. A slow or unavailable guest agent can delay them without stopping CPU, memory, disk or network collection.
 
 The host page also compares the CPU and memory allocated to running guests with the host's capacity. Allocations show what guests have been assigned, rather than how much they are currently using.
 

@@ -10,7 +10,7 @@ Rules define what to watch and when to alert. Open **All Notifications → Rules
 
 ### Conditions and scope
 
-A rule can monitor the host, all guests or selected guests. Monitoring all guests includes guests added later. Each guest is checked separately. Pool, load and collector-health rules apply only to the host. Guest power and agent rules require guests. Job failure rules can cover the host and all guests together.
+A rule can monitor the host, all guests or selected guests. Monitoring all guests includes guests added later. Each guest is checked separately. Pool, load and collector-health rules apply only to the host. Power and guest agent rules apply only to guests. Job failure rules can cover the host and all guests together.
 
 Numeric rules can alert at or above a threshold, or at or below it. Usage uses percent, free memory and space use GiB, and network and disk rates use MiB/s. Host load uses the one-, five- or fifteen-minute load average. Free memory is total memory minus reported usage. Rates come from the collector's measured change per second, rather than lifetime counters.
 
@@ -40,7 +40,7 @@ Missing readings restart the wait for a new threshold alert and pause checks for
 
 Collector health rules report when no fresh snapshot is available for three collection intervals, followed by the rule's duration. They create one host incident per rule, not one alert per guest. Deliberately disabling collection pauses these rules. Pool inactivity rules use a separate inventory of active and inactive pools, refreshed about once a minute. A failed or stale inventory read cannot establish inactivity.
 
-Guest power rules detect guests that are not running. Agent rules detect an unavailable agent while a guest is running. Retries after failed agent checks can be an hour apart, so detecting recovery can take that long. Results older than 65 minutes pause the rule until another agent check completes.
+Guest power rules detect guests that are not running. Guest agent rules detect when the guest agent stops responding on a running virtual machine. After a failed check, Cloudmin can wait up to an hour before trying again. Results older than 65 minutes pause the rule until the next check completes.
 
 ### Planned guest operations
 

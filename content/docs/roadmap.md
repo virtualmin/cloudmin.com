@@ -28,7 +28,7 @@ Cloudmin 10 is developed in the open and is not released yet. This page lists wh
 - Power controls, pause and resume, confirmed hard reset, autostart, live CPU and balloon memory changes, offline resource maximums and boot settings.
 - Disk and network interface changes, disk growth, ISO insertion and ejection, and deletion with explicit disk selection and shared-storage checks.
 - Guest password reset through the QEMU Guest Agent.
-- Disk snapshots with creation, restore, deletion, per-machine history, a host overview and guest-agent preparation.
+- Disk snapshots with creation, restore, deletion, per-machine history, a host overview and guest agent preparation.
 - Full clones from stopped or running guests with fresh identities, or unchanged copies left stopped.
 - Full backups and restore with hourly to yearly schedules and retention, to local, SSH and S3 destinations, plus cloud destinations in Pro.
 

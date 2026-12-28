@@ -11,7 +11,7 @@ Select a virtual machine from the guest selector to open its details, actions an
 
 The details page shows power state, guest agent status, SSH reachability, addresses, individual disks, guest filesystems, network interfaces, and disk and network transfer rates. Power state and inventory update through libvirt events over an authenticated WebSocket; browsers do not poll. CPU usage is normalized to the assigned CPUs, and memory usage comes from balloon reports every ten seconds by default and excludes reclaimable cache. Filesystem usage and guest OS details require the QEMU Guest Agent and refresh about once a minute.
 
-Power state, guest-agent health, SSH reachability and application health are separate signals. A responding agent does not mean guest setup has finished, and an SSH banner does not mean the first boot is complete.
+Power state, guest agent health, SSH reachability and application health are separate signals. A responding guest agent does not mean guest setup has finished, and an SSH banner does not mean the first boot is complete.
 
 The overview totals writable data-disk capacity and mounted filesystem usage, excluding read-only media and cloud-init disks. Host disk-image allocation is not guest filesystem usage. When usage is unavailable or stale, summaries show the known capacity alone. Host administrators also see counts of active image imports and unfinished virtual machine jobs from all users.
 
@@ -41,7 +41,7 @@ Add, change or remove NICs on a stopped guest, choosing a libvirt network or a h
 
 ### Guest password reset
 
-**Edit Virtual Machine → Access → Password** changes an existing guest account's password through the QEMU Guest Agent. The form is always available to permitted users; saving requires a running virtual machine with a responding agent. Passwords are not stored in jobs or logs, and SSH authentication settings stay unchanged.
+**Edit Virtual Machine → Access → Password** changes an existing guest account's password through the QEMU Guest Agent. The form is always available to permitted users; saving requires a running virtual machine with a responding guest agent. Passwords are not stored in jobs or logs, and SSH authentication settings stay unchanged.
 
 ### Guest SSH keys (Pro)
 
