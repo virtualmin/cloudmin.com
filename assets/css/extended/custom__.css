@@ -458,3 +458,4 @@ html[class*=page-docs] article.post-single table tr>td code {
     fill: var(--secondary);
 }
 
+    overflow-wrap: anywhere;
