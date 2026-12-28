@@ -93,18 +93,27 @@ Guest operations require a running virtual machine and a guest agent that suppor
 
 ### Notifications
 
-Notifications are available in GPL and Pro. `notifications` returns events and current conditions. It accepts an optional guest `id`, a `limit` from 1 to 500, and either a `cursor` for reading successive batches or a `page` number starting at 1 for the newest events. Without a cursor or page it returns the latest events; `cursor=0` starts at the oldest retained event. Page responses include `total`, `page`, `pages` and `limit`. An optional `search` phrase of up to 200 characters filters events, ignoring letter case, before counting and paging. Delegated users must supply an assigned guest UUID. Their results omit destinations and delivery details.
+In both GPL and Pro, `notifications` returns events and the current status of each monitored condition. To query one guest, pass its UUID in `id`. The account needs the `notifications` permission and access to that guest. To query the host and all guests, omit `id` or send `id=host`. This requires `host_notifications` and access to all virtual machines.
 
-`notification_config` requires host access and returns rules, destinations without tokens or private addresses, and the last background check status. Both read actions allow GET without a token. Changes require host and management access, POST, a signed token and a writable session.
+By default, `notifications` returns the latest 100 events. Set `limit` to a value from 1 to 500 to change the batch size. To read more events, use either `cursor` or `page`. You cannot combine them in one request.
+
+- Set `cursor=0` to start at the oldest retained event. Pass the returned cursor to read the next batch.
+- Set `page=1` for the newest events and increase the page number to read older events. The response includes `total`, `page`, `pages` and `limit`.
+
+Use `search` to filter events before Cloudmin counts them and selects a page. The search ignores letter case and accepts up to 200 characters. It leaves the current status of each condition unchanged.
+
+Use `notification_config` to read rules, destinations and the status of the last background check. Cloudmin omits destination tokens and private chat URLs. Both `notifications` and `notification_config` accept GET without a token.
+
+Reading or changing the configuration requires access to all virtual machines and permission for each action. To save a new destination with a rule, the account also needs `save_notification_target`.
 
 | Action | Fields |
 | --- | --- |
 | `save_notification_target` | A complete `target` object; include its `id` to update it |
 | `save_notification_rule` | A complete `rule` object; optionally supply a new `target` object to save both together |
-| `set_notification_target_enabled`, `set_notification_rule_enabled` | Saved ID in `object`, plus `enabled` |
-| `delete_notification_target`, `delete_notification_rule` | Saved ID in `object` |
-| `test_notification_target` | Destination ID in `object` |
-| `retry_notification` | Event ID in `object` |
+| `set_notification_target_enabled`, `set_notification_rule_enabled` | Destination or rule ID in `id` and either `enabled=yes` or `enabled=no` |
+| `delete_notification_target`, `delete_notification_rule` | Destination or rule ID in `id` |
+| `test_notification_target` | Destination ID in `id` |
+| `retry_notification` | Event ID in `id` |
 | `mute_notifications` | Guest UUID or `all` in `id` |
 | `unmute_notifications` | Guest UUID or `all` in `id` |
 
@@ -121,7 +130,9 @@ Statistics are available in GPL and Pro. Both actions allow authenticated GET re
 | `statistics` | Read chart data for the host or a guest, including units, coverage, peaks, events and latest live readings |
 | `statistics_export` | Read completed summaries in batches, with a cursor for resuming exports |
 
-Host queries and exports require host-administrator access. Delegated users can query only an assigned guest's exact UUID. `statistics` defaults to the last hour of host history and accepts ranges up to 366 days. See [Statistics API and CLI](/docs/statistics/api-and-cli/#api) for fields, limits and export handling.
+To read a guest's history, pass its UUID in `id`. The account needs the `statistics` permission and access to that guest. Without `id`, `statistics` returns host history. The default range is one hour and the maximum is 366 days.
+
+Host queries require `host_statistics` and exports require `statistics_export`. Both require access to all virtual machines. See [Statistics API and CLI](/docs/statistics/api-and-cli/#api) for fields, limits and export handling.
 
 ### Host license
 

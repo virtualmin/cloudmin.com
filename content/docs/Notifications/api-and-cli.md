@@ -70,7 +70,11 @@ Use `--file -` to read JSON from standard input. Remove a destination from all i
 
 ### API
 
-These actions use version 1 of the authenticated API. `notifications` returns events and the latest status of each monitored condition. An optional guest `id` limits both to that guest. The `limit` sets how many events to return, from 1 to 500, with a default of 100.
+Use a dedicated API account to call version 1 of the remote API through `api.cgi`. The `notifications` action returns events and the current status of each monitored condition. It returns up to 100 events by default. Set `limit` to a number from 1 to 500 to change the batch size.
+
+For one guest, pass its UUID in `id`. The account needs the `notifications` grant and access to that guest. For the host and all guests, omit `id` or send `id=host`. This requires the `host_notifications` grant and access to all virtual machines.
+
+To read saved rules and destinations, grant `notification_config` and access to all virtual machines.
 
 Without a cursor, the API returns the latest events. Set `cursor=0` to start with the oldest retained event. Pass the returned cursor to read the next batch. Event IDs increase but may have gaps.
 
@@ -80,18 +84,18 @@ The optional `search` accepts a single-line phrase of up to 200 characters. It i
 
 `notification_config` returns saved rules, destinations without tokens or private chat URLs, and the last background job status. Each destination's `last_delivery` shows the current result of its last recorded attempt. If that attempt record is unavailable, it uses the newest retained delivery record. The optional `at` field gives the attempt time. Records without a finished attempt have no time. `last_delivery` is null when no delivery record remains.
 
-Changes require POST, host and management access, and a signed `token` obtained from `options`. Changes are blocked in read-only mode.
+To make changes, the account needs access to all virtual machines and permission for each action it calls. Send a POST request with a signed `token` from `options`. Read-only mode blocks changes. Local `cloudmin` commands run as root and require no API account.
 
 | Action | Fields |
 | --- | --- |
 | `save_notification_target` | `target` object |
-| `set_notification_target_enabled` | `object` target ID and `enabled` flag |
+| `set_notification_target_enabled` | Destination ID in `id` and `enabled=yes` or `enabled=no` |
 | `save_notification_rule` | `rule` object and optional new `target` object |
-| `set_notification_rule_enabled` | `object` rule ID and `enabled` flag |
-| `delete_notification_target` | `object` target ID |
-| `delete_notification_rule` | `object` rule ID |
-| `test_notification_target` | `object` target ID |
-| `retry_notification` | `object` event ID |
+| `set_notification_rule_enabled` | Rule ID in `id` and `enabled=yes` or `enabled=no` |
+| `delete_notification_target` | Destination ID in `id` |
+| `delete_notification_rule` | Rule ID in `id` |
+| `test_notification_target` | Destination ID in `id` |
+| `retry_notification` | Event ID in `id` |
 | `mute_notifications` | Guest UUID or `all` in `id` |
 | `unmute_notifications` | Guest UUID or `all` in `id` |
 
@@ -122,7 +126,7 @@ Configuration responses replace private Slack, Discord and Teams addresses with 
 
 Pushover and Gotify store their required application token in `secret`. Omitting `secret` keeps it only when the destination type and address are unchanged. These methods reject an empty token or `clear_secret: 1`.
 
-The `scope` sets which machines to monitor and defaults to `host`. It also accepts `guests`, one guest UUID or an array of one or more guest UUIDs. An array monitors only those guests and tracks their problems separately. `guests` includes guests added later. Only job failure rules accept `all`, which covers the host and all guests. Pool, load and collector-health rules require `host`. Guest power and agent rules require guests.
+The `scope` sets which machines to monitor and defaults to `host`. It also accepts `guests`, one guest UUID or an array of one or more guest UUIDs. An array monitors only those guests and tracks their problems separately. `guests` includes guests added later. Only job failure rules accept `all`, which covers the host and all guests. Pool, load and collector-health rules require `host`. Power and guest agent rules apply only to guests.
 
 Generic webhook messages include `version`, `instance`, `id`, `host`, `owner`, `subject`, `label`, `rule`, `name`, `metric`, `threshold`, `comparison`, `unit`, `duration`, `value`, `phase`, `severity` and `created`. The `unit` is `%`, `GiB`, `MiB/s` or empty. The `duration` is the rule's wait in minutes, and is null for job failure and test events. The `phase` is `firing`, `reminder`, `resolved`, `failed` or `test`. Times are Unix timestamps in seconds. Measurements may be null, and so is the `unit` of a test event.
 

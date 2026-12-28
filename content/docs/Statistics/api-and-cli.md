@@ -18,7 +18,9 @@ cloudmin export-statistics --step 60 --cursor CURSOR --json
 
 ### API
 
-Both read actions use the [versioned JSON API](/docs/development/virtual-machine-api/) and allow authenticated GET requests without a form token. Host queries and exports require host-administrator access. Delegated users must supply an assigned guest UUID when querying its history.
+Use a dedicated API account for the [JSON API](/docs/development/virtual-machine-api/). Both statistics actions accept GET requests without a token.
+
+To read a guest's history, the account needs the `statistics` permission and access to that guest. Host history requires `host_statistics` and exports require `statistics_export`. Both require access to all virtual machines.
 
 Use `action=statistics` with these fields:
 
