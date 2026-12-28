@@ -46,8 +46,8 @@ Usage: cloudmin-install.sh [options]
   --no-swap|-ns                   Leave swap unchanged
   --log-dir directory             Directory for the installation log
   --yes|-y                        Accept the installation or swap plan
-  --verbose|-v                    Show debug messages
-  --version|-V                    Show installer version
+  --verbose|-V                    Show debug messages
+  --version|-v                    Show installer version
   --help|-h                       Show this help
 ```
 
@@ -69,7 +69,7 @@ Cloudmin does not install or configure BIND or Postfix; no DNS or mail server is
 - **Security.** Webmin, nftables and Fail2ban are configured through Webmin's APIs. SELinux stays enforcing.
 - **Readiness.** Before reporting success, Cloudmin-Config boots a temporary isolated KVM inspection appliance with a three-minute timeout and a 2 GiB memory limit. A failed boot stops the installation and shows the end of the configuration log; already installed packages are not rolled back.
 
-The installer requires Cloudmin-Config 10.0.0 or newer, a Webmin with the systemd `get_unit_state` API, and the matching Cloudmin module, DEB meta packages and RPM groups. These are published together.
+The installer requires Cloudmin-Config 10.0.0 or newer, Webmin 2.690 or newer with the systemd `get_unit_state` API, and the matching Cloudmin module, DEB meta packages and RPM groups. These are published together.
 
 ### After installation
 

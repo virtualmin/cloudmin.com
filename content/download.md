@@ -24,7 +24,7 @@ The quickest way to start the installation is to log in to the host over SSH and
 
 {{< install-command >}}
 
-The installer shows its plan, including any swap change, and asks for confirmation unless you pass `--yes`. Use the toggles under the command to pick the repository channel, choose how swap is handled, or switch to `wget`.
+The installer shows its plan, including any swap change, and asks for confirmation unless you pass `--yes`. You can choose whether the installer manages swap and switch between `curl` and `wget` for the download.
 
 ### Install script options
 
