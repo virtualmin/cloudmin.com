@@ -27,6 +27,12 @@ The statistics service also checks guest filesystems and OS details in a separat
 
 Start, shutdown, reboot, suspend, resume and autostart are the ordinary power controls. Hard reset and forced power off are abrupt and require confirmation and a separate permission. Live ISO insertion and ejection work on running guests.
 
+### Customer edits
+
+Customers see only the settings they can change. An administrator can grant separate permissions for the description, CPU count, memory, system disk growth, first boot device and boot menu, and the link state of existing network interfaces. [Resource plan limits](/docs/virtual-machines/templates-and-plans/#customer-permissions-and-limits) apply to customer resizing.
+
+If a saved change needs a power cycle, shut the virtual machine down completely and start it again. Rebooting inside the guest leaves the change pending. Ask an administrator if you do not have power controls.
+
 ### Resources
 
 CPU count and balloon memory can be adjusted on a running virtual machine. Offline settings cover the resource maximums, boot order and firmware. The page explains when a change needs the guest shut down and what still has to be done inside the guest, such as growing a filesystem after a disk was enlarged.
@@ -38,6 +44,10 @@ Add extra disks, grow existing disks, attach or detach volumes, and change the C
 ### Network interfaces
 
 Add, change or remove NICs on a stopped guest, choosing a libvirt network or a host bridge. Cloudmin checks for duplicate MACs, duplicate managed addresses and missing networks before allocating resources.
+
+### Customer Webmin login
+
+A host administrator can [create a login, reset its password or remove it](/docs/administration/how-to-delegate-access/) even while the virtual machine is stopped. This login gives the customer access to Cloudmin on the host. Deleting the virtual machine through Cloudmin removes its dedicated login.
 
 ### Guest password reset
 
@@ -60,4 +70,4 @@ Creation, cloning, backups, restores, captures and offline hardware changes run 
 
 ### Changes made outside Cloudmin
 
-Libvirt is the source of truth, so machines changed or created with `virsh` or virt-manager appear in Cloudmin. Deleting a guest with external tools does not run Cloudmin's cleanup: remove its managed SSH key, serial logs and Servers Index entry separately in that case. Adopting guests defined outside Cloudmin with full management is {{< planned >}}.
+Libvirt is the source of truth, so machines changed or created with `virsh` or virt-manager appear in Cloudmin. Deleting a guest with external tools does not run Cloudmin's cleanup: check for a dedicated Webmin login and remove it along with its managed SSH key, serial logs and Servers Index entry separately in that case. Adopting guests defined outside Cloudmin with full management is {{< planned >}}.

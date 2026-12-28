@@ -5,11 +5,33 @@ author: "Ilia Ross"
 weight: 2210000
 ---
 
-Machine templates and resource plans are the presets behind the creation form. A template saves image, storage, network, guest access, software and boot defaults. A plan saves CPU, memory and system disk size. Both fill the form, where administrators can still change every value for one creation.
+A template sets the image, storage, guest accounts, network, software and boot options. A resource plan sets the starting CPU count, memory and system disk size. It also controls new customer logins and the changes customers can make to their virtual machine.
 
-### Where to find them
+### Customer permissions and limits
 
-Both pages are under **System Settings** in the Cloudmin menu. The template editor uses a section selector with Previous, Next and Save and Next controls; resource plans use a collapsible Basic plan details section. Both use Webmin's standard form widgets, Webmin configuration files, host access controls, form tokens, locking and audit logging. Reading presets never creates configuration files.
+The host and the plan must both allow [new Webmin logins](/docs/administration/features-and-plugins/). You can choose the [default permissions](/docs/administration/how-to-delegate-access/#choose-what-customers-can-do) separately for each plan. A new plan inherits the default plan's settings. A copy inherits the source plan's settings.
+
+Cloudmin saves the permissions when it accepts a creation request. If you add a login to an existing virtual machine, it gets the defaults in effect when you add it. Changing the defaults leaves queued jobs and existing logins alone.
+
+CPU, memory and system disk changes each require a separate permission. Cloudmin checks the **current limits of the original plan** when the customer saves a change. The machine's own CPU and memory maximums also apply.
+
+For example, if a plan allows 4 GiB but the virtual machine has a 2 GiB maximum, the customer can lower memory and raise it back to 2 GiB. A host administrator must raise the maximum before the customer can use 4 GiB. Changing the plan never resizes a machine automatically.
+
+Only an administrator can resize a virtual machine created without a plan or one whose plan was deleted. Choosing another default plan does not assign it to existing machines.
+
+### Plugin settings
+
+[Plugins](/docs/administration/features-and-plugins/#installed-plugins) can add checks for new machines and clones. New plans inherit the default plan's plugin values. Copies keep the source plan's values. Disabling a plugin suspends its checks and keeps those values.
+
+To inspect a plan or change permissions for future logins, run these commands as root on the host.
+
+```sh
+cloudmin get-plan-features --plan "Default Plan"
+cloudmin modify-plan-features --plan "Default Plan" \
+    --webmin-permission force=no --webmin-permission edit_description=yes
+```
+
+See [modify-plan-features](/docs/development/api-programs/modify-plan-features/) for plugin fields and examples.
 
 ### Built-in presets
 
@@ -38,7 +60,7 @@ Template descriptions are hidden on the creation page by default. **Show templat
 
 ### How presets apply
 
-The creation form always selects a template and a plan; API callers select them explicitly. Editing a preset affects future forms; existing virtual machines and submitted jobs keep their settings. Manual field changes keep the selected preset, and deleting a custom default selects the built-in default again. Module Configuration retains the display, password generation and managed SSH key preferences, which do not add fields to the form.
+The browser selects a template and plan. An administrator can override resource values for a single creation. Remote API requests that omit a preset use the API account's assigned default. A local request without a plan uses the default plan's login settings and plugin checks without assigning the virtual machine to that plan.
 
 Templates store settings, not prepared disk images. To create machines from a prepared disk instead, use [cloning](/docs/virtual-machines/cloning/) or, in Cloudmin Pro, [capture an image](/docs/images/creating-images-from-virtual-machines/) and select it in a template.
 

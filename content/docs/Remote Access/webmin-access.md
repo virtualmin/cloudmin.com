@@ -7,6 +7,8 @@ weight: 2430000
 
 The **Webmin** tab in Remote Access opens a Virtualmin guest's Webmin from the host, either directly in a new tab or embedded through the host's Webmin Servers Index proxy. The embedded view works for guests on private NAT networks that your browser cannot reach.
 
+To give a customer access to their virtual machine in Cloudmin, create a [customer login on the host](/docs/administration/how-to-delegate-access/). That login is independent of Webmin inside the guest.
+
 ### Who can use it
 
 Only the host's `root` Webmin login can register guests or use the Webmin tab, and Servers Index permissions apply on top, including read-only restrictions. Other users with creation permission can create virtual machines, but registration is skipped and their Remote Access page has no Webmin tab.

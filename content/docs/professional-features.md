@@ -25,7 +25,7 @@ GPL and Pro share the same API, libvirt adapter and UI. Pro implementations inst
 
 #### SSH key management {#ssh-keys}
 
-{{< pro >}} Save reusable public keys, generate key pairs, import public or unencrypted private keys, and add keys automatically to new virtual machines. Manage an existing guest account's authorized keys through the QEMU Guest Agent. The web interface, CLI and API support both the saved-key library and guest key management. See [SSH Keys](/docs/remote-access/ssh-keys/).
+{{< pro >}} Save reusable public keys, generate key pairs, import public or unencrypted private keys, and add keys automatically to new virtual machines. Customers with permission can manage public keys inside their assigned virtual machine through the QEMU Guest Agent without access to the host's key library. The web interface, CLI and API support both the saved-key library and guest key management. See [SSH Keys](/docs/remote-access/ssh-keys/).
 
 GPL still accepts public keys when creating virtual machines and in templates. Its browser SSH terminal and host-managed login keys also remain available.
 

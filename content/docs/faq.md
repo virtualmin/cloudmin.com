@@ -75,7 +75,15 @@ Creation is a durable job. On failure it removes the resources it created and re
 
 > ##### Can I give a user access to one virtual machine only?
 
-Yes. Set **Host administrator?** to **No** for that Webmin user and assign the guests they may see, with separate grants for power controls, forced power controls, consoles, SSH terminals and password resets. See [How to delegate access](/docs/getting-started/how-to-delegate-access/).
+Yes. Create a [dedicated Webmin login](/docs/administration/how-to-delegate-access/) with the virtual machine or add it later. The customer signs in to the Cloudmin host and sees only that machine. Deleting the virtual machine also removes its dedicated login.
+
+> ##### Can customers change their own CPU, memory or disk size?
+
+Only if you grant each permission. All three start disabled. The [original plan's current limits](/docs/virtual-machines/templates-and-plans/#customer-permissions-and-limits) apply, along with the virtual machine's CPU and memory maximums. Customers can grow the system disk but cannot shrink it.
+
+> ##### Can a billing system create a virtual machine and a customer login together? {#can-a-billing-system-create-a-vm-and-a-customer-login-together}
+
+Yes. Give the integration a [dedicated API account](/docs/development/virtual-machine-api/#set-up-api-access) with `create` and `webmin_login`, an allowed template and a plan. Send the new customer's credentials with the creation request. The customer uses their own login to manage the virtual machine.
 
 > ##### What runs as root?
 

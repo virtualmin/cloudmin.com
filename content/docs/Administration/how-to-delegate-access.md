@@ -3,43 +3,60 @@ title: "How to Delegate Access"
 date: 2026-10-28
 author: "Ilia Ross"
 weight: 2751000
+aliases:
+  - /docs/getting-started/how-to-delegate-access/
 ---
 
-Cloudmin uses Webmin users and module permissions. A host administrator sees and manages everything; a delegated user sees only the virtual machines assigned to them, with the actions you grant.
+For one customer and one virtual machine, create a dedicated Webmin login. The customer signs in to **the Cloudmin host** at `https://host.example.com:10000/` with the username and password you give them. They can see only their machine. They do not need Webmin installed inside the guest.
 
-### Host administrators
+For someone who manages several machines, [assign them to an existing Webmin user](#assign-several-machines). For a script or billing system, use a [dedicated API account](/docs/development/virtual-machine-api/) instead.
 
-Granting the Cloudmin module to a Webmin user gives host administrator access by default, and existing users without saved Cloudmin permissions keep it. Creation, cloning, hardware editing, deletion, snapshots, backups, jobs, images, storage, networking and Module Configuration all require a host administrator.
+### Create a customer login
 
-### Assigning virtual machines to a user
+1. Enable **Webmin login** under **System Settings → Features and Plugins**. New installations have this feature disabled. Select **Default?** if you want it preselected when you create a virtual machine in the browser.
+2. In **System Settings → Resource Plans**, edit the plan. Check **Webmin login** under **Allowed virtual machine features** and review **Default Webmin login permissions**.
+3. For a new machine, enable **Webmin login** under **Create Virtual Machine → Access**. For an existing machine, use **Edit Virtual Machine → Access → Webmin password**.
+4. Choose a username unused by Webmin or Unix on the host. Use up to 64 lowercase ASCII letters, digits, underscores or hyphens, starting with a letter. The names `root`, `admin`, `sysadm` and `webmin` are reserved. The password must have at least 12 characters and meet the host's Webmin password rules.
 
-1. Open **Webmin → Webmin Users**, select the user or group, and open the **Cloudmin** module permissions.
-2. Set **Host administrator?** to **No**.
-3. Select the virtual machines the user may view. Assignments use UUIDs, so renaming a guest does not change access. Without assignments, the user sees no virtual machines.
-4. Grant the actions the user may perform on those guests. Each is a separate permission:
-   - ordinary power controls (start, shutdown, reboot, suspend, resume, autostart);
-   - forced power controls (hard reset and forced power off);
-   - the graphical and serial consoles;
-   - the SSH terminal;
-   - guest password resets through the guest agent.
+Cloudmin creates the host login after defining the machine and before starting it. The guest's own username, password and SSH keys stay separate. The host needs no Unix account for the customer. Only the host’s `root` login can use the [guest Webmin proxy](/docs/remote-access/webmin-access/).
 
-Assignment alone allows viewing details, live status, resource statistics and notification history for those guests. Changes and connections need their explicit grants, and Webmin's read-only mode blocks them even when granted. Webmin's safe and negative permission defaults grant no virtual machine access.
+If the login option is missing, check both the [host setting](/docs/administration/features-and-plugins/) and the machine's original plan. For a machine created without a plan, Cloudmin uses the current default plan for login settings.
 
-### What delegated users get
+### Choose what customers can do
 
-- The virtual machine details page with power state, guest agent, SSH reachability, addresses, disks, filesystems and transfer rates
-- [Statistics charts and history](/docs/statistics/overview/) for assigned guests; host statistics and exports require host-administrator access
-- [Notification history](/docs/notifications/history-and-delivery/) for assigned guests, without destinations or delivery results; changing rules or destinations requires host and management access
-- The permitted power controls and Remote Access tabs
-- The password reset form, which requires a running guest with a responding QEMU Guest Agent and never stores the password
-- The same actions through the API with their own token, limited to their assigned UUIDs
+Every assigned user can view the machine's details, live status, [statistics](/docs/statistics/overview/) and [notification history](/docs/notifications/history-and-delivery/). Each row below is a separate permission. The defaults apply to new dedicated logins.
 
-Live status connections recheck permissions every 15 seconds and reload the page when they change. Console and terminal supervisors check every five seconds and close sessions when access is revoked.
+| Permission ID | What it allows | Default |
+| --- | --- | --- |
+| `power` | Start, shut down, reboot, pause, resume and set automatic startup | Yes |
+| `force` | Force power off or perform a hard reset | Yes |
+| `console` | Open graphical and serial consoles | Yes |
+| `terminal` | Open an SSH terminal | Yes |
+| `password` | Reset a guest account's password | Yes |
+| `guest_keys` | Manage guest SSH public keys in [Cloudmin Pro](/docs/remote-access/ssh-keys/) | Yes in Pro |
+| `edit_description` | Edit the machine description | Yes |
+| `edit_cpus` | Change the CPU count | No |
+| `edit_memory` | Change the memory allocation | No |
+| `edit_disk` | Grow the system disk | No |
+| `edit_boot` | Change the first boot device and the boot menu | No |
+| `edit_link` | Connect or disconnect an existing network interface | No |
 
-### Guest Webmin through the host
+To change an **existing login**, open **Webmin → Webmin Users** and select **Cloudmin** for that user. Changing the [plan defaults](/docs/virtual-machines/templates-and-plans/#customer-permissions-and-limits) affects future logins only. The customer's assignment stays fixed to one virtual machine.
 
-The **Webmin** tab in Remote Access, which opens a Virtualmin guest through the host's Servers Index proxy, is available only to the host's `root` Webmin login and needs Servers Index permissions as well. Other users with creation permission can create virtual machines, but registration is skipped and their Remote Access page has no Webmin tab. See [Webmin access](/docs/remote-access/webmin-access/).
+Customers can resize a machine only within its original plan's current limits and its hardware limits. Only a host administrator can raise hardware limits, attach devices, switch networks or set bandwidth limits. Creating or deleting virtual machines, managing snapshots and backups, and changing host settings also require a host administrator.
 
-### Limits
+### Reset a password or remove a login
 
-Give delegated users only the other Webmin modules they need: Cloudmin permissions cannot restrict host access granted through another module or through SSH. Delegation covers existing virtual machines; self-service creation, project ownership and quotas are {{< planned >}} for Cloudmin Pro.
+Use **Edit Virtual Machine → Access → Webmin password** even when the virtual machine is stopped. Resetting the password or removing the login signs the customer out of Webmin. Both actions leave the virtual machine and its guest accounts intact. Unlock a locked login in Webmin before resetting its password.
+
+Disabling new logins leaves existing ones active. You can still reset or remove them. Deleting a virtual machine through Cloudmin also removes its dedicated login. To change a password **inside the guest**, use [guest password reset](/docs/virtual-machines/managing-virtual-machines/#guest-password-reset).
+
+### Assign several machines
+
+An ordinary Webmin user with unrestricted Cloudmin access can administer the host. To limit access, edit the Cloudmin permissions for the user or group in **Webmin → Webmin Users**.
+
+1. Set **Host administrator?** to **No**.
+2. Select the machines the user may view. Cloudmin tracks them by UUID, so renaming a machine preserves access. An empty assignment shows no machines.
+3. Grant the actions the user needs. The same grants apply to every assigned machine.
+
+Check access to other Webmin modules and host SSH separately. Cloudmin cannot limit privileges granted elsewhere. Webmin's read-only mode blocks changes, consoles and SSH terminals. Live status checks permissions every 15 seconds. Console and SSH sessions check every five seconds and close if access is revoked.

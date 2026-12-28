@@ -6,7 +6,7 @@ weight: 2415000
 edition: "pro"
 ---
 
-Cloudmin Pro provides a saved SSH key library and manages authorized keys on existing guest accounts. Both features are available through the web interface, CLI and API and require host administrator access.
+Cloudmin Pro lets administrators save SSH keys on the host and manage authorized keys inside guests. A customer with the [guest key permission](/docs/administration/how-to-delegate-access/#choose-what-customers-can-do) can list, paste and remove public keys for accounts inside their assigned virtual machine. The host's saved key library and private key downloads remain restricted.
 
 GPL still accepts public keys during virtual machine creation and in templates. Its [SSH terminal and host-managed login keys](/docs/remote-access/ssh-terminal/) also remain available.
 
@@ -28,7 +28,7 @@ Automatic keys do not change existing virtual machines. ISO installations and un
 
 Open **Edit Virtual Machine → Access → SSH Keys**, choose an existing account and click **Show Keys**. The virtual machine must be running, and its QEMU Guest Agent must support SSH key commands. An account created with only a password can receive keys later.
 
-Add a saved key or paste public keys, one per line without `authorized_keys` options. Removing a key deletes the selected entry; other entries and open sessions stay unchanged. Cloudmin's managed login key is protected from removal here. These operations do not enable SSH key login or change the account's password; the account and SSH server must already allow key login.
+Paste public keys, one per line without `authorized_keys` options. Host administrators can also select a saved key. Removing a key deletes the selected entry; other entries and open sessions stay unchanged. Cloudmin's managed login key is protected from removal here. These operations do not enable SSH key login or change the account's password; the account and SSH server must already allow key login.
 
 After first boot, the guest agent may respond before guest setup finishes. If access is denied just after creation, wait and click **Show Keys** again. If it remains denied, check the account and file permissions. On SELinux guests that provide `virt_qemu_ga_manage_ssh`, the guest agent needs that setting enabled. Cloudmin enables it during cloud-image and prepared-clone setup; to enable it manually, run this as root inside the guest:
 

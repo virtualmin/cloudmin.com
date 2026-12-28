@@ -87,6 +87,35 @@ Each action requires its own grant and access to all virtual machines. Use `webm
 
 Plugin records include `hooks`. If a plugin fails to load, `unavailable` is `1`, `name` is the module ID, `hooks` is empty and `machines` is `null`. A failed count alone also returns `machines: null`. You can disable a failed plugin with `modify_feature`.
 
+For example, to turn off forced power controls and allow memory changes for future logins, replace the placeholders with the values for your account and plan.
+
+```json
+{
+  "action": "modify_plan_features",
+  "token": "TOKEN",
+  "plan": "PLAN_ID",
+  "revision": "PLAN_REVISION",
+  "webmin-permission": ["force=no", "edit_memory=yes"]
+}
+```
+
+A single change can use a string such as `"force=no"`. Use the [permission IDs](/docs/administration/how-to-delegate-access/#choose-what-customers-can-do) from `webmin_permissions`. Omitted permissions keep their values. You can include [plugin fields](/docs/development/plugins/#add-a-plan-limit) in the same request, for example `"plugin-field": ["cpu-policy:max=4"]`. A repeated permission or invalid value cancels the entire update.
+
+### Customer Webmin logins
+
+To include a [customer login](/docs/administration/how-to-delegate-access/) in `review` or `create`, send both `webmin-user` and `webmin-password` in the request body. Omit both to skip login creation. The browser default has no effect. The host and plan must allow new logins. The plan supplies the initial permissions. A retry must use the same username and cannot change the password.
+
+For an existing virtual machine, grant `get_webmin_login` and each permitted change separately. The provisioning grant `webmin_login` does not cover these operations. Supply its UUID in `id`, even when the machine is stopped.
+
+| Action | Request and result |
+| --- | --- |
+| `get_webmin_login` | Returns `available` and, for an existing login, `webmin_user` and `locked` |
+| `create_webmin_login` | Send `webmin-user` and `webmin-password` to create a login with the plan's current defaults |
+| `reset_webmin_password` | Send `webmin-password` to reset an unlocked login and sign the customer out |
+| `delete_webmin_login` | Send `yes=1` to sign the customer out and remove the login. The virtual machine and its guest accounts remain intact |
+
+Call `get_webmin_login` before each change. If `available` is zero, Cloudmin cannot manage a login for this virtual machine. Otherwise, send the returned `revision` with the signed `token` and `id` in the POST request. Read-only mode omits the revision. Disabling new logins still allows resets and removals.
+
 ### SSH keys (Pro)
 
 Each SSH key action requires Cloudmin Pro and permission to run that action. Managing saved keys also requires access to all virtual machines. These actions return the result directly.
@@ -181,9 +210,28 @@ For LVM, unregister the parent volume group. Stopping it deactivates every logic
 
 ### Creation request fields
 
-A creation request names the virtual machine and selects an `image` or catalogue entry, `install_source` (`cloud` or `iso`), `pool`, `network`, `cpus`, `memory_mib`, `disk_gib`, the initial `username`, `auth_type` (`password`, `keys` or `both`) with `password` or `ssh_keys`, `address_mode` (`dhcp` or `static`) with `ipv4`, `ipv6`, `gateway4`, `gateway6` and `dns`, `firmware`, `start`, `autostart`, an optional `hostname` and `mac`, and a `template` and `plan`. Software fields are `software` (`none`, `virtualmin-gpl` or `virtualmin-pro`), `virtualmin_bundle`, `virtualmin_type`, `virtualmin_postgres`, `virtualmin_ssl`, `webmin_register`, `packages`, and the before and after scripts with their modes and paths. Pro creations also take `virtualmin_serial` and `virtualmin_key` on each request.
+For remote `review` and `create` requests, give the API account the `create` permission and assign it a template and a plan. Send `name` and any `password` or `ssh-key` the template requires. Pass the IDs in `template` and `plan`. You can omit either field if the account has a default for it. To retry a request, reuse the same token and any `attempt` ID you supplied.
 
-Both GPL and Pro accept public text in `ssh_keys`. Pro also accepts `saved_ssh_keys`, a comma-separated list of library IDs, and merges automatic keys into cloud-image and prepared-clone requests. Password authentication stays enabled when selected. ISO installs and unchanged clones reject explicit saved-key selections and skip automatic keys.
+For customer logins, include [both Webmin credentials](#customer-webmin-logins) with the creation request. The API account cannot override the plan's defaults for the new login.
+
+The plan sets the machine's size. The template controls the storage pool and network. For each automatic setting, Cloudmin uses the resource named `default` or the first available one if none has that name. Remote creation requests cannot override the pool or network.
+
+Over HTTPS, the template determines whether the guest starts after creation. Local `create` and `review` requests default to `start=yes` even when the template specifies `start=no`. Send `start=no` locally to leave the guest stopped.
+
+Local requests can also set these fields directly.
+
+- Choose an image or catalogue entry with `image`. Set `install-source` to `cloud` or `iso`.
+- Set `pool`, `network`, `cpus`, `memory`, `disk`, `firmware` and `autostart`. You can also supply `template` and `plan`.
+- Set the initial `username` and choose `password`, `keys` or `both` for `auth-type`. Supply `password`, `ssh-key` or both as needed.
+- Set `address-mode` to `dhcp` or `static`. For static addresses, use `ipv4`, `ipv6`, `gateway4`, `gateway6` and `dns` as needed. You can also set `hostname` and `mac`.
+- Set `software` to `none`, `virtualmin-gpl` or `virtualmin-pro`. To customize the installation, use `virtualmin-bundle`, `virtualmin-type`, `virtualmin-postgres`, `virtualmin-ssl` and `webmin-register`.
+- Use `packages` to install extra packages. In Cloudmin Pro, use `before-script` and `after-script` for setup scripts. To run a file, set the corresponding `before-script-mode` or `after-script-mode` to `file` and supply `before-script-path` or `after-script-path`.
+
+If the template installs Virtualmin, use the guest's fully qualified hostname as `name` in remote requests. For Virtualmin Pro, include `serial-number` and `license-key` in every local or remote `create` request. A successful `review` does not validate the license.
+
+In both GPL and Pro, pass SSH public key text in `ssh-key` when the template allows key login. In Cloudmin Pro, local `create` and `review` requests can also pass an array of saved key IDs in `saved-key`. Remote creation requests reject `saved-key`.
+
+Cloudmin Pro adds automatic keys to cloud images and prepared clones. Password login stays enabled if you requested it. ISO installations and unchanged clones skip automatic keys and reject explicit `saved-key` selections.
 
 ### Jobs
 
