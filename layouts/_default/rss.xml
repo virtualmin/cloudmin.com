@@ -1,0 +1,37 @@
+{{- /* Keep search and archive pages out of the feed, as in PaperMod. */ -}}
+{{- $pages := .Pages }}
+{{- if .IsHome }}
+    {{- $pages = site.RegularPages }}
+{{- else if .IsSection }}
+    {{- $pages = .RegularPages }}
+{{- end }}
+{{- $pages = where $pages "Layout" "not in" (slice "search" "archives") }}
+{{- $limit := site.Config.Services.RSS.Limit }}
+{{- if gt $limit 0 }}
+    {{- $pages = first $limit $pages }}
+{{- end }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if and .Title (ne .Title site.Title) }}{{ .Title }} on {{ end }}{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>Recent content {{ if and .Title (ne .Title site.Title) }}in {{ .Title }} {{ end }}on {{ site.Title }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $pages.ByLastmod.Reverse | first 1 }}
+    <lastBuildDate>{{ (index . 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="{{ .MediaType }}"/>
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ or .Description .Summary | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

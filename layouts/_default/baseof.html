@@ -1,0 +1,15 @@
+{{- /* The shared PaperMod base still uses Hugo's removed LanguageDirection. */ -}}
+<!DOCTYPE html>
+{{- $theme := site.Params.defaultTheme | default "auto" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="{{ $theme }}">
+<head>
+    {{- partial "head.html" . }}
+</head>
+<body{{ if or (ne .Kind "page") (in (slice "archives" "search") .Layout) }} class="list"{{ end }} id="top">
+    {{ partialCached "header.html" . .Page -}}
+    <main class="main">
+        {{- block "main" . }}{{ end }}
+    </main>
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+</body>
+</html>

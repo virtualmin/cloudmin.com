@@ -1,5 +1,5 @@
 baseURL: https://www.cloudmin.com/
-languageCode: en-us
+locale: en-us
 title: Cloudmin — Virtual Machine Management for Linux
 theme: PaperMod
 
