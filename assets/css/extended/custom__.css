@@ -491,6 +491,128 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     border-color: #c95014;
 }
 
+/* Homepage content below the navigation */
+.page-index .post-content {
+    --cm-accent: #ad460e;
+    --cm-copy: #4c5563;
+    --cm-rule: #d7dbe0;
+    --cm-space: clamp(44px, 6vw, 80px);
+    margin-top: clamp(32px, 4vw, 56px);
+    color: var(--cm-copy);
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.page-index .dark .post-content {
+    --cm-accent: #ff994f;
+    --cm-copy: #b8c0cb;
+    --cm-rule: #373c43;
+}
+
+.page-index .post-content h2 {
+    margin: 0 0 16px;
+    color: var(--primary-strong);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+.cm-story {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+    margin-bottom: clamp(28px, 4vw, 52px);
+}
+
+.cm-story-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cm-accent);
+}
+
+.cm-story-label::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: currentColor;
+}
+
+.cm-story p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.cm-story strong {
+    color: var(--primary-strong);
+}
+
+.page-index .cm-history {
+    --db: #e56116;
+    --web: #467ac8;
+    --mail: #278479;
+    margin: 0;
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--cm-surface);
+    border: 1px solid var(--cm-line);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px -8px #11182726;
+}
+
+.page-index .dark .cm-history {
+    --db: #ff914c;
+    --web: #85abef;
+    --mail: #51bdad;
+}
+
+.cm-history svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.page-index .cm-history figcaption {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--cm-copy);
+}
+
+.cm-history figcaption strong {
+    margin-right: auto;
+    font-size: 16px;
+}
+
+.cm-history figcaption span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cm-history figcaption span::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--db);
+}
+
+.cm-history figcaption span:nth-of-type(2)::before {
+    background: var(--web);
+}
+
+.cm-history figcaption span:nth-of-type(3)::before {
+    background: var(--mail);
+}
+
 /* Landing screenshot gallery under the intro. The frame follows the
    captures' own proportions so they fill it without bands above and below,
    and the colours stay as captured instead of the hue shift the shared
@@ -501,6 +623,299 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
 
 html:not(.chocolat-fullscreen).page-index .chocolat-img {
     filter: none;
+}
+
+.page-index .post-content section {
+    margin-top: var(--cm-space);
+}
+
+.cm-history,
+.cm-features,
+.cm-platform {
+    --cm-surface: #fff;
+    --cm-line: #e2e5e9;
+    --cm-ink: #171d28;
+    --cm-icon: #c55210;
+    --cm-tag: #eff2f5;
+    --cm-free: #126448;
+    --cm-free-bg: #e8f7ef;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.dark .cm-history,
+.dark .cm-features,
+.dark .cm-platform {
+    --cm-surface: #232529;
+    --cm-line: #393d43;
+    --cm-ink: #f3f5f8;
+    --cm-icon: #ff994f;
+    --cm-tag: #343940;
+    --cm-free: #8fe1bb;
+    --cm-free-bg: #193c32;
+}
+
+.cm-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 30px;
+    overflow: hidden;
+    border: 1px solid var(--cm-line);
+    border-radius: 16px;
+    background: var(--cm-line);
+    box-shadow: 0 4px 12px -8px #11182726;
+}
+
+.cm-feature-grid > div {
+    position: relative;
+    padding: clamp(22px, 2.2vw, 32px);
+    background: var(--cm-surface);
+}
+
+.page-index .post-content h3 {
+    margin: 0 0 12px;
+    font: 500 1.18rem/1.35 "Roboto", sans-serif;
+    letter-spacing: -.015em;
+    color: var(--cm-ink);
+}
+
+.cm-feature-grid a,
+.cm-editions h3,
+.cm-editions a,
+.cm-guides a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-index .post-content h3 a {
+    flex: 1;
+    color: inherit;
+    box-shadow: none;
+}
+
+.cm-icon,
+.cm-arrow {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cm-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--cm-icon);
+}
+
+.cm-arrow {
+    width: 18px;
+    height: 18px;
+    margin-left: auto;
+    color: var(--cm-copy);
+}
+
+/* Extend the heading link over its whole cell without repeating the description. */
+.cm-feature-grid a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.cm-feature-grid a:is(:hover, :focus-visible)::after {
+    background: #ff7a1f0a;
+}
+
+.page-index .cm-feature-grid a:focus-visible {
+    outline: none;
+}
+
+.cm-feature-grid a:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--cm-accent);
+}
+
+.page-index .post-content h3 a:is(:hover, :focus-visible),
+.page-index .post-content a:is(:hover, :focus-visible) .cm-arrow {
+    color: var(--cm-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .cm-arrow {
+        transition: transform .18s ease, color .18s ease;
+    }
+
+    a:is(:hover, :focus-visible) .cm-arrow {
+        transform: translateX(3px);
+    }
+}
+
+.page-index .post-content section p {
+    margin-bottom: 0;
+    text-wrap: pretty;
+}
+
+.cm-platform {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 8%;
+}
+
+.cm-platform p + p {
+    margin-top: 16px;
+}
+
+.cm-guides {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.page-index .cm-guides a {
+    box-shadow: none;
+    color: var(--cm-accent);
+    font-weight: 500;
+}
+
+.cm-guides .cm-arrow {
+    color: inherit;
+}
+
+.cm-editions > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+}
+
+.cm-editions > div + div {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cm-rule);
+}
+
+.cm-editions .cm-icon {
+    color: var(--cm-copy);
+}
+
+.cm-editions p {
+    grid-column: 2;
+}
+
+.cm-editions h3 span {
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--cm-tag);
+    color: var(--cm-copy);
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.cm-editions h3 .cm-free {
+    color: var(--cm-free);
+    background: var(--cm-free-bg);
+}
+
+.cm-install {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(28px, 4vw, 56px);
+    background: url('/images/page/header-elements-stars.svg') center / cover, #11151c;
+    border-radius: 18px;
+    color: #c3cbd8;
+}
+
+.page-index .cm-install h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.cm-install p {
+    max-width: 64ch;
+}
+
+.page-index .cm-install a {
+    flex: none;
+    padding: 12px 24px;
+    border-radius: 32px;
+    color: #241205;
+    background: #ff914c;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.page-index .cm-install a:hover {
+    background: #ffaa70;
+}
+
+@media (max-width: 960px) {
+    .cm-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cm-feature-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .cm-story,
+    .cm-platform {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .cm-install {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 660px) {
+    /* The shared layout sets a 375px minimum page width. */
+    .cm-story,
+    .page-index .chocolat-drop {
+        max-width: calc(100vw - 2 * var(--gap));
+    }
+
+    .cm-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cm-editions > div {
+        column-gap: 10px;
+    }
+
+    .cm-editions p {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 460px) {
+    .page-index .cm-story h2 {
+        font-size: clamp(1.75rem, 8vw, 1.9rem);
+    }
+
+    .page-index .cm-history figcaption {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-bottom: 16px;
+    }
+
+    .cm-history figcaption strong {
+        flex-basis: 100%;
+    }
+
+    .cm-history svg g {
+        font-size: 19px;
+    }
+
+    .cm-history svg > text {
+        font-size: 21px;
+    }
 }
 
 /* Keep punctuation next to inline code. Docs tables drop the code

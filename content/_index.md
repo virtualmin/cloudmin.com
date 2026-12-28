@@ -4,27 +4,50 @@ date: 2026-10-28
 showtoc: false
 hideMeta: true
 loadGalleryIndex: true
+features:
+  - title: Images and templates
+    icon: download
+    guide: getting-started/how-to-create-a-virtual-machine
+    text: Start with a verified cloud image or your own ISO. Reuse templates for accounts, SSH keys and network settings.
+  - title: Snapshots and clones
+    icon: code-branch
+    guide: virtual-machines/snapshots
+    text: Take a snapshot before an upgrade or clone a running virtual machine to test changes.
+  - title: Scheduled backups
+    icon: save
+    guide: backup-and-migration/backups-and-restore
+    text: Back up running virtual machines to local storage, an SSH server or S3. Choose how many backups to keep.
+  - title: Browser consoles
+    icon: terminal
+    guide: remote-access/consoles
+    text: Open an SSH terminal in your browser. If a virtual machine loses network access, use its serial or graphical console.
+  - title: Virtual networks
+    icon: dns
+    guide: networking/virtual-networks-and-bridges
+    text: Set up NAT, routed or isolated networks. Cloudmin reverses bridge changes if you don’t confirm them in time.
+  - title: Storage pools
+    icon: database
+    guide: storage/storage-pools
+    text: Store disks on local filesystems, NFS, LVM or LVM thin pools. Cloudmin checks available space before creating disks.
+  - title: Monitoring and alerts
+    icon: dashboard
+    guide: notifications/overview
+    text: Track CPU, memory, disk and network use. Get alerts by email, chat or webhook when a host or virtual machine needs attention.
+  - title: Access controls
+    icon: users-cog
+    guide: administration/how-to-delegate-access
+    text: Create a customer login for each virtual machine. Set permissions and resource limits by plan.
+  - title: Virtualmin hosting
+    icon: virtualmin
+    guide: virtual-machines/virtualmin-templates
+    text: Install Virtualmin GPL or Pro as a virtual machine boots. Open Webmin through the host, even behind NAT.
 ---
 
-{{< html span "" "" cloudmin-intro >}}
-Cloudmin turns a Linux server into your own cloud. Create and run virtual machines from your browser, on hardware you control. It runs inside Webmin on libvirt and QEMU/KVM, so every machine is a normal libvirt guest and nothing is locked in.
-
-Install it on a fresh Rocky Linux, AlmaLinux, Debian or Ubuntu host. Pick a cloud image, fill in one form, and the machine boots. Snapshots, clones, backups and consoles are built in, along with statistics charts and notifications by email, chat or webhook.
-
-Cloudmin GPL is free: one host, as many machines as you like. Cloudmin Pro adds SSH key management, setup scripts, cloud backups and image capture. Managing many hosts from one place is coming in Cloudmin Connect.
-
-Run Virtualmin? Pick a Virtualmin template and the whole hosting stack installs inside the new machine.
+{{< index-intro >}}
 
 {{< html div chocolat-drop >}}
 
-## Cloudmin Features
-One place to create, run, protect and reach KVM virtual machines on a Linux host.
-
 {{< index-1 >}}
-
-## Built for safety, speed and control
-
-Cloudmin makes a single KVM host easy to run without hiding Linux from you. Cloudmin Connect will grow it into a multi-host platform on the same foundation.
 
 {{< index-2 >}}
 

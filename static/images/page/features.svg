@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M6 17a4.5 4.5 0 0 1-.7-8.94 7 7 0 0 1 13.45 1.02A4 4 0 0 1 18 17"/>
+    <path d="M12 10v11m-4-4 4 4 4-4"/>
+  </symbol>
+  <symbol id="code-branch" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="12" height="12" rx="2.5"/>
+    <path d="M9 15v3.5a2.5 2.5 0 0 0 2.5 2.5h7a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 18.5 9H15"/>
+    <path d="M6.5 9H11m-2-2 2 2-2 2"/>
+  </symbol>
+  <symbol id="save" viewBox="0 0 24 24">
+    <path d="M3 5v5h5m-5 0a9 9 0 1 1 1.35 7M12 7v5l3 2"/>
+  </symbol>
+  <symbol id="terminal" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="20" height="16" rx="3"/>
+    <path d="m6 9 3 3-3 3m6 0h5"/>
+  </symbol>
+  <symbol id="dns" viewBox="0 0 24 24">
+    <rect x="9" y="2" width="6" height="6" rx="1.5"/>
+    <rect x="2" y="16" width="6" height="6" rx="1.5"/>
+    <rect x="16" y="16" width="6" height="6" rx="1.5"/>
+    <path d="M5 16v-4h14v4m-7-8v4"/>
+  </symbol>
+  <symbol id="database" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="5.5" rx="8" ry="3.5"/>
+    <path d="M4 5.5v13c0 4.6 16 4.6 16 0v-13M4 12c0 4.6 16 4.6 16 0"/>
+  </symbol>
+  <symbol id="dashboard" viewBox="0 0 24 24">
+    <path d="M2 12h5l3-9 4 18 3-9h5"/>
+  </symbol>
+  <symbol id="users-cog" viewBox="0 0 24 24">
+    <path d="M12 2c-2.7 2-5 3-8 3v6c0 5.4 3.2 8.6 8 11 4.8-2.4 8-5.6 8-11V5c-3 0-5.3-1-8-3Z"/>
+    <path d="m8.5 12 2.5 2.5 5-5"/>
+  </symbol>
+  <symbol id="virtualmin" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <ellipse cx="12" cy="12" rx="4" ry="10"/>
+    <path d="M2 12h20"/>
+  </symbol>
+  <symbol id="server" viewBox="0 0 24 24">
+    <rect x="2" y="3" width="20" height="7" rx="2"/>
+    <rect x="2" y="14" width="20" height="7" rx="2"/>
+    <path d="M6 6.5h.5M6 17.5h.5"/>
+  </symbol>
+  <symbol id="layers" viewBox="0 0 24 24">
+    <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h16m-7-7 7 7-7 7"/>
+  </symbol>
+</svg>

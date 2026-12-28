@@ -1,28 +1,44 @@
-<!-- WHY -->
-<div class="docs-cards-container">
-    <div class="docs-card">
-      <h4 class="docs-title">A short path to a running guest</h4>
-      <p>Install Cloudmin, pick an image and click Create. The installer sets up libvirt, a network, storage and firmware, and checks that the host is ready.</p>
+<section class="cm-platform" aria-labelledby="built-for-safety-speed-and-control">
+    <div>
+        <h2 id="built-for-safety-speed-and-control">Running Cloudmin</h2>
+        <p>Manage your host in a browser or automate the same tasks with the API and command line.</p>
+        <p>Cloudmin can recover interrupted jobs after a restart. Downloads, disk inspection and consoles run in separate processes without root access.</p>
+        <div class="cm-guides">
+            <a href="/docs/development/virtual-machine-api/">API and command line
+                <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+            </a>
+            <a href="/docs/development/plugins/">Plugin guide
+                <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+            </a>
+            <a href="/docs/development/privilege-separation/">Privilege separation
+                <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+            </a>
+        </div>
     </div>
-    <div class="docs-card">
-      <h4 class="docs-title">Built on libvirt, not around it</h4>
-      <p>Cloudmin never builds raw QEMU command lines or scrapes virsh output. Libvirt stays the source of truth, so other tools and your own scripts see the same machines.</p>
+    <div class="cm-editions">
+        <div>
+            <svg class="cm-icon" aria-hidden="true"><use href="/images/page/features.svg#server"/></svg>
+            <h3>Cloudmin GPL <span class="cm-free">Free</span></h3>
+            <p>Run as many virtual machines as your host can handle. GPL includes backups, snapshots, monitoring and individual permissions for each machine.</p>
+        </div>
+        <div>
+            <svg class="cm-icon" aria-hidden="true"><use href="/images/page/features.svg#layers"/></svg>
+            <h3>
+                <a href="/docs/professional-features/">Cloudmin Pro
+                    <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+                </a>
+            </h3>
+            <p>Add SSH key management, custom setup scripts and more cloud backup destinations. Turn an existing virtual machine into a reusable image.</p>
+        </div>
+        <div>
+            <svg class="cm-icon" aria-hidden="true"><use href="/images/page/features.svg#dns"/></svg>
+            <h3>
+                <a href="/docs/roadmap/#cloudmin-connect-gpl">Cloudmin Connect
+                    <span>Planned</span>
+                    <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+                </a>
+            </h3>
+            <p>Cloudmin Connect will bring multiple hosts together so you can find and manage their virtual machines in one place.</p>
+        </div>
     </div>
-    <div class="docs-card">
-      <h4 class="docs-title">Safe by design</h4>
-      <p>Creation, cloning, backups and restores run as jobs that survive an interruption. Downloads, disk inspection and consoles run without root, so a bad image cannot take the host with it.</p>
-    </div>
-    <div class="docs-card">
-      <h4 class="docs-title">Virtualmin inside every guest</h4>
-      <p>Choose a Virtualmin GPL or Pro template. Cloudmin installs the hosting stack inside the new machine and opens its Webmin through the host, even behind NAT.</p>
-    </div>
-    <div class="docs-card">
-      <h4 class="docs-title">Open source core, unlimited guests</h4>
-      <p>Cloudmin GPL manages one host with as many virtual machines as it can carry. Pro adds SSH key management, setup scripts, cloud backups and image capture, with tenancy to follow. Cloudmin Connect will bring many hosts together.</p>
-    </div>
-    <div class="docs-card">
-      <h4 class="docs-title">The same API for people and scripts</h4>
-      <p>The web interface, the command line and remote clients use one JSON API with signed requests, Webmin permissions and audit logging. Automate Cloudmin the way you already automate Virtualmin.</p>
-    </div>
-</div>
-<!-- END WHY -->
+</section>

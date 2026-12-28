@@ -1,0 +1,48 @@
+<div class="cm-story" id="cloudmin-intro">
+    <div>
+        <span class="cm-story-label">Cloudmin in action</span>
+        <h2>What happened at 3&nbsp;AM?</h2>
+        <p>All 11 virtual machines on your host look healthy this morning. Cloudmin records CPU usage even when your browser is closed, so you can trace last night’s spike to <strong>db03</strong>.</p>
+        <div class="cm-guides">
+            <a href="/docs/notifications/overview/#set-up-your-first-alert">Set up an alert for next time
+                <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
+            </a>
+        </div>
+    </div>
+    <figure class="cm-history">
+        <figcaption>
+            <strong>Example CPU usage</strong>
+            <span>db03</span>
+            <span>web01</span>
+            <span>mail02</span>
+        </figcaption>
+        <svg viewBox="0 0 520 160" role="img" aria-label="At 3 AM, db03 reaches 92% CPU usage while web01 and mail02 stay below 25%.">
+            {{ $db := "M48 101 60 104 73 96 84 100 101 95 110 96 124 85 130 91 138 88 148 102 158 98 170 101 181 90 192 94 205 87 211 91 224 79 234 85 243 56 251 66 257 39 264 47 274 18 282 32 288 28 298 57 306 52 317 81 326 77 338 93 356 90 371 99 384 96 398 101 413 83 418 87 425 82 438 97 451 93 467 101 478 100 491 94 500 97" }}
+            <defs>
+                <linearGradient id="cm-area" x2="0" y2="1" color="var(--db)">
+                    <stop stop-color="currentColor" stop-opacity=".28"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+                </linearGradient>
+            </defs>
+            <g fill="currentColor" font-size="13" text-anchor="end">
+                <text x="38" y="13">100%</text><text x="38" y="73">50%</text><text x="38" y="133">0%</text>
+            </g>
+            <g fill="currentColor" font-size="13" text-anchor="middle">
+                <text x="48" y="155">01:00</text><text x="161" y="155">02:00</text>
+                <text x="274" y="155" fill="var(--cm-accent)" font-weight="700">03:00</text>
+                <text x="387" y="155">04:00</text><text x="500" y="155">05:00</text>
+            </g>
+            <path stroke="var(--cm-rule)" d="M48 8H500M48 68H500M48 128H500"/>
+            <path stroke="var(--db)" stroke-dasharray="3 4" d="M274 18V128"/>
+            <path fill="url(#cm-area)" d="{{ $db }}V128H48Z"/>
+            <g fill="none" stroke-width="2" stroke-linejoin="round">
+                <path stroke="var(--mail)" d="M48 118 74 120 95 115 113 118 133 116 149 120 172 119 193 113 215 116 236 114 258 120 274 118 302 120 326 115 351 119 371 115 390 117 411 116 425 120 451 113 473 118 500 116"/>
+                <path stroke="var(--web)" d="M48 111 72 107 85 112 101 110 123 114 142 105 168 112 183 110 201 114 225 110 239 105 251 108 274 101 298 110 324 105 354 112 379 107 402 109 427 104 439 110 456 108 478 112 500 108"/>
+                <path d="{{ $db }}" stroke="var(--db)" stroke-width="2.5"/>
+            </g>
+            <circle cx="274" cy="18" r="11" fill="var(--db)" opacity=".18"/>
+            <circle cx="274" cy="18" r="5" fill="var(--db)" stroke="var(--cm-surface)" stroke-width="2"/>
+            <text x="303" y="29" fill="var(--cm-accent)" font-weight="700" font-size="16">db03 · 92%</text>
+        </svg>
+    </figure>
+</div>
