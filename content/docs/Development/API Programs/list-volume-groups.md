@@ -1,7 +1,7 @@
 ---
 title: "list-volume-groups"
 date: 2026-10-31
-weight: 2847030
+weight: 2852030
 ---
 
 ### Lists LVM volume groups available for registration

@@ -1,7 +1,7 @@
 ---
 title: "create-system"
 date: 2026-10-30
-weight: 2841130
+weight: 2844130
 ---
 
 ### Creates a virtual machine from a cloud image or installer ISO
@@ -31,8 +31,7 @@ cloudmin create-system [--multiline | --json]
                        [--install-source cloud|iso]
                        [--ipv4 value]
                        [--ipv6 value]
-                       [--license-file file|-]
-                       [--license-serial-file file|-]
+                       [--license-key-file file|-]
                        [--mac value]
                        [--memory size]
                        --name value
@@ -44,6 +43,7 @@ cloudmin create-system [--multiline | --json]
                        [--require-fqdn | --no-require-fqdn]
                        [--review]
                        [--saved-key value]*
+                       [--serial-number-file file|-]
                        [--software none|virtualmin-gpl|virtualmin-pro]
                        [--ssh-key value]*
                        [--ssh-keys-file file|-]
@@ -54,7 +54,9 @@ cloudmin create-system [--multiline | --json]
                        [--virtualmin-postgres | --no-virtualmin-postgres]
                        [--virtualmin-ssl | --no-virtualmin-ssl]
                        [--virtualmin-type full|mini]
+                       [--webmin-password-file file|-]
                        [--webmin-register | --no-webmin-register]
+                       [--webmin-user value]
 ```
 
 
@@ -71,6 +73,14 @@ Use `list-images`, `list-pools` and `list-networks` to find available choices. I
 
 `--cpus` sets the CPU count. Bare `--memory` values are MiB, and bare `--disk` values are GiB; `2G` and `20G` are also accepted. `--disk` sets the total disk capacity and cannot be smaller than the image requires.
 
+- Customer access to Cloudmin
+
+Supply both `--webmin-user` and `--webmin-password-file` to create a customer Webmin login on this host. Omit both to skip login creation. The host and plan must allow new logins. If you omit `--plan`, Cloudmin uses only the login settings from the default plan.
+
+Choose an unused username. The password must be at least 12 characters long and meet the host's Webmin password rules. Use `--webmin-password-file -` to read the password from a pipe or redirected file. Only one option can read standard input.
+
+Cloudmin saves the plan's login permissions when you submit the request. The customer can access only this machine. The login is separate from the guest account and works with cloud images and installer ISOs. Deleting the machine removes its dedicated login.
+
 - Guest access and networking
 
 For a cloud image, `--username` names the initial administrator. `--auth-type keys` requires SSH public keys, supplied with repeatable `--ssh-key` options or `--ssh-keys-file`. Use `--auth-type password` with `--password-file`, or `both` with both password and keys. A password filename of `-` reads standard input. Do not pass a password as a command argument.
@@ -85,7 +95,7 @@ For an installer ISO, use `--install-source iso` and select an ISO image. Cloudm
 
 - Software and scripts
 
-`--packages` accepts a quoted, space-separated package list. `--software virtualmin-gpl` or `virtualmin-pro` installs Virtualmin after initial cloud-init setup. `--virtualmin-bundle LAMP` selects Apache, and `LEMP` selects Nginx; `--virtualmin-type full` or `mini` chooses the installation size. Virtualmin Pro also requires `--license-serial-file` and `--license-file` for its own license credentials.
+`--packages` accepts a quoted, space-separated package list. `--software virtualmin-gpl` or `virtualmin-pro` installs Virtualmin after initial cloud-init setup. `--virtualmin-bundle LAMP` selects Apache, and `LEMP` selects Nginx; `--virtualmin-type full` or `mini` chooses the installation size. For Virtualmin Pro, supply the serial number with `--serial-number-file` and the license key with `--license-key-file`.
 
 When **Enable Virtualmin installation?** is disabled in Module Configuration, both review and creation reject requests to install Virtualmin. Templates that select Virtualmin directly or inherit it from Default Template are also blocked, even if the command overrides `--software`. Re-enable the setting to use them.
 
@@ -136,8 +146,7 @@ Options:
 - `--install-source cloud|iso`: Cloud image or installer ISO.
 - `--ipv4 value`: Static IPv4 address with prefix.
 - `--ipv6 value`: Static IPv6 address with prefix.
-- `--license-file file|-`: Virtualmin Pro license key file, or - for stdin.
-- `--license-serial-file file|-`: Virtualmin Pro serial file, or - for stdin.
+- `--license-key-file file|-`: Virtualmin Pro license key file, or - for stdin.
 - `--mac value`: Guest MAC address; omitted generates one.
 - `--memory size`: Memory allocation; bare values use MiB.
 - `--name value`: New virtual machine name.
@@ -149,6 +158,7 @@ Options:
 - `--require-fqdn | --no-require-fqdn`: Require a fully qualified hostname.
 - `--review`: Validate without creating.
 - `--saved-key value`: Saved SSH key ID (Pro); repeat for more keys.
+- `--serial-number-file file|-`: Virtualmin Pro serial number file, or - for stdin.
 - `--software none|virtualmin-gpl|virtualmin-pro`: Software to install.
 - `--ssh-key value`: SSH public key; repeat for more keys.
 - `--ssh-keys-file file|-`: File containing SSH public keys.
@@ -159,4 +169,6 @@ Options:
 - `--virtualmin-postgres | --no-virtualmin-postgres`: Install PostgreSQL.
 - `--virtualmin-ssl | --no-virtualmin-ssl`: Request a hostname certificate.
 - `--virtualmin-type full|mini`: Virtualmin installation size.
+- `--webmin-password-file file|-`: Webmin password file, or - to read from standard input.
 - `--webmin-register | --no-webmin-register`: Register the guest in the host Servers Index.
+- `--webmin-user value`: New customer Webmin username on this host.

@@ -1,7 +1,7 @@
 ---
 title: "rollback-bridge"
 date: 2026-10-30
-weight: 2848050
+weight: 2853050
 ---
 
 ### Requests recovery of the previous network settings

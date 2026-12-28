@@ -2,7 +2,7 @@
 title: "list-disks"
 subSection: "Disks and interfaces"
 date: 2026-10-30
-weight: 2842010
+weight: 2847010
 ---
 
 ### Lists a virtual machine's disks and removable drives

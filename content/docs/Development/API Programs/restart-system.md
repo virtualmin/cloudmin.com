@@ -1,7 +1,7 @@
 ---
 title: "restart-system"
 date: 2026-10-30
-weight: 2841080
+weight: 2844080
 ---
 
 ### Shuts down and starts with the saved settings

@@ -1,7 +1,7 @@
 ---
 title: "get-notification-config"
 date: 2026-11-12
-weight: 2849520
+weight: 2846020
 ---
 
 ### Shows notification rules, destinations and worker status

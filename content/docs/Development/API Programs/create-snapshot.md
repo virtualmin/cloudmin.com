@@ -1,7 +1,7 @@
 ---
 title: "create-snapshot"
 date: 2026-10-30
-weight: 2843020
+weight: 2848020
 ---
 
 ### Creates a disk snapshot
@@ -20,7 +20,7 @@ cloudmin create-snapshot [--multiline | --json]
 
 Creates a disk restore point for the machine selected by `--name` or `--id`. `--label` is required; `--desc` adds an optional description. The label describes the restore point, while its generated ID is used for later restore and deletion.
 
-The default `--mode prepared` uses the guest agent to freeze filesystems briefly when the machine is running. `--shutdown` permits a clean shutdown when the agent is unavailable. It does not force a shutdown when agent preparation is available. A stopped guest does not need an agent. Add `--restart` to start the machine after a successful snapshot if it was stopped for the operation.
+The default `--mode prepared` uses the guest agent to freeze filesystems briefly when the machine is running. `--shutdown` allows a clean shutdown only if the guest agent is unavailable. If the guest agent responds, the machine stays running. A stopped machine needs no guest agent. Add `--restart` to start the machine after a successful snapshot if it was stopped for the operation.
 
 `--mode unprepared` captures a running guest's disks without freezing filesystems. The captured data is crash-consistent: applications may need recovery when it is restored, as they would after a sudden power loss. Neither mode saves running memory or external services. Filesystem freezing does not replace application-specific backup steps.
 

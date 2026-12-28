@@ -1,7 +1,7 @@
 ---
 title: "get-system"
 date: 2026-10-30
-weight: 2841020
+weight: 2844020
 ---
 
 ### Shows a virtual machine and its saved settings

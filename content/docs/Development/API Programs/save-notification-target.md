@@ -1,7 +1,7 @@
 ---
 title: "save-notification-target"
 date: 2026-11-12
-weight: 2849530
+weight: 2846030
 ---
 
 ### Saves a notification target from a JSON object

@@ -1,7 +1,7 @@
 ---
 title: "unmute-notifications"
 date: 2026-11-12
-weight: 2849620
+weight: 2846120
 ---
 
 ### Resumes alerts after a manual mute

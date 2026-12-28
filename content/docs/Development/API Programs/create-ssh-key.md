@@ -2,7 +2,7 @@
 title: "create-ssh-key"
 edition: "pro"
 date: 2026-11-04
-weight: 2849020
+weight: 2854020
 ---
 
 ### Generates or imports an SSH key
@@ -31,5 +31,5 @@ Options:
 - `--automatic | --no-automatic`: Add to new virtual machines created from cloud images and to prepared clones.
 - `--key-file file|-`: Imported key file, or - for stdin.
 - `--name value`: Key name.
-- `--source generate|public|private`: Generate, import a public key or import an unencrypted private key.
+- `--source generate|public|private`: Generate a key pair, or import a public or unencrypted private key.
 - `--type ed25519|rsa`: Generated key type; defaults to Ed25519.

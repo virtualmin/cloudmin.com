@@ -2,7 +2,7 @@
 title: "list-backups"
 subSection: "Backups"
 date: 2026-10-30
-weight: 2844010
+weight: 2849010
 ---
 
 ### Lists completed backup archives

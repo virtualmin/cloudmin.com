@@ -1,7 +1,7 @@
 ---
 title: "mute-notifications"
 date: 2026-11-12
-weight: 2849610
+weight: 2846110
 ---
 
 ### Mutes alerts until manually unmuted

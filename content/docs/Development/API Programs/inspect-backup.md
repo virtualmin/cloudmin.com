@@ -1,7 +1,7 @@
 ---
 title: "inspect-backup"
 date: 2026-10-30
-weight: 2844030
+weight: 2849030
 ---
 
 ### Verifies a backup archive before restoring it

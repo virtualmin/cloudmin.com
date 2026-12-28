@@ -1,7 +1,7 @@
 ---
 title: "set-notification-rule-enabled"
 date: 2026-11-12
-weight: 2849580
+weight: 2846080
 ---
 
 ### Enables or disables a notification rule

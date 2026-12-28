@@ -1,7 +1,7 @@
 ---
 title: "backup-systems"
 date: 2026-10-30
-weight: 2844020
+weight: 2849020
 ---
 
 ### Creates a full backup of one virtual machine
@@ -38,7 +38,7 @@ Creates one complete virtual machine backup per command. Select the machine with
 
 - Guest preparation and storage
 
-A running guest normally needs a responding agent to freeze filesystems while Cloudmin takes a temporary snapshot. `--shutdown` instead stops it cleanly for copying and restarts it afterward. A source that was already stopped stays stopped. Temporary file snapshot layers are merged back before completion; temporary LVM snapshots are removed.
+A running virtual machine normally needs a responding guest agent to freeze filesystems while Cloudmin takes a temporary snapshot. `--shutdown` instead stops it cleanly for copying and restarts it afterward. A source that was already stopped stays stopped. Temporary file snapshot layers are merged back before completion; temporary LVM snapshots are removed.
 
 `--compression` enables gzip; the default is an uncompressed archive. Allow space for disk copies, archive staging and temporary growth on the source. A filesystem-consistent backup does not coordinate transactions with other machines or replace application-specific backup steps.
 

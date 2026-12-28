@@ -1,7 +1,7 @@
 ---
 title: "list-interfaces"
 date: 2026-10-30
-weight: 2842090
+weight: 2847090
 ---
 
 ### Lists a virtual machine's network interfaces

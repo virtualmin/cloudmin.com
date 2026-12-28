@@ -1,7 +1,7 @@
 ---
 title: "get-host"
 date: 2026-10-30
-weight: 2845030
+weight: 2850030
 ---
 
 ### Shows host capabilities

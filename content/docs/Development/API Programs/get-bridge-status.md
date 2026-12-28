@@ -1,7 +1,7 @@
 ---
 title: "get-bridge-status"
 date: 2026-10-30
-weight: 2848020
+weight: 2853020
 ---
 
 ### Shows the current bridge transaction

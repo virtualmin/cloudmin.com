@@ -1,7 +1,7 @@
 ---
 title: "restore-snapshot"
 date: 2026-10-30
-weight: 2843030
+weight: 2848030
 ---
 
 ### Restores a saved snapshot

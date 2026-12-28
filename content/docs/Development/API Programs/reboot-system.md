@@ -1,7 +1,7 @@
 ---
 title: "reboot-system"
 date: 2026-10-30
-weight: 2841050
+weight: 2844050
 ---
 
 ### Requests a guest operating system reboot

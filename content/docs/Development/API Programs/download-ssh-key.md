@@ -2,7 +2,7 @@
 title: "download-ssh-key"
 edition: "pro"
 date: 2026-11-04
-weight: 2849040
+weight: 2854040
 ---
 
 ### Writes a generated private key to standard output

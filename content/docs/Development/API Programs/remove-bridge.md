@@ -1,7 +1,7 @@
 ---
 title: "remove-bridge"
 date: 2026-10-30
-weight: 2848030
+weight: 2853030
 ---
 
 ### Moves the bridge's network settings back to its Ethernet port

@@ -2,7 +2,7 @@
 title: "list-bridges"
 subSection: "Host bridges"
 date: 2026-10-30
-weight: 2848010
+weight: 2853010
 ---
 
 ### Lists host bridges outside libvirt-managed networks

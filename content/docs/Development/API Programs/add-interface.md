@@ -1,7 +1,7 @@
 ---
 title: "add-interface"
 date: 2026-10-30
-weight: 2842100
+weight: 2847100
 ---
 
 ### Adds a virtio network interface

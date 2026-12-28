@@ -11,10 +11,52 @@ Commands wait for jobs by default; `--no-wait` returns the job ID immediately. P
 
 Each command has its own page with syntax, options and examples. `cloudmin help COMMAND` shows the same text on the host, and `cloudmin COMMAND --help` shows the syntax alone.
 
+### API access
+
+- [list-api-accounts](/docs/development/api-programs/list-api-accounts/): Lists dedicated Cloudmin API accounts.
+- [create-api-account](/docs/development/api-programs/create-api-account/): Creates a dedicated Cloudmin API account.
+- [modify-api-account](/docs/development/api-programs/modify-api-account/): Updates a dedicated Cloudmin API account.
+- [delete-api-account](/docs/development/api-programs/delete-api-account/): Deletes a dedicated Cloudmin API account.
+
+### Features and plugins
+
+- [list-features](/docs/development/api-programs/list-features/): Shows how many machines use each feature or plugin.
+- [modify-feature](/docs/development/api-programs/modify-feature/): Changes a feature or plugin on this host.
+- [list-feature-systems](/docs/development/api-programs/list-feature-systems/): Lists machines using a feature or plugin.
+- [get-plan-features](/docs/development/api-programs/get-plan-features/): Shows Webmin login defaults and plugin fields for a plan.
+- [modify-plan-features](/docs/development/api-programs/modify-plan-features/): Changes Webmin login defaults or plugin fields for a plan.
+
+### Webmin logins
+
+- [get-webmin-login](/docs/development/api-programs/get-webmin-login/): Checks the customer Webmin login for a machine.
+- [create-webmin-login](/docs/development/api-programs/create-webmin-login/): Creates a customer Webmin login for an existing machine.
+- [reset-webmin-password](/docs/development/api-programs/reset-webmin-password/): Resets the Webmin password and signs the customer out.
+- [delete-webmin-login](/docs/development/api-programs/delete-webmin-login/): Deletes the customer Webmin login and keeps the machine.
+
 ### Virtual machines
 
 - [list-systems](/docs/development/api-programs/list-systems/): Lists the virtual machines on this host.
 - [get-system](/docs/development/api-programs/get-system/): Shows a virtual machine and its saved settings.
+### Statistics
+
+- [get-statistics](/docs/development/api-programs/get-statistics/): Shows host or virtual machine resource history.
+- [export-statistics](/docs/development/api-programs/export-statistics/): Exports completed resource summaries for synchronization.
+
+### Notifications
+
+- [get-notifications](/docs/development/api-programs/get-notifications/): Lists notification events.
+- [get-notification-config](/docs/development/api-programs/get-notification-config/): Shows notification rules, destinations and worker status.
+- [save-notification-target](/docs/development/api-programs/save-notification-target/): Saves a notification target from a JSON object.
+- [delete-notification-target](/docs/development/api-programs/delete-notification-target/): Deletes a notification target.
+- [set-notification-target-enabled](/docs/development/api-programs/set-notification-target-enabled/): Enables or disables a notification target.
+- [save-notification-rule](/docs/development/api-programs/save-notification-rule/): Saves a notification rule from a JSON object.
+- [delete-notification-rule](/docs/development/api-programs/delete-notification-rule/): Deletes a notification rule.
+- [set-notification-rule-enabled](/docs/development/api-programs/set-notification-rule-enabled/): Enables or disables a notification rule.
+- [retry-notification](/docs/development/api-programs/retry-notification/): Retries failed deliveries for one event.
+- [test-notification-target](/docs/development/api-programs/test-notification-target/): Queues a test notification for the next delivery run.
+- [mute-notifications](/docs/development/api-programs/mute-notifications/): Mutes alerts until manually unmuted.
+- [unmute-notifications](/docs/development/api-programs/unmute-notifications/): Resumes alerts after a manual mute.
+
 - [start-system](/docs/development/api-programs/start-system/): Starts a stopped virtual machine.
 - [shutdown-system](/docs/development/api-programs/shutdown-system/): Shuts down a virtual machine cleanly.
 - [reboot-system](/docs/development/api-programs/reboot-system/): Requests a guest operating system reboot.
@@ -24,7 +66,7 @@ Each command has its own page with syntax, options and examples. `cloudmin help 
 - [reset-system](/docs/development/api-programs/reset-system/): Resets virtual hardware immediately.
 - [poweroff-system](/docs/development/api-programs/poweroff-system/): Powers off immediately without a clean shutdown.
 - [modify-system](/docs/development/api-programs/modify-system/): Changes saved resources, boot settings or automatic startup.
-- [passwd-system](/docs/development/api-programs/passwd-system/): Changes an existing guest account password through its agent.
+- [passwd-system](/docs/development/api-programs/passwd-system/): Changes an existing account password through the guest agent.
 - [create-system](/docs/development/api-programs/create-system/): Creates a virtual machine from a cloud image or installer ISO.
 - [clone-system](/docs/development/api-programs/clone-system/): Copies a virtual machine to independent disks.
 - [delete-system](/docs/development/api-programs/delete-system/): Deletes a virtual machine and only the selected disk targets.
@@ -103,26 +145,6 @@ Each command has its own page with syntax, options and examples. `cloudmin help 
 - [list-system-keys](/docs/development/api-programs/list-system-keys/): Lists an existing guest account's SSH keys (Pro).
 - [add-system-key](/docs/development/api-programs/add-system-key/): Adds public keys to an existing guest account (Pro).
 - [remove-system-key](/docs/development/api-programs/remove-system-key/): Removes one authorized key entry from a guest account (Pro).
-
-### Notifications
-
-- [get-notifications](/docs/development/api-programs/get-notifications/): Lists notification events.
-- [get-notification-config](/docs/development/api-programs/get-notification-config/): Shows notification rules, destinations and worker status.
-- [save-notification-target](/docs/development/api-programs/save-notification-target/): Saves a notification target from a JSON object.
-- [delete-notification-target](/docs/development/api-programs/delete-notification-target/): Deletes a notification target.
-- [set-notification-target-enabled](/docs/development/api-programs/set-notification-target-enabled/): Enables or disables a notification target.
-- [save-notification-rule](/docs/development/api-programs/save-notification-rule/): Saves a notification rule from a JSON object.
-- [delete-notification-rule](/docs/development/api-programs/delete-notification-rule/): Deletes a notification rule.
-- [set-notification-rule-enabled](/docs/development/api-programs/set-notification-rule-enabled/): Enables or disables a notification rule.
-- [retry-notification](/docs/development/api-programs/retry-notification/): Retries failed deliveries for one event.
-- [test-notification-target](/docs/development/api-programs/test-notification-target/): Queues a test notification for the next delivery run.
-- [mute-notifications](/docs/development/api-programs/mute-notifications/): Mutes alerts until manually unmuted.
-- [unmute-notifications](/docs/development/api-programs/unmute-notifications/): Resumes alerts after a manual mute.
-
-### Statistics
-
-- [get-statistics](/docs/development/api-programs/get-statistics/): Shows host or virtual machine resource history.
-- [export-statistics](/docs/development/api-programs/export-statistics/): Exports completed resource summaries for synchronization.
 
 ### License Manager
 

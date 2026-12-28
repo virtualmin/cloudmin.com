@@ -1,7 +1,7 @@
 ---
 title: "delete-disk"
 date: 2026-10-30
-weight: 2842050
+weight: 2847050
 ---
 
 ### Detaches and permanently deletes one disk

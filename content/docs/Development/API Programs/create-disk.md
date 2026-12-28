@@ -1,7 +1,7 @@
 ---
 title: "create-disk"
 date: 2026-10-30
-weight: 2842020
+weight: 2847020
 ---
 
 ### Creates and attaches a disk

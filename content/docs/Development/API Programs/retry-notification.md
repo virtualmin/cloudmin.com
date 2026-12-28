@@ -1,7 +1,7 @@
 ---
 title: "retry-notification"
 date: 2026-11-12
-weight: 2849590
+weight: 2846090
 ---
 
 ### Retries failed deliveries for one event

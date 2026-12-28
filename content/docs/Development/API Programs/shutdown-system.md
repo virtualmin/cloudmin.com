@@ -1,7 +1,7 @@
 ---
 title: "shutdown-system"
 date: 2026-10-30
-weight: 2841040
+weight: 2844040
 ---
 
 ### Shuts down a virtual machine cleanly

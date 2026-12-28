@@ -1,7 +1,7 @@
 ---
 title: "delete-volume"
 date: 2026-10-31
-weight: 2847080
+weight: 2852080
 ---
 
 ### Deletes an unused storage volume after a review

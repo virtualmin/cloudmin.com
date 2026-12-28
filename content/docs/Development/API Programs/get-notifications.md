@@ -2,7 +2,7 @@
 title: "get-notifications"
 subSection: "Notifications"
 date: 2026-11-12
-weight: 2849510
+weight: 2846010
 ---
 
 ### Lists notification events
@@ -34,5 +34,5 @@ Options:
 - `--cursor number`: Read after this event ID. Use 0 to start at the oldest.
 - `--id value`: Limit to one virtual machine UUID.
 - `--limit number`: Maximum events, from 1 to 500.
-- `--page number`: Page number, with 1 for the newest events. Cannot be combined with `--cursor`.
+- `--page number`: Page number, with 1 for the newest events. Cannot be combined with --cursor.
 - `--search value`: Find a phrase in event details, ignoring letter case.

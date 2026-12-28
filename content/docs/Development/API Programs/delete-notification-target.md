@@ -1,7 +1,7 @@
 ---
 title: "delete-notification-target"
 date: 2026-11-12
-weight: 2849540
+weight: 2846040
 ---
 
 ### Deletes a notification target

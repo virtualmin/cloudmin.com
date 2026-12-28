@@ -1,10 +1,10 @@
 ---
 title: "start-pool"
 date: 2026-10-31
-weight: 2847050
+weight: 2852050
 ---
 
-### Starts a directory pool
+### Starts a directory or NFS pool
 
 ```text
 cloudmin start-pool [--multiline | --json]
@@ -12,7 +12,7 @@ cloudmin start-pool [--multiline | --json]
 ```
 
 
-Starts a stopped local directory pool with a saved registration. `--pool` accepts its UUID or a name that identifies exactly one pool. This includes pools unavailable for machine creation. The command reads the pool's revision before starting it. If its settings change in the meantime, run the command again.
+Starts a stopped local directory or NFS pool with a saved registration. Supply `--pool` with its UUID or an unambiguous name. Pools unavailable for machine creation can also be started. If the pool's settings change after the command reads them, run it again.
 
 Starting does not create or format the directory or change its start-at-boot setting. This command does not start LVM pools.
 

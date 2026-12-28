@@ -1,7 +1,7 @@
 ---
 title: "create-image"
 date: 2026-10-30
-weight: 2845040
+weight: 2850040
 ---
 
 ### Creates a reusable image from a virtual machine (Cloudmin Pro)

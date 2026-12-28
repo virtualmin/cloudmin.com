@@ -2,7 +2,7 @@
 title: "list-snapshots"
 subSection: "Snapshots"
 date: 2026-10-30
-weight: 2843010
+weight: 2848010
 ---
 
 ### Lists snapshots for the host or one virtual machine

@@ -1,7 +1,7 @@
 ---
 title: "test-notification-target"
 date: 2026-11-12
-weight: 2849600
+weight: 2846100
 ---
 
 ### Queues a test notification for the next delivery run

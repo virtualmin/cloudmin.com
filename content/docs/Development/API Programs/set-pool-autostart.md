@@ -1,10 +1,10 @@
 ---
 title: "set-pool-autostart"
 date: 2026-10-31
-weight: 2847070
+weight: 2852070
 ---
 
-### Changes whether a directory pool starts at boot
+### Changes whether a directory or NFS pool starts at boot
 
 ```text
 cloudmin set-pool-autostart [--multiline | --json]
@@ -13,9 +13,9 @@ cloudmin set-pool-autostart [--multiline | --json]
 ```
 
 
-Changes whether a local directory pool with a saved registration starts with the host. Supply `--pool` as a UUID or unambiguous name and `--enabled yes` or `--enabled no`. This setting does not immediately start or stop the pool.
+Changes whether a local directory or NFS pool with a saved registration starts with the host. Supply `--pool` as a UUID or unambiguous name and `--enabled yes` or `--enabled no`. This setting does not immediately start or stop the pool.
 
-The command reads and checks the current revision before saving. LVM registrations receive their start-at-boot setting during `create-pool`; this command manages directory pools only.
+The command reads and checks the current revision before saving. LVM registrations receive their start-at-boot setting during `create-pool`; this command manages directory and NFS pools.
 
 ```sh
 cloudmin set-pool-autostart --pool extra --enabled no

@@ -1,7 +1,7 @@
 ---
 title: "unregister-pool"
 date: 2026-10-31
-weight: 2847090
+weight: 2852090
 ---
 
 ### Removes a pool registration and keeps its data

@@ -1,7 +1,7 @@
 ---
 title: "delete-snapshot"
 date: 2026-10-30
-weight: 2843040
+weight: 2848040
 ---
 
 ### Deletes a snapshot while keeping current disk data

@@ -1,7 +1,7 @@
 ---
 title: "poweroff-system"
 date: 2026-10-30
-weight: 2841100
+weight: 2844100
 ---
 
 ### Powers off immediately without a clean shutdown

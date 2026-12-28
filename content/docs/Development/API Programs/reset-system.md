@@ -1,7 +1,7 @@
 ---
 title: "reset-system"
 date: 2026-10-30
-weight: 2841090
+weight: 2844090
 ---
 
 ### Resets virtual hardware immediately

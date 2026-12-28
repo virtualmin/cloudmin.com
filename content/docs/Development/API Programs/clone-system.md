@@ -1,7 +1,7 @@
 ---
 title: "clone-system"
 date: 2026-10-30
-weight: 2841140
+weight: 2844140
 ---
 
 ### Copies a virtual machine to independent disks

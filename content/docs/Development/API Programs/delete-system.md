@@ -1,7 +1,7 @@
 ---
 title: "delete-system"
 date: 2026-10-30
-weight: 2841150
+weight: 2844150
 ---
 
 ### Deletes a virtual machine and only the selected disk targets

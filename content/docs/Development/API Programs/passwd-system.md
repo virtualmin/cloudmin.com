@@ -1,10 +1,10 @@
 ---
 title: "passwd-system"
 date: 2026-10-30
-weight: 2841120
+weight: 2844120
 ---
 
-### Changes an existing guest account password through its agent
+### Changes an existing account password through the guest agent
 
 ```text
 cloudmin passwd-system [--multiline | --json]
@@ -18,7 +18,7 @@ Changes the login password of an existing account inside the machine selected by
 
 `--password-file` reads the new password from a regular UTF-8 text file. `--password-file -` reads it from standard input. One final newline is removed. Keep password files private; the password itself is never a command-line argument or part of the public result.
 
-The command returns after the agent accepts the change. It does not change SSH authentication policy, unlock other login methods or replace authorized SSH keys. For example, changing a password does not enable SSH password login if the guest disables it.
+The command returns after the guest agent accepts the change. It does not change SSH authentication policy, unlock other login methods or replace authorized SSH keys. For example, changing a password does not enable SSH password login if the guest disables it.
 
 ```sh
 cloudmin passwd-system --name guest.example.com --user cloudmin \

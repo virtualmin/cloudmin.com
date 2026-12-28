@@ -1,7 +1,7 @@
 ---
 title: "modify-system"
 date: 2026-10-30
-weight: 2841110
+weight: 2844110
 ---
 
 ### Changes saved resources, boot settings or automatic startup
@@ -40,7 +40,7 @@ Supported CPU and memory allocation changes can apply while the guest runs. Allo
 
 - Combined hardware edits
 
-`--changes-file` reads a JSON array of up to 128 disk or interface edits. Each entry uses an API action and its fields, for example `grow_disk` with `target` and `disk_gib`. An existing device can be changed only once in the array. Disk deletion requires the separate `delete-disk` command.
+`--changes-file` reads a JSON array of up to 128 disk or interface edits. Each entry uses an API action and its fields, for example `grow_disk` with `target` and `disk`. An existing device can be changed only once in the array. Disk deletion requires the separate `delete-disk` command.
 
 The whole request is validated before any changes, but disk growth cannot be undone if a later step fails. Use `get-job` and `recover-job` for an interrupted update. When its safety checks pass, `discard-job` keeps completed growth and releases the machine for further edits.
 

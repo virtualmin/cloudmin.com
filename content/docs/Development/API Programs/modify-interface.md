@@ -1,7 +1,7 @@
 ---
 title: "modify-interface"
 date: 2026-10-30
-weight: 2842110
+weight: 2847110
 ---
 
 ### Changes an interface's network, link or bandwidth

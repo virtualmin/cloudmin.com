@@ -2,10 +2,10 @@
 title: "remove-system-key"
 edition: "pro"
 date: 2026-11-04
-weight: 2849080
+weight: 2854080
 ---
 
-### Removes one guest SSH key
+### Removes one authorized key entry from a guest account
 
 ```text
 cloudmin remove-system-key [--multiline | --json]
@@ -16,9 +16,9 @@ cloudmin remove-system-key [--multiline | --json]
 ```
 
 
-Removes an entry listed by `list-system-keys`. Use its guest entry ID with `--key`. Other entries and open sessions stay unchanged.
+Removes an entry listed by `list-system-keys`. Use its guest entry ID with `--key`. Other entries and open sessions stay unchanged. If the same key is authorized elsewhere, it can still be used.
 
-Requires host administrator access and confirmation. The virtual machine must be running with an agent that supports SSH key commands. Cloudmin's managed login key cannot be removed here.
+Requires host administrator access and confirmation. The virtual machine must be running with a guest agent that supports SSH key commands. Cloudmin's managed login key cannot be removed here.
 
 ```sh
 cloudmin remove-system-key --name guest.example.com --user admin \

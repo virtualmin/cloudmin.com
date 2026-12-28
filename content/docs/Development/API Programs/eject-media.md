@@ -1,7 +1,7 @@
 ---
 title: "eject-media"
 date: 2026-10-30
-weight: 2842080
+weight: 2847080
 ---
 
 ### Ejects media without removing the drive

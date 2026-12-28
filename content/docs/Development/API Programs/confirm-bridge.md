@@ -1,7 +1,7 @@
 ---
 title: "confirm-bridge"
 date: 2026-10-30
-weight: 2848040
+weight: 2853040
 ---
 
 ### Keeps the new network settings after checking connectivity

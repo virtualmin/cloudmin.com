@@ -1,7 +1,7 @@
 ---
 title: "pause-system"
 date: 2026-10-30
-weight: 2841060
+weight: 2844060
 ---
 
 ### Pauses a running virtual machine

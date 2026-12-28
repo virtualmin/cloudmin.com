@@ -1,7 +1,7 @@
 ---
 title: "start-system"
 date: 2026-10-30
-weight: 2841030
+weight: 2844030
 ---
 
 ### Starts a stopped virtual machine

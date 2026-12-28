@@ -1,7 +1,7 @@
 ---
 title: "list-volumes"
 date: 2026-10-31
-weight: 2847020
+weight: 2852020
 ---
 
 ### Lists storage volumes and their owners

@@ -1,7 +1,7 @@
 ---
 title: "delete-interface"
 date: 2026-10-30
-weight: 2842120
+weight: 2847120
 ---
 
 ### Removes a network interface

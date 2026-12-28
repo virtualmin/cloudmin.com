@@ -2,7 +2,7 @@
 title: "list-pools"
 subSection: "Host storage"
 date: 2026-10-30
-weight: 2847010
+weight: 2852010
 ---
 
 ### Lists active and inactive storage pools

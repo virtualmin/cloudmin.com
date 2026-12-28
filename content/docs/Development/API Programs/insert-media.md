@@ -1,7 +1,7 @@
 ---
 title: "insert-media"
 date: 2026-10-30
-weight: 2842070
+weight: 2847070
 ---
 
 ### Inserts an ISO in an existing CD/DVD drive

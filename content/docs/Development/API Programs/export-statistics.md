@@ -1,7 +1,7 @@
 ---
 title: "export-statistics"
 date: 2026-11-12
-weight: 2849720
+weight: 2845020
 ---
 
 ### Exports completed resource summaries for synchronization

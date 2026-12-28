@@ -1,7 +1,7 @@
 ---
 title: "delete-notification-rule"
 date: 2026-11-12
-weight: 2849570
+weight: 2846070
 ---
 
 ### Deletes a notification rule

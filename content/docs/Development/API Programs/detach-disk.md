@@ -1,7 +1,7 @@
 ---
 title: "detach-disk"
 date: 2026-10-30
-weight: 2842040
+weight: 2847040
 ---
 
 ### Detaches a disk while keeping its data

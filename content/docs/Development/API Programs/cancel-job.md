@@ -1,7 +1,7 @@
 ---
 title: "cancel-job"
 date: 2026-10-30
-weight: 2846030
+weight: 2851030
 ---
 
 ### Requests cancellation at the next safe point

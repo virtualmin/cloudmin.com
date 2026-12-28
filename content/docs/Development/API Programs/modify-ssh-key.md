@@ -2,7 +2,7 @@
 title: "modify-ssh-key"
 edition: "pro"
 date: 2026-11-04
-weight: 2849030
+weight: 2854030
 ---
 
 ### Changes the name or automatic setting of a saved key
@@ -15,7 +15,7 @@ cloudmin modify-ssh-key [--multiline | --json]
 ```
 
 
-Changes a saved key's name or whether it is added automatically. The key itself stays unchanged.
+Changes a saved key's name or whether it is added automatically. Omitted settings keep their current values. The key itself stays unchanged.
 
 ```sh
 cloudmin modify-ssh-key --key KEY_ID --no-automatic
