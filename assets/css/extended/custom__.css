@@ -997,39 +997,51 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     margin: 0 0 16px;
     color: var(--primary-strong);
     font-size: clamp(1.9rem, 3vw, 2.5rem);
-    font-weight: 700;
-    letter-spacing: -.025em;
+    font-weight: 600;
+    letter-spacing: -.03em;
 }
 
 .cm-story {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 80px);
+    gap: clamp(32px, 5vw, 72px);
     margin-bottom: clamp(28px, 4vw, 52px);
 }
 
+/* Section badge: the same pill as the release badge in the hero */
 .cm-story-label {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .1em;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 5px 11px;
+    border: 1px solid var(--cm-rule);
+    border-radius: 99px;
+    font: 500 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: .06em;
     text-transform: uppercase;
-    color: var(--cm-accent);
+    color: var(--cm-copy);
 }
 
 .cm-story-label::before {
     content: "";
-    width: 28px;
-    height: 2px;
-    background: currentColor;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cm-accent);
+}
+
+.page-index .cm-story h2 {
+    margin-bottom: 18px;
+    font-size: clamp(2rem, 3.3vw, 2.75rem);
+    line-height: 1.04;
 }
 
 .cm-story p {
+    max-width: 46ch;
     margin: 0;
+    font-size: 18px;
     text-wrap: pretty;
 }
 
@@ -1037,42 +1049,82 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     color: var(--primary-strong);
 }
 
+/* Calls to action are outlined pills in the accent colour */
+.page-index .post-content a.cm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: none;
+    color: var(--cm-accent);
+    font-size: 16px;
+    font-weight: 500;
+    min-height: 42px;
+    padding-inline: 18px;
+    border: 1px solid var(--cm-accent);
+    border-color: color-mix(in srgb, var(--cm-accent) 45%, transparent);
+    border-radius: 99px;
+    transition: background-color .18s, border-color .18s;
+}
+
+.page-index .post-content a.cm-pill:is(:hover, :focus-visible) {
+    border-color: var(--cm-accent);
+    background-color: color-mix(in srgb, var(--cm-accent) 10%, transparent);
+}
+
+/* Chart panel: header with legend, plot, and a row of key figures */
 .page-index .cm-history {
     --db: #e56116;
     --web: #467ac8;
     --mail: #278479;
+    --cm-panel: linear-gradient(#fff, #fafbfc);
+    --cm-readout: #fff;
     margin: 0;
-    padding: clamp(16px, 2vw, 24px);
-    background: var(--cm-surface);
+    overflow: hidden;
+    background: var(--cm-panel);
     border: 1px solid var(--cm-line);
-    border-radius: 16px;
-    box-shadow: 0 4px 12px -8px #11182726;
+    border-radius: 18px;
+    box-shadow: 0 1px 2px #1118270f, 0 26px 50px -30px #11182747;
 }
 
 .page-index .dark .cm-history {
     --db: #ff914c;
     --web: #85abef;
     --mail: #51bdad;
-}
-
-.cm-history svg {
-    display: block;
-    width: 100%;
-    overflow: visible;
+    --cm-panel: linear-gradient(#27292e, #202226);
+    --cm-readout: #17191d;
+    box-shadow: inset 0 1px 0 #ffffff0d, 0 30px 60px -32px #000;
 }
 
 .page-index .cm-history figcaption {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin: 0 0 22px;
-    font-size: 14px;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--cm-line);
+    font-size: 13px;
     color: var(--cm-copy);
 }
 
 .cm-history figcaption strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin-right: auto;
-    font-size: 16px;
+    color: var(--cm-ink);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.cm-history figcaption em {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--cm-tag);
+    color: var(--cm-copy);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: .02em;
 }
 
 .cm-history figcaption span {
@@ -1095,6 +1147,89 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
 
 .cm-history figcaption span:nth-of-type(3)::before {
     background: var(--mail);
+}
+
+.cm-history svg {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 18px 22px 12px;
+    overflow: visible;
+}
+
+.cm-series path {
+    vector-effect: non-scaling-stroke;
+}
+
+.cm-axis {
+    fill: var(--cm-copy);
+    font-size: 12px;
+}
+
+.cm-axis .cm-now {
+    fill: var(--cm-accent);
+    font-weight: 500;
+}
+
+.cm-readout {
+    font-size: 12px;
+    fill: var(--cm-copy);
+}
+
+.cm-readout rect {
+    fill: var(--cm-readout);
+    stroke: var(--cm-line);
+    filter: drop-shadow(0 8px 14px #00000026);
+}
+
+.cm-readout .cm-dim {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+}
+
+.cm-readout .cm-strong {
+    fill: var(--cm-ink);
+    font-weight: 500;
+}
+
+.cm-peak {
+    display: none;
+    fill: var(--cm-accent);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.cm-history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--cm-line);
+}
+
+.cm-history-stats > div {
+    display: grid;
+    gap: 2px;
+    padding: 14px 22px;
+    border-left: 1px solid var(--cm-line);
+}
+
+.cm-history-stats > div:first-child {
+    border-left: 0;
+}
+
+.cm-history-stats span {
+    color: var(--cm-copy);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.cm-history-stats strong {
+    color: var(--cm-ink);
+    font: 500 19px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: -.01em;
+}
+
+.cm-history-stats > div:first-child strong {
+    color: var(--cm-accent);
 }
 
 /* Landing screenshot gallery under the intro. The frame follows the
@@ -1378,27 +1513,50 @@ html:not(.chocolat-fullscreen).page-index .chocolat-img {
     }
 }
 
-@media (max-width: 460px) {
+/* Narrow screens: the chart shrinks, so its text grows, the readout gives
+   way to a short label, and the panel's padding tightens */
+@media (max-width: 560px) {
     .page-index .cm-story h2 {
-        font-size: clamp(1.75rem, 8vw, 1.9rem);
+        font-size: clamp(1.75rem, 8vw, 2rem);
+    }
+
+    .cm-story p {
+        font-size: 17px;
     }
 
     .page-index .cm-history figcaption {
         flex-wrap: wrap;
         gap: 8px 14px;
-        margin-bottom: 16px;
+        padding: 14px 16px;
     }
 
     .cm-history figcaption strong {
         flex-basis: 100%;
     }
 
-    .cm-history svg g {
+    .cm-history svg {
+        padding: 16px 16px 10px;
+    }
+
+    .cm-axis {
         font-size: 19px;
     }
 
-    .cm-history svg > text {
+    .cm-readout {
+        display: none;
+    }
+
+    .cm-peak {
+        display: block;
         font-size: 21px;
+    }
+
+    .cm-history-stats > div {
+        padding: 12px 14px;
+    }
+
+    .cm-history-stats strong {
+        font-size: 16px;
     }
 }
 

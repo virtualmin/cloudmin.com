@@ -4,45 +4,68 @@
         <h2>What happened at 3&nbsp;AM?</h2>
         <p>All 11 virtual machines on your host look healthy this morning. Cloudmin records CPU usage even when your browser is closed, so you can trace last night’s spike to <strong>db03</strong>.</p>
         <div class="cm-guides">
-            <a href="/docs/notifications/overview/#set-up-your-first-alert">Set up an alert for next time
+            <a class="cm-pill" href="/docs/notifications/overview/#set-up-your-first-alert">Set up an alert for next time
                 <svg class="cm-arrow" aria-hidden="true"><use href="/images/page/features.svg#arrow"/></svg>
             </a>
         </div>
     </div>
     <figure class="cm-history">
         <figcaption>
-            <strong>Example CPU usage</strong>
+            <strong>CPU usage <em>Example</em></strong>
             <span>db03</span>
             <span>web01</span>
             <span>mail02</span>
         </figcaption>
-        <svg viewBox="0 0 520 160" role="img" aria-label="At 3 AM, db03 reaches 92% CPU usage while web01 and mail02 stay below 25%.">
+        <svg viewBox="0 0 560 172" role="img" aria-label="At 3 AM, db03 reaches 92% CPU usage while web01 and mail02 stay below 25%.">
             {{ $db := "M48 101 60 104 73 96 84 100 101 95 110 96 124 85 130 91 138 88 148 102 158 98 170 101 181 90 192 94 205 87 211 91 224 79 234 85 243 56 251 66 257 39 264 47 274 18 282 32 288 28 298 57 306 52 317 81 326 77 338 93 356 90 371 99 384 96 398 101 413 83 418 87 425 82 438 97 451 93 467 101 478 100 491 94 500 97" }}
             <defs>
                 <linearGradient id="cm-area" x2="0" y2="1" color="var(--db)">
-                    <stop stop-color="currentColor" stop-opacity=".28"/>
-                    <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+                    <stop stop-color="currentColor" stop-opacity=".3"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
                 </linearGradient>
             </defs>
-            <g fill="currentColor" font-size="13" text-anchor="end">
-                <text x="38" y="13">100%</text><text x="38" y="73">50%</text><text x="38" y="133">0%</text>
+            <g fill="none" stroke="var(--cm-rule)">
+                <path stroke-dasharray="2 5" d="M44 16H540M44 46H540M44 76H540M44 106H540"/>
+                <path d="M44 136H540"/>
             </g>
-            <g fill="currentColor" font-size="13" text-anchor="middle">
-                <text x="48" y="155">01:00</text><text x="161" y="155">02:00</text>
-                <text x="274" y="155" fill="var(--cm-accent)" font-weight="700">03:00</text>
-                <text x="387" y="155">04:00</text><text x="500" y="155">05:00</text>
+            <g class="cm-axis" text-anchor="end">
+                <text x="36" y="20">100%</text><text x="36" y="80">50%</text><text x="36" y="140">0%</text>
             </g>
-            <path stroke="var(--cm-rule)" d="M48 8H500M48 68H500M48 128H500"/>
-            <path stroke="var(--db)" stroke-dasharray="3 4" d="M274 18V128"/>
-            <path fill="url(#cm-area)" d="{{ $db }}V128H48Z"/>
-            <g fill="none" stroke-width="2" stroke-linejoin="round">
-                <path stroke="var(--mail)" d="M48 118 74 120 95 115 113 118 133 116 149 120 172 119 193 113 215 116 236 114 258 120 274 118 302 120 326 115 351 119 371 115 390 117 411 116 425 120 451 113 473 118 500 116"/>
-                <path stroke="var(--web)" d="M48 111 72 107 85 112 101 110 123 114 142 105 168 112 183 110 201 114 225 110 239 105 251 108 274 101 298 110 324 105 354 112 379 107 402 109 427 104 439 110 456 108 478 112 500 108"/>
-                <path d="{{ $db }}" stroke="var(--db)" stroke-width="2.5"/>
+            <g class="cm-axis" text-anchor="middle">
+                <text x="44" y="162">01:00</text><text x="168" y="162">02:00</text>
+                <text class="cm-now" x="292" y="162">03:00</text>
+                <text x="416" y="162">04:00</text><text x="540" y="162">05:00</text>
             </g>
-            <circle cx="274" cy="18" r="11" fill="var(--db)" opacity=".18"/>
-            <circle cx="274" cy="18" r="5" fill="var(--db)" stroke="var(--cm-surface)" stroke-width="2"/>
-            <text x="303" y="29" fill="var(--cm-accent)" font-weight="700" font-size="16">db03 · 92%</text>
+            <path stroke="var(--db)" stroke-dasharray="3 4" d="M292 27V136"/>
+            <!-- The lines are drawn on a 452 wide plot and stretched to this one;
+                 their strokes keep a constant width. -->
+            <g class="cm-series" transform="translate(44 16) scale(1.09735 1) translate(-48 -8)">
+                <path fill="url(#cm-area)" d="{{ $db }}V128H48Z"/>
+                <g fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+                    <path stroke="var(--mail)" d="M48 118 74 120 95 115 113 118 133 116 149 120 172 119 193 113 215 116 236 114 258 120 274 118 302 120 326 115 351 119 371 115 390 117 411 116 425 120 451 113 473 118 500 116"/>
+                    <path stroke="var(--web)" d="M48 111 72 107 85 112 101 110 123 114 142 105 168 112 183 110 201 114 225 110 239 105 251 108 274 101 298 110 324 105 354 112 379 107 402 109 427 104 439 110 456 108 478 112 500 108"/>
+                    <path d="{{ $db }}" stroke="var(--db)" stroke-width="2.5"/>
+                </g>
+            </g>
+            <circle cx="292" cy="26" r="11" fill="var(--db)" opacity=".18"/>
+            <circle cx="292" cy="26" r="5" fill="var(--db)" stroke="var(--cm-surface)" stroke-width="2"/>
+            <!-- Readout for the moment of the spike; narrow screens show the short label. -->
+            <g class="cm-readout">
+                <rect x="96" y="14" width="132" height="70" rx="10"/>
+                <text class="cm-dim" x="108" y="31">03:00</text>
+                <circle cx="112" cy="43" r="3.5" fill="var(--db)"/>
+                <text class="cm-strong" x="122" y="47">db03</text><text class="cm-strong" x="216" y="47" text-anchor="end">92%</text>
+                <circle cx="112" cy="58" r="3.5" fill="var(--web)"/>
+                <text x="122" y="62">web01</text><text x="216" y="62" text-anchor="end">22%</text>
+                <circle cx="112" cy="73" r="3.5" fill="var(--mail)"/>
+                <text x="122" y="77">mail02</text><text x="216" y="77" text-anchor="end">8%</text>
+            </g>
+            <text class="cm-peak" x="308" y="31">db03 · 92%</text>
         </svg>
+        <div class="cm-history-stats">
+            <div><span>Peak</span><strong>92%</strong></div>
+            <div><span>Spike began</span><strong>02:42</strong></div>
+            <div><span>Back to normal</span><strong>03:20</strong></div>
+        </div>
     </figure>
 </div>
