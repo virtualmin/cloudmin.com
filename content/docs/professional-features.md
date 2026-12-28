@@ -68,4 +68,6 @@ Cloudmin Pro licenses are sold through the [Virtualmin shop](https://www.virtual
 
 ### Virtualmin Pro inside guests
 
-Virtualmin Pro licensing is separate from Cloudmin. Its guest template asks for a license serial and key per virtual machine, keeps them out of templates and cloud-init seed disks, and removes them from the job record once the guest has accepted them. Clones and captured images replace Pro credentials with a placeholder, so each copy needs its own license or a manual downgrade to GPL.
+Each guest running Virtualmin Pro needs its own serial number and license key, separate from the Cloudmin license. Cloudmin never saves them in templates or on cloud-init seed disks. It removes them from the job record once the guest accepts them.
+
+When cloning a guest or capturing an image, Cloudmin replaces the Virtualmin Pro credentials in the copy with a placeholder. The original guest keeps its license. Give each copy its own Virtualmin Pro license or downgrade it manually to Virtualmin GPL.
