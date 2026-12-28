@@ -1,5 +1,5 @@
 ---
-title: "Cloudmin 10.0 released"
+title: "Cloudmin 10.0 development changelog"
 date: 2026-10-28
 tags: ["changelog", "cloudmin-changelog"]
 author: "Ilia Ross"
@@ -31,12 +31,21 @@ Cloudmin 10.0 is a rewrite of Cloudmin around libvirt. It supports QEMU/KVM and 
 * Add embedded guest Webmin through the host's Servers Index proxy for Virtualmin guests behind NAT, limited to the host's root login, behind a trust warning and with confirmation of changed guest addresses
 * Add NAT, routed and isolated virtual networks, and guided host bridge creation through NetworkManager, Netplan or ifupdown with connectivity confirmation and automatic rollback
 * Add storage pool and volume inventory with free-space checks before every disk operation
+* Add [NFS pool management](/docs/storage/storage-pools/#nfs-pools) with automatic mounting and unmounting of existing exports
 * Add LVM and LVM-thin storage pools registered from existing volume groups, with raw guest disks, offline growth, native snapshots, clones, backups and restore
 * Add delegation of individual virtual machines to Webmin users with separate grants for power controls, forced power controls, consoles, SSH terminals and password resets, enforced by read-only mode and rechecked on open connections
+* Add [dedicated Webmin logins](/docs/administration/how-to-delegate-access/) for new and existing virtual machines. Administrators can reset a customer's password or remove the login while the virtual machine is stopped. Deleting the machine removes its dedicated login
+* Add [Features and Plugins](/docs/administration/features-and-plugins/) to enable customer logins and installed plugins, count their virtual machines and list the machines using each one
+* Add a [plugin API](/docs/development/plugins/) for navigation links, dashboards, resource plans, creation and clone checks, and notifications after successful operations
+* Add per-plan permissions for new Webmin logins. In addition to normal power controls and consoles, the built-in defaults now allow forced power off, hard resets, SSH terminals, guest password resets, description changes and, in Pro, guest SSH key management. Existing logins keep their permissions
+* Allow administrators to grant CPU, memory, system disk growth, boot and network link changes separately. Resource changes are off by default and require an assigned plan. The plan and the machine's hardware limits still apply
 * Add live status over authenticated WebSockets for power state, guest agent, SSH reachability, resource usage and guest filesystem usage, without browser polling
 * Add interactive host and guest [Statistics](/docs/statistics/overview/) charts in GPL and Pro, with zoomable CPU, memory, disk and network history, peaks, event markers, host load, storage usage and guest allocations
 * Add background resource collection, local history with configurable sampling, retention and disk limits, delegated guest statistics, and API and CLI queries and summary exports
-* Add a versioned JSON API shared by the web interface, the `api.pl` command line and remote clients, with signed requests and audit logging
+* Add a versioned JSON API shared by the web interface, local commands and remote clients, with signed tokens for changes and audit logging
+* Add dedicated [API accounts](/docs/development/virtual-machine-api/) with separate permissions for actions, virtual machines, templates, plans and client addresses
+* Add [CLI commands](/docs/development/command-line/) and API actions for host features, plugin settings, plan permissions and customer logins
+* Add [library preloading at startup](/docs/installation/host-requirements/#preload-libraries-at-startup), enabled for all libraries by default, with options to preload only the core or load everything on demand
 * Add durable jobs with resource reservations, progress, cancellation at safe points and recovery after a controller restart for creation, cloning, backups, restores, captures and hardware changes
 * Add isolated systemd workers without root privileges for downloads, host-file reads, checksum checks, disk inspection, SSH key validation, cloud-init seeds, consoles and terminal relays
 * Add Module Configuration options for list columns, initially expanded sections, remembered Remote Access tabs, automatic SSH connection and the Webmin connection warning
@@ -44,6 +53,7 @@ Cloudmin 10.0 is a rewrite of Cloudmin around libvirt. It supports QEMU/KVM and 
 * Add email, JSON webhook, Slack, Discord, Teams Workflows, ntfy, Telegram, Pushover and Gotify delivery with configurable thresholds, durations, reminders, recovery messages and automatic pauses for planned guest operations
 * Add persistent notification queues with delivery retries, test messages, searchable per-guest history shown 25 events at a time, and rule and destination management through the web interface, API and CLI
 * Add manual muting of all alerts or one guest's alerts until unmuted, with muted events kept in history and one fresh alert for a problem still present after unmuting
+* Fix restrictive file permissions during guest software installation that could prevent ClamAV from reading its databases
 * Add compatibility wrappers so frame-based themes and older Cloudmin function names keep working
 * Change Virtualmin fleet management to move out of Cloudmin; Cloudmin Services is not carried forward and the optional Virtualmin Connect module is planned to replace it
 * Remove Xen, OpenVZ, LXC, VServer, Zones, Docker, Citrix, EC2, GCE and other provider screens; Xen returns through libvirt after the KVM release, and Cloudmin 9 remains maintained for Xen users
