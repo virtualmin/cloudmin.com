@@ -29,7 +29,7 @@ GPL and Pro share the same API, libvirt adapter and UI. Pro implementations inst
 
 GPL still accepts public keys when creating virtual machines and in templates. Its browser SSH terminal and host-managed login keys also remain available.
 
-Everything else currently implemented remains in GPL, including ordinary Webmin permissions, per-machine grants, read-only access, consoles, networking, storage, snapshots, clones, [resource statistics and history](/docs/statistics/overview/), [host and guest notifications](/docs/notifications/overview/), CLI and API access. Virtualmin Pro guest templates do not require Cloudmin Pro.
+Everything else currently implemented remains in GPL, including [customer logins and permissions for each virtual machine](/docs/administration/how-to-delegate-access/), plan limits, [plugins](/docs/development/plugins/), dedicated API accounts, read-only access, consoles, networking, storage, snapshots, clones, [resource statistics and history](/docs/statistics/overview/), [host and guest notifications](/docs/notifications/overview/), CLI and API access. Virtualmin Pro guest templates do not require Cloudmin Pro.
 
 ### Pro previews in GPL
 
@@ -46,8 +46,8 @@ All Connect features below are {{< planned >}}. They are not available in the cu
 | Product | Scope | Features |
 | --- | --- | --- |
 | Cloudmin GPL | One host, unlimited virtual machines | Existing host management, packages, Virtualmin installation, backups and Webmin access grants |
-| Cloudmin Pro | One host | SSH key management, custom scripts, cloud backup providers and image capture; projects, quotas, self-service creation, usage tracking and automation credentials {{< planned >}} |
-| Cloudmin Connect GPL | A fleet, with host and fleet VM limits to be decided | Host registration, combined inventory and search, consoles, terminals, basic resource views, safe cold moves and host backup/restore actions {{< planned >}} |
+| Cloudmin Pro | One host | SSH key management, custom scripts, cloud backup providers and image capture; projects, quotas, self-service creation, usage tracking and project automation credentials {{< planned >}} |
+| Cloudmin Connect GPL | A fleet, with limits on the number of hosts and virtual machines still to be decided | Host registration, combined inventory and search, consoles, terminals, basic resource views, safe cold moves and host backup/restore actions {{< planned >}} |
 | Cloudmin Connect Pro | Fleet operations | Live migration, evacuation, placement, failover, controller availability, disaster recovery, fleet policy and automation {{< planned >}} |
 
 Connect Pro also plans SSO, enforced two-factor authentication, fleet roles, audit retention and SIEM integration, backup policies and test restores, alerts, capacity reports, chargeback, scoped fleet tokens, bulk actions, approvals, maintenance windows, Terraform integration, shared storage and networking, security groups, white-labeling and priority support. Delivery is incremental: Connect GPL and cold moves first, Pro live migration next, automatic failover last. Each migration combination must be tested. Automatic failover requires controller quorum and verified fencing to prevent two hosts starting the same guest disks.

@@ -37,7 +37,10 @@ Downloads, host-file reads, checksum checks, disk inspection, SSH key validation
 - SSH terminals, serial and graphical consoles, and guest Webmin through the host
 - NAT, routed and isolated networks and guided host bridges
 - Storage pools on directories, NFS and LVM volume groups, with volume inventory
-- Delegated access per virtual machine and live status in the browser
+- Live status in the browser and access to one or more virtual machines for existing Webmin users
+- [Customer logins](/docs/administration/how-to-delegate-access/) for individual virtual machines, with permissions and resource limits set by plan
+- Dedicated [API accounts](/docs/development/virtual-machine-api/) for provisioning and automation
+- [Plugins](/docs/development/plugins/) for virtual machine actions, dashboard sections, plan settings and provisioning checks
 - [Notifications](/docs/notifications/overview/) for resource use, guest health and failed jobs, with nine delivery methods in GPL and Pro
 - [Resource statistics](/docs/statistics/overview/) with interactive host and guest charts, background collection and local history in GPL and Pro
 
@@ -45,10 +48,10 @@ See the [feature status](/docs/roadmap/) page for what is planned, including Clo
 
 ### Editions
 
-Cloudmin GPL manages one host with an unlimited number of virtual machines. Cloudmin Pro currently adds custom guest setup scripts, cloud backup destinations and image capture, with tenancy planned. Multi-host placement, live migration and failover are planned for Cloudmin Connect, a separate product. See [Professional Features](/docs/professional-features/).
+Cloudmin GPL manages one host with an unlimited number of virtual machines. Cloudmin Pro currently adds guest SSH key management, custom guest setup scripts, cloud backup destinations and image capture, with tenancy planned. Multi-host placement, live migration and failover are planned for Cloudmin Connect, a separate product. See [Professional Features](/docs/professional-features/).
 
 ### Next steps
 
 - [Download and install](/download/) Cloudmin on a supported host
 - [Create your first virtual machine](/docs/getting-started/how-to-create-a-virtual-machine/)
-- [Delegate access](/docs/getting-started/how-to-delegate-access/) to other Webmin users
+- [Delegate access](/docs/administration/how-to-delegate-access/) to other Webmin users

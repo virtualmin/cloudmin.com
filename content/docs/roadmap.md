@@ -38,7 +38,9 @@ Cloudmin 10 is developed in the open and is not released yet. This page lists wh
 - Browser SSH terminals with pinned host keys, host-managed per-guest keys, remembered ports and optional automatic connection.
 - Serial consoles with recorded output replay and graphical VNC consoles that work during boot.
 - Guest Webmin through the host's Servers Index proxy for Virtualmin guests behind NAT, root-only and behind a trust warning.
-- Delegation of individual virtual machines to Webmin users with separate grants; read-only mode blocks changes and consoles.
+- [Customer Webmin logins](/docs/administration/how-to-delegate-access/) for new or existing virtual machines, with separate permissions for power, consoles, SSH, guest accounts and virtual machine edits.
+- [Resource plans](/docs/virtual-machines/templates-and-plans/) set permissions for new logins and limit customer changes to CPUs, memory and system disk size.
+- Dedicated [API accounts](/docs/development/virtual-machine-api/#set-up-api-access) with allowed actions, machines, templates, plans and client addresses.
 - Live status over authenticated WebSockets: power state, guest agent, SSH reachability, resource usage and guest filesystem usage.
 
 #### Networking and storage
@@ -46,7 +48,7 @@ Cloudmin 10 is developed in the open and is not released yet. This page lists wh
 - Storage pool and volume inventory; directory, filesystem and NFS pools for creation, cloning, backups and imports; registered LVM volume groups and thin pools for creation, cloning, backups, restore and native snapshots, with raw guest disks.
 
 #### Notifications
-- [Host and guest alerts](/docs/notifications/overview/) for CPU, memory, filesystems, storage pools, load, transfer rates, guest power, agent availability, collector health and failed jobs, included in GPL and Pro.
+- [Host and guest alerts](/docs/notifications/overview/) for CPU, memory, filesystems, storage pools, load, transfer rates, guest power, guest agent availability, collector health and failed jobs, included in GPL and Pro.
 - Email, JSON webhooks, Slack, Discord, Teams Workflows, ntfy, Telegram, Pushover and Gotify destinations, with test messages and delivery history.
 - Configurable thresholds, durations, minimum gaps, reminders and recovery messages; automatic pauses during planned guest operations; persistent delivery queues and retries. Rules, destinations and history are available through the web interface, API and CLI.
 
@@ -57,7 +59,9 @@ Cloudmin 10 is developed in the open and is not released yet. This page lists wh
 
 #### Platform
 - Durable jobs with reservations, progress, cancellation and recovery after a controller restart.
-- One versioned JSON API shared by the UI, the `api.pl` command line and remote clients.
+- A versioned JSON API shared by the browser, the [command line](/docs/development/command-line/) and remote clients.
+- [Features and Plugins](/docs/administration/features-and-plugins/) with virtual machine counts and search. The [plugin API](/docs/development/plugins/) supports navigation, dashboards, resource plans, creation checks and notifications after successful operations.
+- [Startup preloading](/docs/installation/host-requirements/#preload-libraries-at-startup) for all libraries, core libraries only or none.
 - Isolated systemd workers without root for downloads, inspection, seeds, consoles and relays.
 - Compatibility wrappers for frame-based themes and older Cloudmin function names.
 
@@ -75,10 +79,10 @@ Cloudmin 10 is developed in the open and is not released yet. This page lists wh
 - A stable Cloudmin 10 package repository. {{< planned >}}
 
 #### Cloudmin Pro
-- Projects, quotas, self-service creation, usage tracking and automation credentials. {{< planned >}}
+- Projects, quotas, self-service creation, usage tracking and project automation credentials. {{< planned >}}
 
 #### Cloudmin Connect GPL
-Cloudmin Connect is a separate planned fleet product. GPL will add host registration, combined inventory and search, consoles and terminals, resource views, safe cold moves and host backup/restore actions. It will have host and fleet VM limits; the numbers are not decided. Existing guests remain visible and recoverable after a limit is exceeded. {{< planned >}}
+Cloudmin Connect is a separate planned fleet product. GPL will add host registration, combined inventory and search, consoles and terminals, resource views, safe cold moves and host backup/restore actions. Limits on the number of hosts and virtual machines are still to be decided. Existing guests remain visible and recoverable after a limit is exceeded. {{< planned >}}
 
 #### Cloudmin Connect Pro
 - Live migration, evacuation and placement for tested host/storage combinations. {{< planned >}}

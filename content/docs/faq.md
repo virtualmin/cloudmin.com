@@ -25,7 +25,7 @@ Not by a package upgrade, on purpose. Existing KVM installations will be importe
 
 > ##### How do GPL and Pro differ?
 
-Cloudmin GPL manages one host with an unlimited number of virtual machines. Cloudmin Pro adds custom guest setup scripts, Google Cloud Storage, Azure, Backblaze B2, Dropbox and Google Drive backup destinations and image capture today. Managing multiple hosts from one place is planned for Cloudmin Connect GPL and Pro, separate fleet products. See [Professional Features](/docs/professional-features/).
+Cloudmin GPL manages one host with an unlimited number of virtual machines. Cloudmin Pro adds SSH key management, custom guest setup scripts, Google Cloud Storage, Azure, Backblaze B2, Dropbox and Google Drive backup destinations and image capture today. Managing multiple hosts from one place is planned for Cloudmin Connect GPL and Pro, separate fleet products. See [Professional Features](/docs/professional-features/).
 
 > ##### Does Cloudmin replace virsh or virt-manager?
 
