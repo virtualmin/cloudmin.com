@@ -1,6 +1,6 @@
 baseURL: https://cloudmin.com/
 locale: en-us
-title: Cloudmin — Virtual Machine Management for Linux
+title: Cloudmin — Manage KVM Virtual Machines with libvirt
 theme: PaperMod
 
 build:
