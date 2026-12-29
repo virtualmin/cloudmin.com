@@ -16,8 +16,8 @@
 /* Pinned navigation: frosted near-black glass. Light mode keeps the tint
    high and the blur wide, because a white page showing through a dark bar
    turns into a grey haze below about 90 percent; dark mode can be far more
-   open. A hairline with a brief light sweep finishes the bottom edge. The
-   landing header joins in only once it sticks to the top. */
+   open. A hairline finishes the bottom edge. The landing header joins in
+   only once it sticks to the top. */
 html:not(.page-index) body > .header,
 .page-index body > .header.header-sticky {
     background-color: rgba(8, 9, 12, 0.92);
@@ -46,7 +46,7 @@ html:not(.page-index) body.dark > .header,
     }
 }
 
-/* Bottom hairline; an orange light crosses it once after the page loads */
+/* Bottom hairline */
 html:not(.page-index) body > .header::after,
 .page-index body > .header.header-sticky::after {
     content: "";
@@ -57,31 +57,7 @@ html:not(.page-index) body > .header::after,
     height: 1px;
     z-index: -1;
     pointer-events: none;
-    background-image:
-        linear-gradient(90deg, rgba(255, 138, 60, 0), #ffb07a, rgba(255, 138, 60, 0)),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08));
-    background-repeat: no-repeat;
-    background-size: 22% 100%, 100% 100%;
-    background-position: -30% 0, 0 0;
-    filter: drop-shadow(0 0 3px rgba(255, 122, 31, 0.85));
-    animation: cloudmin-header-sweep 7s ease-in-out 1s 1;
-}
-
-@keyframes cloudmin-header-sweep {
-    from {
-        background-position: -30% 0, 0 0;
-    }
-
-    to {
-        background-position: 130% 0, 0 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html:not(.page-index) body > .header::after,
-    .page-index body > .header.header-sticky::after {
-        animation: none;
-    }
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Pinned menu labels sit slightly dimmed and brighten on hover */
