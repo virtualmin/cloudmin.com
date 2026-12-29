@@ -126,8 +126,7 @@
      * In-hero links to page sections handled without changing URL hash
      */
     (function () {
-        const links = document.querySelectorAll(
-            '.index-page-intro-container-inner-content-alien');
+        const links = document.querySelectorAll('.cm-mascot');
         links.forEach((link) => {
             link.addEventListener('click', (e) => {
                 const hash = link.hash || link.getAttribute('href');

@@ -446,6 +446,11 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     pointer-events: none;
 }
 
+/* Only the mascot links to the introduction. */
+.cm-mascot {
+    pointer-events: all;
+}
+
 .cm-label {
     font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     letter-spacing: .03em;
@@ -576,10 +581,6 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     .cm-actions .cm-forum:hover svg {
         transform: translate(2px, -2px) rotate(-45deg);
     }
-    /* The link is rotated a quarter turn, so this nudges the arrow downwards */
-    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien svg {
-        animation: cm-bob 2.4s ease-in-out infinite;
-    }
 }
 
 @keyframes cm-flow {
@@ -615,14 +616,10 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     from { opacity: 0; transform: translateY(14px); }
 }
 
-@keyframes cm-bob {
-    50% { transform: translateX(3px); }
-}
-
 .cm-benefits {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: center;
     /* More room below than above, so the row floats clear of the navigation bar */
     padding-block: clamp(16px, 2.4vh, 24px) clamp(44px, 9.5vh, 92px);
@@ -688,24 +685,6 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     color: #c9d1de;
 }
 
-/* Keep the existing in-page scroll handler on the down arrow. */
-.page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
-    position: static;
-    display: flex;
-    height: 40px;
-    width: 40px;
-    background: none;
-    transform: rotate(90deg);
-    filter: none;
-    border-radius: 50%;
-    border: 1px solid #ffffff38;
-}
-
-.page-index .cm-benefits a.index-page-intro-container-inner-content-alien:hover {
-    background-color: #ffffff12;
-    color: white;
-}
-
 @media (max-width: 1320px) {
     .cm-label {
         font-size: 16px;
@@ -717,10 +696,6 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     /* The text column is wider here, so the intro can stay larger */
     .cm-lead p {
         font-size: clamp(18px, 1.95vw, 21px);
-    }
-    /* The four facts need the width the scroll arrow would take */
-    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
-        display: none;
     }
     .cm-benefits {
         font-size: 13px;
@@ -839,9 +814,6 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
         font-size: 13px;
         line-height: 1.3;
         text-wrap: balance;
-    }
-    .page-index .cm-benefits a.index-page-intro-container-inner-content-alien {
-        display: none;
     }
 }
 
