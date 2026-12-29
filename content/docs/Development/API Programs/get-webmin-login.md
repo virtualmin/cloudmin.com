@@ -13,7 +13,7 @@ cloudmin get-webmin-login [--multiline | --json]
 ```
 
 
-If a login exists, the result includes the customer's username and whether the login is locked or shared. Otherwise, `Available` shows whether you can assign a login.
+If the machine has a customer login, the result shows the username, whether the login is locked and whether it also gives access to other machines. If there is no login, `Available` shows whether you can assign one.
 
 ```sh
 cloudmin get-webmin-login --name guest.example.com

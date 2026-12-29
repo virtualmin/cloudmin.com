@@ -31,7 +31,7 @@ Each command has its own page with syntax, options and examples. `cloudmin help 
 - [get-webmin-login](/docs/development/api-programs/get-webmin-login/): Checks the customer Webmin login for a machine.
 - [create-webmin-login](/docs/development/api-programs/create-webmin-login/): Assigns a new or existing customer login to a machine.
 - [reset-webmin-password](/docs/development/api-programs/reset-webmin-password/): Resets the Webmin password and signs the customer out.
-- [delete-webmin-login](/docs/development/api-programs/delete-webmin-login/): Removes access to this machine and deletes the login after its last assignment.
+- [delete-webmin-login](/docs/development/api-programs/delete-webmin-login/): Removes access to this machine and deletes the login if no other machine uses it.
 
 ### Virtual machines
 

@@ -13,7 +13,9 @@ cloudmin reset-webmin-password [--multiline | --json]
 ```
 
 
-The new password must be at least 12 characters long and meet the host's Webmin password rules. If the account is locked, unlock it first. The change applies to the login on all assigned machines. Guest passwords stay unchanged.
+The new password must be at least 12 characters long and meet the host's Webmin password rules. If the account is locked, unlock it first. You can reset the password even when the machine is stopped or new logins are disabled.
+
+Resetting the password signs the customer out of Webmin. They use the new password for all machines that share the login. Guest passwords stay unchanged.
 
 ```sh
 cloudmin reset-webmin-password --id UUID --webmin-password-file - \
