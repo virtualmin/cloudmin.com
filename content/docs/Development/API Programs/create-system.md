@@ -76,11 +76,13 @@ Use `list-images`, `list-pools` and `list-networks` to find available choices. I
 
 - Customer access to Cloudmin
 
-Supply both `--webmin-user` and `--webmin-password-file` to create a customer Webmin login on this host. Use `--existing-webmin-user NAME` alone to assign an existing customer login. Omit all three to skip the login. The host and plan must allow logins. If you omit `--plan`, Cloudmin uses only the login settings from the default plan.
+The host and plan must both allow Webmin logins. If you omit `--plan`, Cloudmin uses only the login settings from the default plan.
 
-Choose an unused username. The password must be at least 12 characters long and meet the host's Webmin password rules. Use `--webmin-password-file -` to read the password from a pipe or redirected file. Only one option can read standard input.
+For a new login, supply both `--webmin-user` and `--webmin-password-file`. Choose an unused username. The password must be at least 12 characters long and meet the host's Webmin password rules. Use `--webmin-password-file -` to read the password from a pipe or redirected file. Only one option can read standard input. Cloudmin saves the plan's default permissions with the request.
 
-Cloudmin saves the plan's default permissions for new logins when you submit the request. Existing logins keep their permissions. The login is separate from the guest account and works with cloud images and installer ISOs. Deleting the last assigned machine removes the login.
+To use an existing Cloudmin customer login, pass `--existing-webmin-user NAME` instead. The login keeps its password and permissions. Each machine keeps its own resource limits. Omit all three Webmin login options to skip the login.
+
+The Webmin login is separate from the guest account and works with cloud images and installer ISOs. Deleting a machine removes the login only if no other machine uses it.
 
 - Guest access and networking
 
@@ -138,7 +140,7 @@ Options:
 - `--desc value`: Description.
 - `--disk size`: Total disk capacity; bare values use GiB.
 - `--dns value`: Space- or comma-separated DNS servers.
-- `--existing-webmin-user value`: Assign an existing Cloudmin customer login.
+- `--existing-webmin-user value`: Username of an existing Cloudmin customer login.
 - `--firmware auto|efi|bios`: Guest firmware.
 - `--gateway4 value`: IPv4 gateway.
 - `--gateway6 value`: IPv6 gateway.
