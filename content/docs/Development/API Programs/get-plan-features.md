@@ -12,7 +12,7 @@ cloudmin get-plan-features [--multiline | --json]
 ```
 
 
-Pass the plan ID or name to `--plan`. The result shows whether the plan allows new Webmin logins and which permissions they receive. It also lists each plugin field with its module, ID, current value and expected format.
+Pass the plan ID or name to `--plan`. The result shows whether the plan allows Webmin logins and which permissions new logins receive. It also lists each plugin field with its module, ID, current value and expected format.
 
 ```sh
 cloudmin get-plan-features --plan "Default Plan"
