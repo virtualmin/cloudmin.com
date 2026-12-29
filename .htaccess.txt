@@ -1,10 +1,11 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Redirect only the bare domain to www, skip ACME
-RewriteCond %{REQUEST_URI} !^/.well-known/
-RewriteCond %{HTTP_HOST} ^cloudmin\.com$ [NC]
-RewriteRule ^ https://www.cloudmin.com%{REQUEST_URI} [R=301,L]
+# Keep certificate validation on the requested host.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?cloudmin\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule !^\.well-known/ https://cloudmin.com%{REQUEST_URI} [R=301,L]
 
 # Redirect direct call to index.html to /
 RewriteRule ^index\.html$ / [R=301,L]

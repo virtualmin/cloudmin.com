@@ -1,4 +1,4 @@
-baseURL: https://www.cloudmin.com/
+baseURL: https://cloudmin.com/
 locale: en-us
 title: Cloudmin — Virtual Machine Management for Linux
 theme: PaperMod
@@ -8,6 +8,10 @@ build:
 
 module:
   mounts:
+  - source: static
+    target: static
+  - source: .htaccess.txt
+    target: static/.htaccess
   - source: layouts
     target: layouts
   - source: ../webmin.com/layouts/docs/list.html
@@ -100,7 +104,8 @@ module:
   imports:
   - path: "../../webmin.com/themes/PaperMod"
 
-canonifyURLs: true
+# Load stylesheets and scripts from the same host as the page.
+canonifyURLs: false
 
 minify:
   minifyOutput: true
