@@ -512,6 +512,16 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .cm-eyes {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cm-blink 8s ease-in-out infinite;
+    }
+    .cm-wave {
+        /* The mirrored arm starts at the viewer's left shoulder. */
+        transform-origin: -14px -25px;
+        animation: cm-wave 8s ease-in-out infinite;
+    }
     .cm-signal {
         animation: cm-flow 4s linear infinite;
     }
@@ -581,6 +591,16 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     .cm-actions .cm-forum:hover svg {
         transform: translate(2px, -2px) rotate(-45deg);
     }
+}
+
+@keyframes cm-blink {
+    0%, 19%, 21%, 62%, 64%, 100% { transform: scaleY(1); }
+    20%, 63% { transform: scaleY(.08); }
+}
+
+@keyframes cm-wave {
+    0%, 80%, 85%, 90%, 100% { transform: rotate(0deg); }
+    82.5%, 87.5% { transform: rotate(-15deg); }
 }
 
 @keyframes cm-flow {
