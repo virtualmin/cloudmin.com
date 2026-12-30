@@ -251,13 +251,35 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     }
 }
 
+/* On windows larger than a 1512 x 760 one, the whole landing page is enlarged
+   in proportion. Everything uses this one factor, which is never below 1.
+   Sizes based on the window height are divided by it, because the enlarged
+   parts multiply them again. Browsers without support keep a factor of 1. */
+.page-index {
+    --page-scale: 1;
+}
+
+@supports (zoom: max(1, min(tan(atan2(100vw, 1512px)), tan(atan2(100svh, 760px))))) {
+    .page-index {
+        --page-scale: max(1, min(tan(atan2(100vw, 1512px)), tan(atan2(100svh, 760px))));
+    }
+
+    /* None of these is inside another */
+    .page-index :is(.cm-stage, body > .header, body > .main, body > .footer) {
+        zoom: var(--page-scale);
+    }
+}
+
+.page-index #menu .hmenu-panel .hmenu-drop-down {
+    max-height: calc(80vh / var(--page-scale));
+}
+
 /* The landing page reserves the bottom of the first screen for navigation. */
 .page-index .cm-hero {
     display: block;
-    padding-bottom: calc(var(--header-height) + 2px);
-    /* The orange glow stays behind the drawing and ends before the text column */
-    --cm-glow-size: 44% 70%;
-    --cm-glow-at: 76% 46%;
+    padding-bottom: calc((var(--header-height) + 2px) * var(--page-scale));
+    --cm-glow-size: 90% 60%;
+    --cm-glow-at: 88% 30%;
     background:
         radial-gradient(ellipse var(--cm-glow-size) at var(--cm-glow-at), rgba(255, 116, 33, 0.095) 0%, rgba(255, 116, 33, 0.055) 38%, rgba(255, 116, 33, 0.019) 70%, transparent 100%),
         var(--cm-plate);
@@ -272,21 +294,26 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
         var(--cm-plate);
 }
 
+/* Below 1024px the hero is one column of text with a flat robot in the corner.
+   From there up the drawing takes the right side instead (see the end of the
+   hero rules). Everything is centred above the navigation bar. */
 .cm-stage {
-    width: min(80%, 1280px);
+    position: relative;
+    box-sizing: border-box;
+    width: min(90%, 1400px);
     min-height: 100%;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
+    align-content: center;
     align-items: center;
-    position: relative;
 }
 
 .cm-lead {
     position: relative;
     z-index: 1;
-    padding-block: clamp(36px, 6vh, 88px);
+    padding-block: 12px;
+    /* The headline, buttons and figures follow the width of this column */
+    container: cm-lead / inline-size;
 }
 
 .cm-hero a {
@@ -351,44 +378,42 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
    set tighter */
 .cm-hero h1 {
     font-family: "Roboto Condensed", "Roboto", sans-serif;
-    margin: clamp(18px, 2.8vh, 26px) 0 0;
+    margin: clamp(14px, 2.8svh, 30px) 0 0;
     color: #fff;
-    font-size: clamp(41px, min(30px + 2.25vw, 9.4svh), 56px);
+    font-size: 44px;
+    font-size: clamp(32px, 11.4cqi, 44px);
     font-weight: 600;
     letter-spacing: -.035em;
     line-height: .98;
     text-wrap: balance;
 }
 
-.cm-hero h1 span {
-    display: block;
-}
-
 .cm-lead p {
-    max-width: 27em;
-    margin: clamp(16px, 2.6vh, 26px) 0 0;
-    font-size: clamp(18px, 1.7vw, 21px);
+    margin: clamp(12px, 2.4svh, 28px) 0 0;
+    font-size: 18px;
+    font-size: clamp(18px, 3.7cqi, 22px);
     line-height: 1.45;
     font-weight: 300;
     color: #e2e6ed;
-    text-wrap: balance;
+    text-wrap: pretty;
 }
 
+/* Pill buttons: all three on one row wherever they fit, otherwise one per row,
+   each at its own width and aligned left. Never a mix of the two. */
 .cm-actions {
-    margin-top: clamp(24px, 4.6vh, 44px);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 17px;
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: clamp(20px, 4.4svh, 48px);
+    font-size: var(--cm-button-font);
     font-weight: 500;
 }
 
-/* Slim pills, matching the buttons on virtualmin.com */
 .cm-actions a {
-    min-height: 40px;
+    box-sizing: border-box;
+    height: 40px;
+    padding-inline: var(--cm-button-pad);
     border-radius: 99px;
-    padding-inline: 20px;
     white-space: nowrap;
 }
 
@@ -407,20 +432,14 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     background-color: #c95014;
 }
 
-.cm-actions .cm-docs {
+.cm-actions :is(.cm-docs, .cm-forum) {
     border: 1px solid rgba(255, 255, 255, 0.25);
     background: rgba(255, 255, 255, 0.04);
 }
 
-.cm-actions .cm-docs:hover {
+.cm-actions :is(.cm-docs, .cm-forum):hover {
     border-color: rgba(255, 255, 255, 0.45);
     background: rgba(255, 255, 255, 0.12);
-}
-
-.cm-actions .cm-forum {
-    padding-inline: 8px;
-    color: #bac3d0;
-    gap: 5px;
 }
 
 .cm-actions .cm-forum svg {
@@ -428,22 +447,36 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     width: 16px;
 }
 
-.cm-actions .cm-forum:hover, .cm-hero .cm-release:hover {
-    color: white;
-}
-
 .cm-hero .cm-release:hover {
+    color: white;
     border-color: #ffffff3d;
     background: #ffffff14;
 }
 
 /* The drawing leans a few pixels away from the pointer. */
 .cm-server {
+    display: none;
     transform: translate3d(calc((.5 - var(--cm-x, .5)) * 18px), calc((.5 - var(--cm-y, .5)) * 12px), 0);
-    width: min(100%, 76svh);
+    width: min(100%, 76svh / var(--page-scale));
     justify-self: center;
     overflow: visible;
     pointer-events: none;
+}
+
+/* The flat robot from the page footer, standing on the navigation bar */
+.cm-robot {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 116px;
+    height: 100px;
+    background: url("/images/page/footer-elements-alien.svg") center bottom / contain no-repeat;
+    filter: brightness(.75) contrast(2.5) saturate(1.25) opacity(.6);
+}
+
+.dark .cm-robot {
+    background-image: url("/images/page/footer-elements-alien-dark.svg");
+    filter: brightness(.95) contrast(1.1) saturate(1.5) invert(5%) opacity(.9);
 }
 
 /* Only the mascot links to the introduction. */
@@ -636,34 +669,22 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     from { opacity: 0; transform: translateY(14px); }
 }
 
+/* Two by two on phones, icon beside its title and without the second line */
 .cm-benefits {
-    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: auto auto;
     align-items: center;
-    /* More room below than above, so the row floats clear of the navigation bar */
-    padding-block: clamp(16px, 2.4vh, 24px) clamp(44px, 9.5vh, 92px);
+    gap: 16px 12px;
+    margin-top: clamp(24px, 5.2svh, 60px);
     color: #9ea9ba;
     font-size: 13px;
     line-height: 1.5;
     font-weight: 400;
 }
 
-/* Each fact links to its guide. The rules between them fade out at both
-   ends, so the row sits in the hero without a frame. */
 .cm-benefits .cm-benefit {
-    display: flex;
     justify-content: flex-start;
-    align-items: center;
-    gap: 14px;
-    padding-inline: clamp(12px, 1.6vw, 24px);
-    border-left: 1px solid transparent;
-    border-image: linear-gradient(transparent, #ffffff1f 35%, #ffffff1f 65%, transparent) 1;
-}
-
-.cm-benefits .cm-benefit:first-child {
-    padding-left: 0;
-    border-left: 0;
+    gap: 10px;
 }
 
 /* Bare icons that brighten on hover */
@@ -690,13 +711,14 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
 .cm-benefit strong {
     display: block;
     color: #eff2f6;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
+    line-height: 1.3;
     margin-bottom: 1px;
 }
 
 .cm-benefit small {
-    display: block;
+    display: none;
     font-size: inherit;
     transition: color .18s;
 }
@@ -705,38 +727,174 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     color: #c9d1de;
 }
 
+/* Tablets: all four share a row. Each fact links to its guide, and the rules
+   between them fade out at both ends. */
+@media (min-width: 680px) and (max-width: 1023px) {
+    .cm-benefits {
+        grid-template-columns: repeat(4, auto);
+        align-items: start;
+        gap: 0;
+    }
+
+    .cm-benefits .cm-benefit {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-inline: 14px;
+        border-left: 1px solid transparent;
+        border-image: linear-gradient(transparent, #ffffff1f 35%, #ffffff1f 65%, transparent) 1;
+    }
+
+    .cm-benefits .cm-benefit:first-child {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .cm-benefit small {
+        display: block;
+    }
+}
+
+/* Phones: the robot has its own space under the text */
+@media (max-width: 617px) {
+    .cm-stage {
+        padding-bottom: 100px;
+    }
+}
+
+@container cm-lead (min-width: 556px) {
+    .cm-actions {
+        display: flex;
+    }
+}
+
+/* Stacked buttons: all labels start on the same vertical line */
+@media (max-width: 1023px) {
+    @container cm-lead (max-width: 555.98px) {
+        /* Makes up for the border the other two have */
+        .cm-actions .cm-primary {
+            padding-inline: calc(var(--cm-button-pad) + 1px);
+        }
+
+        /* The icon follows the text here, as in the other two */
+        .cm-actions .cm-docs svg {
+            order: 1;
+        }
+    }
+}
+
+/* From 1024px the drawing joins the text. Both sites share this container,
+   these text sizes and this spacing, and none of it grows past the sizes a
+   1280px container gives. */
+@media (min-width: 1024px) {
+    /* The glow sits behind the drawing and ends before the text column */
+    .page-index .cm-hero {
+        --cm-glow-size: 44% 70%;
+        --cm-glow-at: 76% 46%;
+    }
+
+    .cm-stage {
+        width: max(min(90%, 1152px), min(80%, 1280px));
+        grid-template-columns: 54% 46%;
+        grid-template-rows: 1fr auto;
+    }
+
+    .cm-lead {
+        padding-block: clamp(36px, 6vh / var(--page-scale), 88px);
+    }
+
+    .cm-hero h1 {
+        margin-top: clamp(18px, 2.8vh / var(--page-scale), 26px);
+        font-size: clamp(38px, min(27.6px + 2.07vw, 8.7svh / var(--page-scale)), 52px);
+    }
+
+    .cm-hero h1 span {
+        display: block;
+    }
+
+    .cm-lead p {
+        max-width: 27em;
+        margin-top: clamp(16px, 2.6vh / var(--page-scale), 26px);
+        font-size: clamp(17px, 1.8vw, 19px);
+        text-wrap: balance;
+    }
+
+    /* Always one row */
+    .cm-actions {
+        display: flex;
+        align-items: center;
+        gap: clamp(8px, 4vw - 33px, 10px);
+        margin-top: clamp(24px, 4.6vh / var(--page-scale), 44px);
+    }
+
+    .cm-hero .cm-robot {
+        display: none;
+    }
+
+    .cm-actions .cm-forum,
+    .cm-actions .cm-forum:hover {
+        padding-inline: 8px;
+        border: 0;
+        background: none;
+        color: #bac3d0;
+        gap: 5px;
+    }
+
+    .cm-actions .cm-forum:hover {
+        color: #fff;
+    }
+
+    .cm-server {
+        display: block;
+    }
+
+    /* One full-width row along the bottom. Each fact links to its guide, and
+       the rules between them fade out at both ends. */
+    .cm-benefits {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        /* More room below than above, so the row floats clear of the navigation */
+        margin-top: clamp(16px, 2.4vh / var(--page-scale), 24px);
+        margin-bottom: clamp(44px, 9.5vh / var(--page-scale), 92px);
+    }
+
+    .cm-benefits .cm-benefit {
+        gap: clamp(10px, .95vw, 14px);
+        padding-inline: clamp(12px, 1.6vw, 24px);
+        border-left: 1px solid transparent;
+        border-image: linear-gradient(transparent, #ffffff1f 35%, #ffffff1f 65%, transparent) 1;
+    }
+
+    .cm-benefits .cm-benefit:first-child {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .cm-benefit strong {
+        line-height: 1.5;
+    }
+
+    .cm-benefit small {
+        display: block;
+    }
+}
+
+/* Wide enough for the drawing to take slightly more of the width */
+@media (min-width: 1321px) {
+    .cm-stage {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+
+    .cm-benefit strong {
+        font-size: 15px;
+    }
+}
+
+/* Smaller drawings need larger labels */
 @media (max-width: 1320px) {
     .cm-label {
         font-size: 16px;
-    }
-    .cm-stage {
-        width: 90%;
-        grid-template-columns: 54% 46%;
-    }
-    /* The text column is wider here, so the intro can stay larger */
-    .cm-lead p {
-        font-size: clamp(18px, 1.95vw, 21px);
-    }
-    .cm-benefits {
-        font-size: 13px;
-    }
-    .cm-benefits .cm-benefit {
-        gap: 10px;
-        padding-inline: 12px;
-    }
-    .cm-benefit strong {
-        font-size: 14px;
-    }
-    .cm-actions {
-        gap: 10px;
-        font-size: 15px;
-    }
-    .cm-actions a {
-        padding-inline: 16px;
-        gap: 8px;
-    }
-    .cm-actions .cm-forum {
-        padding-inline: 4px;
     }
 }
 
@@ -747,196 +905,67 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     }
 }
 
-@media (max-width: 960px) {
-    .cm-label {
-        font-size: 19px;
-    }
-    .cm-actions .cm-forum {
-        flex-basis: 100%;
-        justify-content: flex-start;
-        padding: 0;
-        min-height: 36px;
-    }
-    .cm-benefits .cm-benefit {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 960px) and (orientation: portrait) {
-    /* Text sits at the top, left-aligned as on virtualmin.com, and the
-       feature row at the bottom. The drawing takes the height left between
-       them, up to a limit, and any remainder is split above and below it.
-       The fixed height is what lets the drawing shrink on short screens.
-       The drawing lines up with the text on the left, and the glow moves
-       with it. */
-    .page-index .cm-hero {
-        --cm-glow-size: 64% 36%;
-        --cm-glow-at: 30% 62%;
-    }
+/* Short phones have no room for the robot */
+@media (max-width: 617px) and (max-height: 720px), (max-height: 520px) {
     .cm-stage {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
+        padding-bottom: 0;
     }
-    .cm-lead {
-        align-self: stretch;
-        padding: clamp(28px, 5svh, 56px) 0 0;
+
+    .cm-hero .cm-robot {
+        display: none;
     }
-    .cm-hero h1 {
-        font-size: clamp(34px, 9.6vw, 51px);
-        line-height: 1.06;
-        margin: 16px 0 0;
+}
+
+@media (max-width: 617px) and (max-height: 600px), (max-height: 510px) {
+    .cm-benefits {
+        display: none;
     }
+}
+
+@media (max-height: 510px) {
     .cm-lead p {
-        margin: 16px 0 0;
-        font-size: 18px;
-    }
-    .cm-actions {
-        gap: 10px 12px;
-        margin-top: 22px;
-    }
-    .cm-actions a {
-        min-height: 42px;
-    }
-    .cm-actions .cm-forum {
-        flex-basis: auto;
-    }
-    .cm-server {
-        flex: 1 1 0;
-        width: 100%;
-        min-height: 22svh;
-        max-height: 38svh;
-        margin-block: auto;
-    }
-    .cm-benefits {
-        width: 100%;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        padding: 16px 0 30px;
-        align-items: start;
-    }
-    .cm-benefits .cm-benefit {
-        gap: 7px;
-        padding-inline: 12px;
-    }
-    .cm-benefits .cm-benefit:first-child {
-        padding-left: 0;
-    }
-    .cm-benefits .cm-benefit > svg,
-    .cm-benefit > i {
-        width: 24px;
-        height: 24px;
-    }
-    .cm-benefit > i {
-        font-size: 24px;
-    }
-    .cm-benefit strong {
-        font-size: 13px;
-        line-height: 1.3;
-        text-wrap: balance;
-    }
-}
-
-/* Phones: the buttons stack into a left-aligned column, and the headline
-   wraps wherever it balances best */
-@media (max-width: 720px) and (orientation: portrait) {
-    /* The drawing spans most of the width here */
-    .page-index .cm-hero {
-        --cm-glow-size: 95% 34%;
-        --cm-glow-at: 50% 62%;
-    }
-    .cm-hero h1 span {
-        display: inline;
-    }
-    /* Two by two, icon beside its title, without the second line */
-    .cm-benefits {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 12px;
-        padding: 10px 0 26px;
-    }
-    .cm-benefits .cm-benefit {
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-        padding-inline: 0;
-        border-left: 0;
-    }
-    .cm-benefit small {
-        display: none;
-    }
-    .cm-actions {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 11px;
-    }
-    .cm-actions .cm-forum {
-        min-height: 30px;
-        padding: 0;
-    }
-}
-
-@media (max-height: 620px) and (max-width: 720px) and (orientation: portrait) {
-    .cm-actions .cm-forum {
-        display: none;
-    }
-}
-
-@media (max-height: 660px), (max-height: 819px) and (orientation: portrait) {
-    .cm-benefits {
-        display: none;
-    }
-    .cm-lead {
-        padding-block: 20px;
-    }
-}
-
-@media (max-height: 510px) and (orientation: landscape), (max-width: 720px) and (orientation: landscape) {
-    .cm-stage {
-        grid-template-columns: 62% 38%;
-    }
-    .cm-lead {
-        padding-block: 12px;
-    }
-    .cm-hero h1 {
-        font-size: clamp(28px, 4.6vw, 45px);
-        margin-top: 8px;
-    }
-    .cm-lead p {
-        font-size: 15px;
+        font-size: 16px;
         line-height: 1.4;
-        margin-top: 10px;
-    }
-    .cm-actions {
-        margin-top: 14px;
-        gap: 6px;
-        font-size: 13px;
-    }
-    .cm-actions a {
-        padding-inline: 10px;
-        min-height: 40px;
-        gap: 6px;
-    }
-    .cm-actions .cm-forum {
-        flex-basis: auto;
     }
 }
 
-@media (max-height: 350px) and (orientation: landscape) {
-    .cm-hero h1 span {
-        display: inline;
-    }
-    .cm-lead p {
-        font-size: 14px;
+/* Homepage content below the navigation. One gap separates everything from
+   the navigation bar down to the footer. */
+.page-index {
+    --cm-space: clamp(48px, 5.4vw, 64px);
+}
+
+/* All main buttons on the page are 40px tall and share this text size and side
+   padding. Both are a touch smaller in the narrowest windows that have the hero
+   drawing, where the three hero buttons only just fit on one row. */
+.page-index {
+    --cm-button-font: 14.5px;
+    --cm-button-pad: 14px;
+}
+
+@media (min-width: 1024px) {
+    .page-index {
+        --cm-button-font: clamp(14px, 1vw + 3.76px, 14.5px);
+        --cm-button-pad: clamp(13px, 2vw - 7.5px, 14px);
     }
 }
 
-/* Homepage content below the navigation */
+/* The robot above the footer is 120px tall and needs its own room */
+.page-index body > .main {
+    padding-bottom: calc(120px + var(--cm-space));
+}
+
+/* The homepage has no tags or share links, only the space kept for them */
+.page-index .post-footer {
+    display: none;
+}
+
 .page-index .post-content {
     --cm-accent: #ad460e;
     --cm-copy: #4c5563;
     --cm-rule: #d7dbe0;
-    --cm-space: clamp(44px, 6vw, 80px);
-    margin-top: clamp(32px, 4vw, 56px);
+    /* The page body already adds its own padding above the content */
+    margin-block: calc(var(--cm-space) - var(--gap)) 0;
     color: var(--cm-copy);
     font-size: 17px;
     font-weight: 400;
@@ -1011,10 +1040,10 @@ body .logo>a>svg>g:nth-child(1)>g>g:nth-child(2) path {
     gap: 12px;
     box-shadow: none;
     color: var(--cm-accent);
-    font-size: 16px;
+    font-size: var(--cm-button-font);
     font-weight: 500;
-    min-height: 42px;
-    padding-inline: 18px;
+    min-height: 40px;
+    padding-inline: var(--cm-button-pad);
     border: 1px solid var(--cm-accent);
     border-color: color-mix(in srgb, var(--cm-accent) 45%, transparent);
     border-radius: 99px;
@@ -1527,8 +1556,7 @@ html:not(.chocolat-fullscreen).page-index .chocolat-img {
     letter-spacing: .02em;
 }
 
-/* The button with a short note centred under it. The pair is only as wide
-   as the button, so it stays on the left when the block is one column. */
+/* The button with a short note centred under it */
 .cm-install-go {
     display: grid;
     justify-items: center;
@@ -1546,11 +1574,12 @@ html:not(.chocolat-fullscreen).page-index .chocolat-img {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
-    padding-inline: 20px;
+    min-height: 40px;
+    padding-inline: var(--cm-button-pad);
     border-radius: 99px;
     color: #fff;
     background: #db5818;
+    font-size: var(--cm-button-font);
     font-weight: 500;
     white-space: nowrap;
     box-shadow: 0 10px 28px -10px rgba(219, 88, 24, 0.38);
@@ -1583,6 +1612,11 @@ html:not(.chocolat-fullscreen).page-index .chocolat-img {
     .cm-install {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
+    }
+
+    /* The button and its note start where the text starts */
+    .cm-install-go {
+        justify-items: start;
     }
 }
 
