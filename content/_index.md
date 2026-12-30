@@ -46,6 +46,8 @@ features:
 
 {{< index-intro >}}
 
+{{< html div cm-shots "<span class='cm-story-label'>Screenshots</span>" >}}
+
 {{< html div chocolat-drop >}}
 
 {{< index-1 >}}
